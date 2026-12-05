@@ -8,6 +8,7 @@ const PUBLIC_DIR = __dirname;
 const MIME_TYPES = {
   '.html': 'text/html',
   '.js': 'text/javascript',
+  '.mjs': 'text/javascript',
   '.css': 'text/css',
   '.json': 'application/json',
   '.jpg': 'image/jpeg',

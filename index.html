@@ -13,6 +13,18 @@
   <!-- FontAwesome 6 for Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
+  <!-- Lenis Smooth Scroll Styles -->
+  <link rel="stylesheet" href="vendor/lenis.css">
+
+  <!-- Import Map for Three.js ES Module -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js"
+      }
+    }
+  </script>
+
   <style>
     /* ==========================================================================
        DESIGN THEME: PREMIUM INDUSTRIAL BLUE + CINEMATIC MACHINERY PHOTOGRAPHY
@@ -63,7 +75,7 @@
     }
 
     html {
-      scroll-behavior: smooth;
+      scroll-behavior: auto;
       background-color: var(--deep-navy);
       color: var(--text-body);
     }
@@ -222,6 +234,19 @@
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
     }
 
+    .scroll-progress-bar {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 2.5px;
+      background: linear-gradient(90deg, var(--svl-blue) 0%, var(--cyan) 100%);
+      transform: scaleX(0);
+      transform-origin: left center;
+      pointer-events: none;
+      will-change: transform;
+    }
+
     .logo-container {
       display: flex;
       align-items: center;
@@ -368,17 +393,6 @@
       padding: 0;
     }
 
-    @keyframes heroFadeInUp {
-      0% {
-        opacity: 0;
-        transform: translateY(22px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
     .hero-badge {
       display: inline-flex;
       align-items: center;
@@ -389,7 +403,7 @@
       text-transform: uppercase;
       color: var(--cyan);
       margin-bottom: 20px;
-      animation: heroFadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+      will-change: transform, opacity;
     }
 
     .hero-badge .badge-dot {
@@ -409,7 +423,7 @@
       text-transform: uppercase;
       margin-bottom: 22px;
       text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
-      animation: heroFadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+      will-change: transform, opacity;
     }
 
     .hero-text h1 .highlight-today {
@@ -425,7 +439,7 @@
       line-height: 1.65;
       font-weight: 400;
       text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
-      animation: heroFadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+      will-change: transform, opacity;
     }
 
     .hero-cta-group {
@@ -433,7 +447,7 @@
       gap: 16px;
       flex-wrap: wrap;
       align-items: center;
-      animation: heroFadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both;
+      will-change: transform, opacity;
     }
 
     .btn-explore {
@@ -732,6 +746,9 @@
     }
 
     .carousel-container {
+      --carousel-item-w: 310px;
+      --carousel-item-h: 205px;
+      --carousel-gap: 20px;
       overflow: hidden;
       position: relative;
       width: 100%;
@@ -741,7 +758,7 @@
 
     .carousel-track {
       display: flex;
-      gap: 20px;
+      gap: var(--carousel-gap);
       width: max-content;
       animation: scrollLeft 34s linear infinite;
     }
@@ -751,8 +768,8 @@
     }
 
     .carousel-item {
-      width: 310px;
-      height: 205px;
+      width: var(--carousel-item-w);
+      height: var(--carousel-item-h);
       flex-shrink: 0;
       border-radius: 12px;
       overflow: hidden;
@@ -784,7 +801,7 @@
 
     @keyframes scrollLeft {
       0% { transform: translateX(0); }
-      100% { transform: translateX(calc(-330px * 6)); }
+      100% { transform: translateX(calc((var(--carousel-item-w) + var(--carousel-gap)) * -6)); }
     }
 
     /* ==========================================================================
@@ -1022,11 +1039,14 @@
     @media (min-width: 1600px) {
       .top-bar,
       header,
+      footer {
+        padding-left: max(6%, calc((100% - 1560px) / 2));
+        padding-right: max(6%, calc((100% - 1560px) / 2));
+      }
       .hero,
       .services-section,
       .gallery-section,
-      .quote-section,
-      footer {
+      .quote-section {
         max-width: 1620px;
         margin-left: auto;
         margin-right: auto;
@@ -1272,6 +1292,12 @@
         padding: 24px 3%;
       }
 
+      .carousel-container {
+        --carousel-item-w: 240px;
+        --carousel-item-h: 160px;
+        --carousel-gap: 14px;
+      }
+
       .gallery-header h2 {
         font-size: 18px;
       }
@@ -1403,6 +1429,7 @@
         </div>
         <a href="#quote" class="quote-nav-btn">Request a Quote</a>
       </div>
+      <div class="scroll-progress-bar" aria-hidden="true"></div>
     </header>
 
     <!-- HERO SECTION - CINEMATIC INDUSTRIAL HEAVY MACHINERY OVERLAY -->
@@ -1825,140 +1852,632 @@
     buildSections();
 
     // =========================================================================
-    // 3. BACKGROUND ANIMATED CRANE SCROLL ENGINE (230 4K FRAMES)
+    // 3. NAV AUTO-CLOSE (MOBILE / TABLET)
     // =========================================================================
-    (function () {
-      const canvas = document.getElementById("bg-canvas");
+    const mobileNav = document.getElementById("mobile-nav");
+    document.querySelectorAll("nav ul li a").forEach((link) => {
+      link.addEventListener("click", () => {
+        if (mobileNav.classList.contains("active")) {
+          mobileNav.classList.remove("active");
+        }
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("header") && mobileNav.classList.contains("active")) {
+        mobileNav.classList.remove("active");
+      }
+    });
+  </script>
+
+  <!-- VENDOR LIBRARIES: GSAP, ScrollTrigger, & Lenis -->
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+
+  <!-- THREE.JS 3D SCENE + GSAP SCROLLTRIGGER + LENIS ORCHESTRATION -->
+  <script type="module">
+    import * as THREE from "three";
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // =========================================================================
+    // 4. LENIS SMOOTH SCROLLING + GSAP TICKER SYNC
+    // =========================================================================
+    const lenis = new Lenis({
+      duration: prefersReducedMotion ? 0.01 : 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: !prefersReducedMotion,
+      wheelMultiplier: 1,
+      touchMultiplier: 1.3,
+      anchors: false
+    });
+
+    lenis.on("scroll", ScrollTrigger.update);
+
+    // Smooth anchor navigation with sticky header offset
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", (e) => {
+        const href = anchor.getAttribute("href");
+        if (!href || href === "#") return;
+        const target = document.querySelector(href);
+        if (!target) return;
+        e.preventDefault();
+        lenis.scrollTo(target, {
+          offset: href === "#home" ? -120 : -76,
+          duration: prefersReducedMotion ? 0 : 1.15
+        });
+      });
+    });
+
+    // Smooth keyboard navigation synced with Lenis (skip when typing in form fields)
+    window.addEventListener("keydown", (e) => {
+      const tag = document.activeElement?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+      const step = 160;
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        lenis.scrollTo(lenis.targetScroll + step, { duration: prefersReducedMotion ? 0 : 0.55 });
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        lenis.scrollTo(lenis.targetScroll - step, { duration: prefersReducedMotion ? 0 : 0.55 });
+      }
+    });
+
+    // =========================================================================
+    // 5. THREE.JS 3D SCENE + 230-FRAME 4K MACHINERY SEQUENCE
+    // =========================================================================
+    const canvas = document.getElementById("bg-canvas");
+    const frameFiles = Array.from({ length: 230 }, (_, i) => `ezgif-frame-${String(i + 9).padStart(3, "0")}.jpg`);
+    const frameCount = frameFiles.length;
+    const getFramePath = (index) => `Main/${frameFiles[index]}?v=4k2`;
+
+    const images = new Array(frameCount);
+    let targetFrame = 0;
+    let currentFrame = 0;
+    let lastDrawnFrame = -1;
+    let latestAspectW = 3840;
+    let latestAspectH = 2160;
+
+    function getValidImage(index) {
+      if (images[index] && images[index].complete && images[index].naturalWidth > 0) {
+        return images[index];
+      }
+      for (let offset = 1; offset < frameCount; offset++) {
+        const prev = index - offset;
+        if (prev >= 0 && images[prev]?.complete && images[prev].naturalWidth > 0) {
+          return images[prev];
+        }
+        const next = index + offset;
+        if (next < frameCount && images[next]?.complete && images[next].naturalWidth > 0) {
+          return images[next];
+        }
+      }
+      return null;
+    }
+
+    // State driven by GSAP ScrollTrigger + pointer parallax
+    const sceneState = {
+      dollyZ: 10,
+      panY: 0,
+      reticleSpin: 0,
+      scrollProgress: 0
+    };
+
+    const pointer = { x: 0, y: 0, smoothX: 0, smoothY: 0 };
+    window.addEventListener("pointermove", (e) => {
+      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    }, { passive: true });
+
+    let renderSceneFrame = null;
+    let handleSceneResize = null;
+
+    function createParticleTexture() {
+      const pCanvas = document.createElement("canvas");
+      pCanvas.width = 64;
+      pCanvas.height = 64;
+      const pCtx = pCanvas.getContext("2d");
+      const grad = pCtx.createRadialGradient(32, 32, 0, 32, 32, 32);
+      grad.addColorStop(0, "rgba(255, 255, 255, 1)");
+      grad.addColorStop(0.35, "rgba(255, 255, 255, 0.7)");
+      grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+      pCtx.fillStyle = grad;
+      pCtx.fillRect(0, 0, 64, 64);
+      const tex = new THREE.CanvasTexture(pCanvas);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    try {
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        alpha: false,
+        powerPreference: "high-performance"
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight, false);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.setClearColor(0x07172b, 1);
+
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x07172b, 0.032);
+
+      const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.set(0, 0, 10);
+
+      // 1) Sharp 4K Machinery Backdrop Plane (un-fogged, true sRGB color)
+      const bgTexture = new THREE.Texture();
+      bgTexture.minFilter = THREE.LinearFilter;
+      bgTexture.magFilter = THREE.LinearFilter;
+      bgTexture.generateMipmaps = false;
+      bgTexture.colorSpace = THREE.SRGBColorSpace;
+
+      const backdropGeo = new THREE.PlaneGeometry(1, 1);
+      const backdropMat = new THREE.MeshBasicMaterial({
+        map: bgTexture,
+        toneMapped: false,
+        fog: false,
+        depthWrite: false
+      });
+      const backdropMesh = new THREE.Mesh(backdropGeo, backdropMat);
+      backdropMesh.position.set(0, 0, -2);
+      backdropMesh.renderOrder = -1;
+      scene.add(backdropMesh);
+
+      function updateBackdropCoverScale() {
+        const dist = 12; // camera base z (10) - backdrop z (-2)
+        const vFov = THREE.MathUtils.degToRad(camera.fov);
+        const visibleH = 2 * Math.tan(vFov / 2) * dist;
+        const visibleW = visibleH * camera.aspect;
+        const imgAspect = latestAspectW / latestAspectH;
+        const overscan = 1.12; // Safe margin for 3D camera parallax
+
+        let planeW, planeH;
+        if (camera.aspect >= imgAspect) {
+          planeW = visibleW * overscan;
+          planeH = planeW / imgAspect;
+        } else {
+          planeH = visibleH * overscan;
+          planeW = planeH * imgAspect;
+        }
+        backdropMesh.scale.set(planeW, planeH, 1);
+      }
+
+      // 2) Subtle 3D Engineering Perspective Floor Grid
+      const floorGrid = new THREE.GridHelper(34, 40, 0x20b8f0, 0x075ccb);
+      floorGrid.position.set(0, -3.7, 1);
+      const gridMats = Array.isArray(floorGrid.material) ? floorGrid.material : [floorGrid.material];
+      gridMats.forEach((m) => {
+        m.transparent = true;
+        m.opacity = 0.13;
+        m.depthWrite = false;
+      });
+      scene.add(floorGrid);
+
+      // 3) Subtle 3D Precision Wireframe CAD Rings (dark left flank on wider screens)
+      const reticleGroup = new THREE.Group();
+      reticleGroup.position.set(-4.1, 0.15, 0.8);
+
+      const outerRingGeo = new THREE.TorusGeometry(2.05, 0.012, 8, 96);
+      const outerRingMat = new THREE.MeshBasicMaterial({
+        color: 0x20b8f0,
+        transparent: true,
+        opacity: 0.16,
+        depthWrite: false
+      });
+      const outerRing = new THREE.Mesh(outerRingGeo, outerRingMat);
+
+      const innerRingGeo = new THREE.TorusGeometry(1.45, 0.01, 8, 72);
+      const innerRingMat = new THREE.MeshBasicMaterial({
+        color: 0xf4b323,
+        transparent: true,
+        opacity: 0.14,
+        depthWrite: false
+      });
+      const innerRing = new THREE.Mesh(innerRingGeo, innerRingMat);
+      innerRing.rotation.x = 0.35;
+
+      const geoWireframe = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.OctahedronGeometry(0.65, 0)),
+        new THREE.LineBasicMaterial({
+          color: 0x20b8f0,
+          transparent: true,
+          opacity: 0.15,
+          depthWrite: false
+        })
+      );
+
+      reticleGroup.add(outerRing, innerRing, geoWireframe);
+      scene.add(reticleGroup);
+
+      // 4) 3D Atmospheric Industrial Dust / Spark Motes
+      const particleCount = window.innerWidth < 768 ? 65 : 150;
+      const positions = new Float32Array(particleCount * 3);
+      const colors = new Float32Array(particleCount * 3);
+      const speeds = new Float32Array(particleCount);
+
+      const cCyan = new THREE.Color(0x20b8f0);
+      const cYellow = new THREE.Color(0xf4b323);
+      const cWhite = new THREE.Color(0xe2e8f0);
+
+      for (let i = 0; i < particleCount; i++) {
+        positions[i * 3] = (Math.random() - 0.5) * 16;
+        positions[i * 3 + 1] = (Math.random() - 0.5) * 9;
+        positions[i * 3 + 2] = -1.0 + Math.random() * 6.0;
+        speeds[i] = 0.15 + Math.random() * 0.45;
+
+        const pick = Math.random();
+        const col = pick < 0.45 ? cCyan : pick < 0.72 ? cYellow : cWhite;
+        colors[i * 3] = col.r;
+        colors[i * 3 + 1] = col.g;
+        colors[i * 3 + 2] = col.b;
+      }
+
+      const particleGeo = new THREE.BufferGeometry();
+      particleGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+      particleGeo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+
+      const particleMat = new THREE.PointsMaterial({
+        size: 0.11,
+        map: createParticleTexture(),
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.65,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+
+      const particles = new THREE.Points(particleGeo, particleMat);
+      scene.add(particles);
+
+      function syncFrameTexture(frameIndex) {
+        if (frameIndex === lastDrawnFrame) return;
+        const img = getValidImage(frameIndex);
+        if (!img) return;
+
+        if (img.naturalWidth && img.naturalHeight && (img.naturalWidth !== latestAspectW || img.naturalHeight !== latestAspectH)) {
+          latestAspectW = img.naturalWidth;
+          latestAspectH = img.naturalHeight;
+          updateBackdropCoverScale();
+        }
+
+        bgTexture.image = img;
+        bgTexture.needsUpdate = true;
+        lastDrawnFrame = frameIndex;
+      }
+
+      handleSceneResize = () => {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h, false);
+        reticleGroup.visible = w >= 900;
+        updateBackdropCoverScale();
+      };
+
+      const clock = new THREE.Clock();
+
+      renderSceneFrame = (frameIndex) => {
+        syncFrameTexture(frameIndex);
+
+        const dt = Math.min(clock.getDelta(), 0.05);
+        const elapsed = clock.elapsedTime;
+        const isSmallViewport = window.innerWidth < 768;
+
+        // Smooth pointer parallax damping
+        const damp = 1 - Math.exp(-6 * dt);
+        pointer.smoothX += (pointer.x - pointer.smoothX) * damp;
+        pointer.smoothY += (pointer.y - pointer.smoothY) * damp;
+
+        const ampX = prefersReducedMotion ? 0 : (isSmallViewport ? 0.05 : 0.24);
+        const ampY = prefersReducedMotion ? 0 : (isSmallViewport ? 0.04 : 0.15);
+
+        camera.position.x = pointer.smoothX * ampX;
+        camera.position.y = sceneState.panY + pointer.smoothY * ampY;
+        camera.position.z = sceneState.dollyZ;
+        camera.lookAt(pointer.smoothX * (ampX * 0.25), sceneState.panY * 0.5, -2);
+
+        // Gently rotate 3D CAD reticles with time + scroll
+        if (!prefersReducedMotion) {
+          outerRing.rotation.z = elapsed * 0.08 + sceneState.reticleSpin;
+          innerRing.rotation.z = -elapsed * 0.12 - sceneState.reticleSpin * 1.4;
+          geoWireframe.rotation.y = elapsed * 0.2 + sceneState.reticleSpin;
+          geoWireframe.rotation.x = elapsed * 0.12;
+          reticleGroup.position.y = 0.15 - sceneState.scrollProgress * 0.6;
+        }
+
+        // Scroll-reactive 3D floor grid drift
+        floorGrid.position.z = 1 + (sceneState.scrollProgress * 2.5) % 0.85;
+
+        // Animate 3D dust / spark motes reacting to Lenis velocity
+        if (!prefersReducedMotion) {
+          const velBoost = Math.min(Math.abs(lenis.velocity || 0) * 0.04, 2.5);
+          const posAttr = particleGeo.attributes.position;
+          for (let i = 0; i < particleCount; i++) {
+            let y = posAttr.getY(i) + dt * (speeds[i] * 0.35 + velBoost * 0.45);
+            let x = posAttr.getX(i) + Math.sin(elapsed * 0.4 + i) * dt * 0.06;
+            if (y > 4.6) y = -4.6;
+            posAttr.setXY(i, x, y);
+          }
+          posAttr.needsUpdate = true;
+        }
+
+        renderer.render(scene, camera);
+      };
+
+      handleSceneResize();
+    } catch (webglError) {
+      // Graceful 2D Canvas fallback if WebGL context is unavailable
       const ctx = canvas.getContext("2d", { alpha: false });
-
-      // 230 updated high-resolution 4K frames (ezgif-frame-009.jpg to ezgif-frame-238.jpg)
-      const frameFiles = Array.from({ length: 230 }, (_, i) => `ezgif-frame-${String(i + 9).padStart(3, "0")}.jpg`);
-      const frameCount = frameFiles.length;
-      const getFramePath = (index) => `Main/${frameFiles[index]}?v=4k2`;
-
-      const images = new Array(frameCount);
-      let targetFrame = 0;
-      let currentFrame = 0;
-      let lastDrawnFrame = -1;
-
-      function resizeCanvas() {
+      handleSceneResize = () => {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = window.innerWidth * dpr;
         canvas.height = window.innerHeight * dpr;
         canvas.style.width = window.innerWidth + "px";
         canvas.style.height = window.innerHeight + "px";
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
-        ctx.scale(dpr, dpr);
-        ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = "high";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         lastDrawnFrame = -1;
-        render(Math.round(currentFrame));
-      }
-
-      function getValidImage(index) {
-        if (images[index] && images[index].complete && images[index].naturalWidth > 0) {
-          return images[index];
-        }
-        for (let offset = 1; offset < frameCount; offset++) {
-          const prev = index - offset;
-          if (prev >= 0 && images[prev]?.complete && images[prev].naturalWidth > 0) {
-            return images[prev];
-          }
-          const next = index + offset;
-          if (next < frameCount && images[next]?.complete && images[next].naturalWidth > 0) {
-            return images[next];
-          }
-        }
-        return null;
-      }
-
-      function render(frameIndex) {
+      };
+      renderSceneFrame = (frameIndex) => {
         if (frameIndex === lastDrawnFrame) return;
-
         const img = getValidImage(frameIndex);
         if (!img) return;
-
-        ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = "high";
-
         const viewW = window.innerWidth;
         const viewH = window.innerHeight;
-        const imgW = img.naturalWidth || 3840;
-        const imgH = img.naturalHeight || 2160;
-
-        const scale = Math.max(viewW / imgW, viewH / imgH);
-        const drawW = imgW * scale;
-        const drawH = imgH * scale;
-        const drawX = (viewW - drawW) / 2;
-        const drawY = (viewH - drawH) / 2;
-
-        ctx.drawImage(img, drawX, drawY, drawW, drawH);
+        const scale = Math.max(viewW / (img.naturalWidth || 3840), viewH / (img.naturalHeight || 2160));
+        const drawW = (img.naturalWidth || 3840) * scale;
+        const drawH = (img.naturalHeight || 2160) * scale;
+        ctx.drawImage(img, (viewW - drawW) / 2, (viewH - drawH) / 2, drawW, drawH);
         lastDrawnFrame = frameIndex;
-      }
+      };
+      handleSceneResize();
+    }
 
-      for (let i = 0; i < frameCount; i++) {
-        const img = new Image();
-        img.src = getFramePath(i);
-        img.onload = () => {
-          if (Math.round(currentFrame) === i || lastDrawnFrame === -1) {
-            lastDrawnFrame = -1;
-            render(Math.round(currentFrame));
-          }
-        };
-        images[i] = img;
-      }
-
-      function updateTargetFromScroll() {
-        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        const scrollFraction = Math.max(0, Math.min(1, window.scrollY / maxScroll));
-        targetFrame = scrollFraction * (frameCount - 1);
-      }
-
-      window.addEventListener("scroll", updateTargetFromScroll, { passive: true });
-
-      // Keyboard arrow smooth scrolling
-      window.addEventListener("keydown", (e) => {
-        if (["ArrowDown", "ArrowRight"].includes(e.key)) {
-          window.scrollBy({ top: 90, behavior: "smooth" });
-        } else if (["ArrowUp", "ArrowLeft"].includes(e.key)) {
-          window.scrollBy({ top: -90, behavior: "smooth" });
+    // Preload all 230 4K machinery frames
+    for (let i = 0; i < frameCount; i++) {
+      const img = new Image();
+      img.src = getFramePath(i);
+      img.onload = () => {
+        if (Math.round(currentFrame) === i || lastDrawnFrame === -1) {
+          lastDrawnFrame = -1;
+          if (renderSceneFrame) renderSceneFrame(Math.round(currentFrame));
         }
-      });
+      };
+      images[i] = img;
+    }
 
-      function animate() {
-        const diff = targetFrame - currentFrame;
-        if (Math.abs(diff) > 0.001) {
-          currentFrame += diff * 0.15;
-          render(Math.round(currentFrame));
-        }
-        requestAnimationFrame(animate);
-      }
+    // =========================================================================
+    // 6. GSAP SCROLLTRIGGER CHOREOGRAPHY (RESPONSIVE + REDUCED MOTION)
+    // =========================================================================
+    const mm = gsap.matchMedia();
 
-      window.addEventListener("resize", resizeCanvas);
-      window.addEventListener("orientationchange", () => {
-        setTimeout(resizeCanvas, 150);
-      });
-      resizeCanvas();
-      updateTargetFromScroll();
-      requestAnimationFrame(animate);
+    mm.add(
+      {
+        isDesktop: "(min-width: 769px)",
+        isMobile: "(max-width: 768px)",
+        reduceMotion: "(prefers-reduced-motion: reduce)"
+      },
+      (context) => {
+        const { isDesktop, reduceMotion } = context.conditions;
 
-      // Mobile nav auto-close on link click or clicking outside
-      const navLinks = document.querySelectorAll('nav ul li a');
-      const mobileNav = document.getElementById('mobile-nav');
-      navLinks.forEach((link) => {
-        link.addEventListener('click', () => {
-          if (mobileNav.classList.contains('active')) {
-            mobileNav.classList.remove('active');
+        // 1) Header scroll progress indicator
+        gsap.to(".scroll-progress-bar", {
+          scaleX: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: document.body,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: true
           }
         });
-      });
 
-      document.addEventListener('click', (e) => {
-        if (!e.target.closest('header') && mobileNav.classList.contains('active')) {
-          mobileNav.classList.remove('active');
+        // 2) Master 230-frame scrub + 3D camera depth choreography
+        ScrollTrigger.create({
+          trigger: document.body,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: reduceMotion ? false : 0.45,
+          onUpdate: (self) => {
+            targetFrame = self.progress * (frameCount - 1);
+            sceneState.scrollProgress = self.progress;
+          }
+        });
+
+        if (!reduceMotion) {
+          const cameraTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: document.body,
+              start: "top top",
+              end: "bottom bottom",
+              scrub: 1
+            }
+          });
+          cameraTl
+            .to(sceneState, { dollyZ: isDesktop ? 9.35 : 9.65, panY: 0.16, reticleSpin: Math.PI * 0.65, ease: "none" })
+            .to(sceneState, { dollyZ: isDesktop ? 9.75 : 9.9, panY: -0.1, reticleSpin: Math.PI * 1.4, ease: "none" });
         }
-      });
-    })();
+
+        // 3) Hero staging timeline
+        if (!reduceMotion) {
+          gsap.timeline({ defaults: { ease: "power3.out" } })
+            .from(".hero-badge", { y: 18, autoAlpha: 0, duration: 0.55 })
+            .from(".hero-text h1", { y: 28, autoAlpha: 0, duration: 0.7 }, "-=0.35")
+            .from(".hero-tagline", { y: 20, autoAlpha: 0, duration: 0.6 }, "-=0.4")
+            .from(".hero-cta-group > *", { y: 16, autoAlpha: 0, duration: 0.5, stagger: 0.1 }, "-=0.35");
+        }
+
+        // 4) Services section header + batched service cards
+        if (!reduceMotion) {
+          gsap.from(".services-section .section-header-wrap > *", {
+            y: 24,
+            autoAlpha: 0,
+            duration: 0.6,
+            stagger: 0.08,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: ".services-section",
+              start: "top 86%",
+              once: true
+            }
+          });
+
+          gsap.set(".service-card", { y: 24, autoAlpha: 0 });
+          ScrollTrigger.batch(".service-card", {
+            interval: 0.08,
+            batchMax: isDesktop ? 5 : 2,
+            start: "top 92%",
+            once: true,
+            onEnter: (batch) => {
+              gsap.to(batch, {
+                y: 0,
+                autoAlpha: 1,
+                duration: 0.55,
+                stagger: 0.06,
+                ease: "power2.out",
+                overwrite: true
+              });
+            },
+            onEnterBack: (batch) => {
+              gsap.to(batch, {
+                y: 0,
+                autoAlpha: 1,
+                duration: 0.45,
+                stagger: 0.04,
+                ease: "power2.out",
+                overwrite: true
+              });
+            }
+          });
+        }
+
+        // 5) Global reach card & stat counters
+        if (!reduceMotion) {
+          gsap.from(".global-reach-card", {
+            y: 30,
+            autoAlpha: 0,
+            duration: 0.7,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: ".global-reach-card",
+              start: "top 88%",
+              once: true
+            }
+          });
+
+          const statEls = document.querySelectorAll(".stat-number");
+          statEls.forEach((el) => {
+            const raw = el.textContent.trim();
+            const match = raw.match(/^(\d+)(.*)$/);
+            if (!match) return;
+            const endVal = parseInt(match[1], 10);
+            const suffix = match[2];
+            const counter = { val: 0 };
+            gsap.to(counter, {
+              val: endVal,
+              duration: 1.4,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: ".reach-stats",
+                start: "top 90%",
+                once: true
+              },
+              onUpdate: () => {
+                el.textContent = `${Math.round(counter.val)}${suffix}`;
+              }
+            });
+          });
+        }
+
+        // 6) Gallery sections reveal
+        if (!reduceMotion) {
+          gsap.set(".gallery-section", { y: 24, autoAlpha: 0 });
+          ScrollTrigger.batch(".gallery-section", {
+            interval: 0.1,
+            batchMax: 3,
+            start: "top 92%",
+            once: true,
+            onEnter: (batch) => {
+              gsap.to(batch, {
+                y: 0,
+                autoAlpha: 1,
+                duration: 0.6,
+                stagger: 0.08,
+                ease: "power2.out",
+                overwrite: true
+              });
+            },
+            onEnterBack: (batch) => {
+              gsap.to(batch, {
+                y: 0,
+                autoAlpha: 1,
+                duration: 0.45,
+                stagger: 0.05,
+                ease: "power2.out",
+                overwrite: true
+              });
+            }
+          });
+        }
+
+        // 7) Quote section reveal
+        if (!reduceMotion) {
+          gsap.from(".quote-container", {
+            y: 30,
+            autoAlpha: 0,
+            duration: 0.7,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: ".quote-section",
+              start: "top 88%",
+              once: true
+            }
+          });
+        }
+      }
+    );
+
+    // =========================================================================
+    // 7. UNIFIED GSAP TICKER LOOP (LENIS + THREE.JS + FRAME INTERPOLATION)
+    // =========================================================================
+    gsap.ticker.add((time) => {
+      lenis.raf(time * 1000);
+
+      const frameDiff = targetFrame - currentFrame;
+      if (Math.abs(frameDiff) > 0.001) {
+        currentFrame += prefersReducedMotion ? frameDiff : frameDiff * 0.16;
+      }
+
+      if (renderSceneFrame) {
+        renderSceneFrame(Math.round(currentFrame));
+      }
+    });
+    gsap.ticker.lagSmoothing(0);
+
+    // Debounced resize / orientation sync for Three.js + ScrollTrigger + Lenis
+    let resizeTimer;
+    function onViewportChange() {
+      if (handleSceneResize) handleSceneResize();
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        lenis.resize();
+        ScrollTrigger.refresh();
+      }, 150);
+    }
+
+    window.addEventListener("resize", onViewportChange);
+    window.addEventListener("orientationchange", () => setTimeout(onViewportChange, 150));
+    window.addEventListener("load", () => {
+      lenis.resize();
+      ScrollTrigger.refresh();
+    });
   </script>
 </body>
 </html>
