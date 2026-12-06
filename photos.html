@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Equipment Photo Gallery — SVL Machines</title>
+  <meta name="description" content="Visual machinery & testing instrument gallery with 1:1 studio previews across all 22 divisions.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&family=JetBrains+Mono:wght@500;700&family=Roboto+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <div id="page-content">
+    <div id="site-header-slot"></div>
+
+    <main>
+      <section class="page-hero-band">
+        <div class="container">
+          <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span>&raquo;</span>
+            <span>Equipment Photo Gallery</span>
+          </nav>
+          <h1 class="page-title-xl">Machinery &amp; Equipment Photo Gallery (823+ Models)</h1>
+          <p class="page-lead">Clean 1:1 studio product previews across all 10 industrial divisions. Click any photo card to open its full specifications &amp; quote page in a new tab.</p>
+        </div>
+      </section>
+
+      <section class="page-body-section">
+        <div class="container">
+          <div class="toolbar-bar">
+            <div class="toolbar-search">
+              <i class="fas fa-search"></i>
+              <input type="search" id="photos-search" placeholder="Search gallery by machine name or standard...">
+            </div>
+            <select id="photos-cat-filter" class="toolbar-select" aria-label="Filter gallery by division"></select>
+          </div>
+          <div class="product-catalog-grid" id="photos-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-slot"></div>
+  </div>
+
+  <script type="module">
+    import { CATEGORIES, getAllProductsFlat, buildProductUrl } from "./js/slv-catalog.js";
+    import { escapeHtml, initSharedShell } from "./js/shared-shell.js";
+
+    initSharedShell({ activeNav: "photos" });
+
+    const flat = getAllProductsFlat();
+    const catFilter = document.getElementById("photos-cat-filter");
+    const searchInput = document.getElementById("photos-search");
+    const gridEl = document.getElementById("photos-grid");
+
+    catFilter.innerHTML =
+      `<option value="all">All 10 Divisions (${flat.length} Photos)</option>` +
+      CATEGORIES.map((c) => `<option value="${escapeHtml(c.slug)}" ${c.slug === "agricultural" ? "selected" : ""}>${escapeHtml(c.code)}. ${escapeHtml(c.title)} (${c.models.length})</option>`).join("");
+
+    function renderPhotos() {
+      const catSlug = catFilter.value;
+      const q = (searchInput.value || "").trim().toLowerCase();
+      const filtered = flat.filter(({ category, product }) => {
+        if (catSlug !== "all" && category.slug !== catSlug) return false;
+        if (q && !`${product.name} ${category.title} ${product.price}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const capped = catSlug === "all" && !q ? filtered.slice(0, 120) : filtered;
+
+      gridEl.innerHTML = capped
+        .map(({ category, product }) => {
+          const url = buildProductUrl(category.slug, product.id);
+          return `
+            <article class="product-card">
+              <a href="${url}" target="_blank" rel="noopener noreferrer" class="product-thumb-box">
+                <img src="${escapeHtml(product.mainImage)}" alt="${escapeHtml(product.name)}" loading="lazy">
+              </a>
+              <div class="product-card-body">
+                <span class="product-card-cat">${escapeHtml(category.title)}</span>
+                <h2 class="product-card-title"><a href="${url}" target="_blank" rel="noopener noreferrer">${escapeHtml(product.name)}</a></h2>
+                <div class="product-card-price">${escapeHtml(product.price)}</div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    renderPhotos();
+    catFilter.addEventListener("change", renderPhotos);
+    searchInput.addEventListener("input", renderPhotos);
+  </script>
+</body>
+</html>

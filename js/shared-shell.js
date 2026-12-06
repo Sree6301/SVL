@@ -1,0 +1,340 @@
+import {
+  COMPANY,
+  CATEGORIES,
+  buildCategoryUrl,
+  buildProductUrl
+} from "./slv-catalog.js";
+
+export function escapeHtml(str) {
+  return String(str ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function getNavItems(activeNav) {
+  const quoteHref = activeNav === "home" ? "#quote" : "index.html#quote";
+  return [
+    { key: "home", label: "Home", href: "index.html" },
+    { key: "profile", label: "About Us", href: "profile.html" },
+    { key: "products", label: "Products", href: "products-and-services.html" },
+    { key: "accessories", label: "Accessories & Attachments", href: buildCategoryUrl("power-tools") },
+    { key: "components", label: "Components & Spare Parts", href: buildCategoryUrl("components-parts") },
+    { key: "quote", label: "Request a Quote", href: quoteHref },
+    { key: "contact", label: "Contact Us", href: "#contact" }
+  ];
+}
+
+export function getSavedQuoteCount() {
+  try {
+    const raw = JSON.parse(localStorage.getItem("svl_rfq_items") || "[]");
+    return Array.isArray(raw) ? raw.length : 0;
+  } catch {
+    return 0;
+  }
+}
+
+export function addSavedQuoteItem(name) {
+  try {
+    const raw = JSON.parse(localStorage.getItem("svl_rfq_items") || "[]");
+    const list = Array.isArray(raw) ? raw : [];
+    if (name && !list.includes(name)) list.push(name);
+    localStorage.setItem("svl_rfq_items", JSON.stringify(list));
+    const el = document.getElementById("rfq-count");
+    if (el) el.textContent = `${list.length} ${list.length === 1 ? "Item" : "Items"}`;
+    return list.length;
+  } catch {
+    return 0;
+  }
+}
+
+export function initSharedShell({ activeNav = "home", onQuoteJump = null } = {}) {
+  const headerSlot = document.getElementById("site-header-slot");
+  const footerSlot = document.getElementById("site-footer-slot");
+  const navItems = getNavItems(activeNav);
+  const itemCount = getSavedQuoteCount();
+  const quoteTargetHref = activeNav === "home" ? "#quote" : "index.html#quote";
+
+  if (headerSlot) {
+    const navLinksHtml = navItems
+      .map(
+        (item) =>
+          `<li><a href="${item.href}" class="${activeNav === item.key ? "is-active" : ""}">${escapeHtml(item.label)}</a></li>`
+      )
+      .join("");
+
+    const mobileLinksHtml = navItems
+      .map(
+        (item, idx) =>
+          `<li><a href="${item.href}"><span>${String(idx + 1).padStart(2, "0")}. ${escapeHtml(item.label)}</span><i class="fas fa-chevron-right"></i></a></li>`
+      )
+      .join("");
+
+    headerSlot.innerHTML = `
+      <div class="top-bar">
+        <div class="container top-bar-inner">
+          <div class="contact-info">
+            <a href="tel:8618548652"><i class="fas fa-phone"></i> 8618548652</a>
+            <a href="mailto:${escapeHtml(COMPANY.email)}"><i class="fas fa-envelope"></i> ${escapeHtml(COMPANY.email)}</a>
+          </div>
+          <div class="top-bar-right">
+            <div class="top-bar-socials" aria-label="Quick Links &amp; Socials">
+              <a href="profile.html" class="top-social-btn" aria-label="Company Profile"><i class="fab fa-facebook-f"></i></a>
+              <a href="products-and-services.html" class="top-social-btn" aria-label="All Machinery Divisions"><i class="fab fa-twitter"></i></a>
+              <a href="testimonial.html" class="top-social-btn" aria-label="Customer Reviews"><i class="fab fa-google-plus-g"></i></a>
+              <a href="photos.html" class="top-social-btn" aria-label="Equipment Photo Gallery"><i class="fab fa-instagram"></i></a>
+              <a href="sitemap.html" class="top-social-btn" aria-label="Sitemap Feed"><i class="fas fa-rss"></i></a>
+            </div>
+            <a href="${quoteTargetHref}" class="rfq-pill-btn" id="rfq-pill-btn">
+              <i class="fas fa-shopping-cart"></i>
+              <span id="rfq-count">${itemCount} ${itemCount === 1 ? "Item" : "Items"}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <header class="site-header">
+        <div class="container header-inner">
+          <a href="index.html" class="brand-logo" aria-label="${escapeHtml(COMPANY.legalName)} Home">
+            <img src="SVL Logo.png" alt="${escapeHtml(COMPANY.brandName)}">
+          </a>
+
+          <nav class="main-nav" aria-label="Primary Navigation">
+            <ul>${navLinksHtml}</ul>
+          </nav>
+
+          <div class="header-actions">
+            <button type="button" class="icon-btn" id="search-open-btn" aria-label="Search Products & Categories" title="Search Products (Ctrl+K)">
+              <i class="fas fa-search"></i>
+            </button>
+            <a href="${quoteTargetHref}" class="btn-primary-nav" id="header-quote-cta">
+              <span>Request a Quote</span>
+            </a>
+            <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-drawer">
+              <i class="fas fa-bars"></i>
+            </button>
+          </div>
+        </div>
+        <div class="scroll-progress-bar" aria-hidden="true"></div>
+
+        <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
+          <ul>
+            ${mobileLinksHtml}
+          </ul>
+        </nav>
+      </header>
+    `;
+  }
+
+  if (footerSlot) {
+    const quickCats = CATEGORIES.slice(0, 5)
+      .map(
+        (cat) =>
+          `<li><a href="${buildCategoryUrl(cat.slug)}">${escapeHtml(cat.code)}. ${escapeHtml(cat.title)}</a></li>`
+      )
+      .join("");
+    const moreCats = CATEGORIES.slice(5, 10)
+      .map(
+        (cat) =>
+          `<li><a href="${buildCategoryUrl(cat.slug)}">${escapeHtml(cat.code)}. ${escapeHtml(cat.title)}</a></li>`
+      )
+      .join("");
+
+    footerSlot.innerHTML = `
+      <footer class="site-footer" id="contact">
+        <div class="container">
+          <div class="footer-grid">
+            <div class="footer-brand">
+              <img src="SVL Logo.png" alt="${escapeHtml(COMPANY.legalName)}">
+              <p>${escapeHtml(COMPANY.brandName)} — Global Wholesale Trader, Exporter &amp; Industrial Machinery Supply across 10 divisions since ${escapeHtml(COMPANY.established)}. Proprietor: ${escapeHtml(COMPANY.proprietor)}.</p>
+              <div class="footer-statutory-pills">
+                <span>GST: ${escapeHtml(COMPANY.gstin)}</span>
+                <span>IEC: ${escapeHtml(COMPANY.iec)}</span>
+              </div>
+              <div class="footer-contact-list">
+                <a href="tel:${escapeHtml(COMPANY.phone)}"><i class="fas fa-phone"></i> ${escapeHtml(COMPANY.phone)} / ${escapeHtml(COMPANY.mobile)}</a>
+                <a href="mailto:${escapeHtml(COMPANY.email)}"><i class="fas fa-envelope"></i> ${escapeHtml(COMPANY.email)}</a>
+                <span><i class="fas fa-location-dot"></i> ${escapeHtml(COMPANY.addressBidar)}</span>
+              </div>
+            </div>
+
+            <div class="footer-col">
+              <h4>Company</h4>
+              <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="profile.html">About Us &amp; Factsheet</a></li>
+                <li><a href="products-and-services.html">All 10 Divisions</a></li>
+                <li><a href="photos.html">Equipment Photo Gallery</a></li>
+                <li><a href="testimonial.html">Customer Reviews (${COMPANY.ratingSummary.score}/5)</a></li>
+                <li><a href="corporate-video.html">Corporate Videos</a></li>
+                <li><a href="sitemap.html">Complete Sitemap</a></li>
+              </ul>
+            </div>
+
+            <div class="footer-col">
+              <h4>Divisions 01 – 05</h4>
+              <ul>${quickCats}</ul>
+            </div>
+
+            <div class="footer-col">
+              <h4>Divisions 06 – 10</h4>
+              <ul>${moreCats}</ul>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <span>&copy; ${new Date().getFullYear()} ${escapeHtml(COMPANY.brandName)}. All Rights Reserved.</span>
+            <span>Bankers: ${escapeHtml(COMPANY.bankers.join(" & "))} &bull; Payment Protected</span>
+          </div>
+        </div>
+      </footer>
+    `;
+  }
+
+  // Inject shared Search Modal once
+  let searchModal = document.getElementById("search-modal");
+  if (!searchModal) {
+    searchModal = document.createElement("div");
+    searchModal.id = "search-modal";
+    searchModal.className = "search-modal";
+    searchModal.hidden = true;
+    searchModal.setAttribute("role", "dialog");
+    searchModal.setAttribute("aria-modal", "true");
+    searchModal.setAttribute("aria-label", "Search Equipment Catalog");
+    searchModal.innerHTML = `
+      <div class="search-modal-card">
+        <div class="search-modal-top">
+          <i class="fas fa-search"></i>
+          <input type="search" id="search-modal-input" placeholder="Search 80 machines, testing equipment, price, ASTM standards...">
+          <button type="button" class="search-close-btn" id="search-close-btn" aria-label="Close Search"><i class="fas fa-xmark"></i></button>
+        </div>
+        <div class="search-results" id="search-results"></div>
+      </div>
+    `;
+    document.body.appendChild(searchModal);
+  }
+
+  // Keep main navbar always fixed on scroll; hide .top-bar smoothly once scrolled past top
+  const syncTopBarVisibility = () => {
+    if (headerSlot) {
+      headerSlot.classList.toggle("is-scrolled", window.scrollY > 12);
+    }
+  };
+  syncTopBarVisibility();
+  window.addEventListener("scroll", syncTopBarVisibility, { passive: true });
+
+  // Wire header mobile drawer
+  const mobileDrawer = document.getElementById("mobile-drawer");
+  const hamburgerBtn = document.getElementById("hamburger-btn");
+  if (hamburgerBtn && mobileDrawer) {
+    hamburgerBtn.addEventListener("click", () => {
+      const open = !mobileDrawer.classList.contains("is-open");
+      mobileDrawer.classList.toggle("is-open", open);
+      hamburgerBtn.setAttribute("aria-expanded", String(open));
+    });
+    mobileDrawer.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => {
+        mobileDrawer.classList.remove("is-open");
+        hamburgerBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  // Smooth scroll if CTA clicked on same page
+  const quoteNavLinks = document.querySelectorAll('#header-quote-cta, #rfq-pill-btn, a[href="#quote"]');
+  if (activeNav === "home" && typeof onQuoteJump === "function") {
+    quoteNavLinks.forEach((lnk) => {
+      lnk.addEventListener("click", (e) => {
+        e.preventDefault();
+        onQuoteJump();
+      });
+    });
+  }
+  const contactNavLinks = document.querySelectorAll('a[href="#contact"]');
+  contactNavLinks.forEach((lnk) => {
+    lnk.addEventListener("click", (e) => {
+      const contactEl = document.getElementById("contact");
+      if (contactEl) {
+        e.preventDefault();
+        contactEl.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+  });
+
+  // Wire Search Modal
+  const searchOpenBtn = document.getElementById("search-open-btn");
+  const searchCloseBtn = document.getElementById("search-close-btn");
+  const searchInput = document.getElementById("search-modal-input");
+  const searchResults = document.getElementById("search-results");
+  let lastTrigger = null;
+
+  function renderSearch(query) {
+    if (!searchResults) return;
+    const q = (query || "").trim().toLowerCase();
+    const hits = [];
+    for (const cat of CATEGORIES) {
+      for (const m of cat.models) {
+        const hay = `${m.name} ${cat.title} ${m.price} ${m.description} ${(m.specs || []).map((s) => `${s.label} ${s.value}`).join(" ")}`.toLowerCase();
+        if (!q || hay.includes(q)) {
+          hits.push({ cat, m });
+        }
+        if (hits.length >= 24) break;
+      }
+      if (hits.length >= 24) break;
+    }
+
+    if (!hits.length) {
+      searchResults.innerHTML = `<p style="padding:14px;color:var(--text-muted);font-size:13.5px;">No matching equipment or services found for "${escapeHtml(query)}".</p>`;
+      return;
+    }
+
+    searchResults.innerHTML = hits
+      .map(
+        ({ cat, m }) => `
+        <a href="${buildProductUrl(cat.slug, m.id)}" target="_blank" rel="noopener noreferrer" class="search-result-item">
+          <img src="${escapeHtml(m.mainImage)}" alt="${escapeHtml(m.name)}" loading="lazy">
+          <div class="search-result-meta">
+            <div class="search-result-name">${escapeHtml(m.name)}</div>
+            <div class="search-result-sub">${escapeHtml(cat.code)} • ${escapeHtml(cat.title)}</div>
+          </div>
+          <span class="search-result-price">${escapeHtml(m.price)}</span>
+        </a>
+      `
+      )
+      .join("");
+  }
+
+  function openSearch() {
+    lastTrigger = document.activeElement;
+    searchModal.hidden = false;
+    renderSearch("");
+    setTimeout(() => searchInput?.focus(), 40);
+  }
+
+  function closeSearch() {
+    if (searchModal.hidden) return;
+    searchModal.hidden = true;
+    if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus();
+  }
+
+  if (searchOpenBtn) searchOpenBtn.addEventListener("click", openSearch);
+  if (searchCloseBtn) searchCloseBtn.addEventListener("click", closeSearch);
+  searchModal.addEventListener("click", (e) => {
+    if (e.target === searchModal) closeSearch();
+  });
+  if (searchInput) {
+    searchInput.addEventListener("input", (e) => renderSearch(e.target.value));
+  }
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (searchModal.hidden) openSearch();
+      else closeSearch();
+    } else if (e.key === "Escape") {
+      closeSearch();
+      if (mobileDrawer) mobileDrawer.classList.remove("is-open");
+    }
+  });
+}

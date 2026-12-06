@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ratings &amp; Customer Reviews — SVL Machines</title>
+  <meta name="description" content="Verified buyer ratings (3.8/5 across 19 reviews, 100% Quality, 100% Delivery) for SVL Machines.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&family=JetBrains+Mono:wght@500;700&family=Roboto+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <div id="page-content">
+    <div id="site-header-slot"></div>
+
+    <main>
+      <section class="page-hero-band">
+        <div class="container">
+          <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span>&raquo;</span>
+            <span>Ratings &amp; Customer Testimonials</span>
+          </nav>
+          <h1 class="page-title-xl">Customer Ratings &amp; Verified Buyer Reviews</h1>
+          <p class="page-lead">Direct feedback across industrial buyers in Pune, Mumbai, Bengaluru, Chennai, Coimbatore, Hyderabad, Ahmedabad, Indore, and pan-India manufacturing hubs.</p>
+        </div>
+      </section>
+
+      <section class="page-body-section">
+        <div class="container">
+          <div class="rating-overview-box" id="rating-overview-box"></div>
+
+          <div class="toolbar-bar">
+            <div class="toolbar-search">
+              <i class="fas fa-search"></i>
+              <input type="search" id="rev-filter-input" placeholder="Filter reviews by city, buyer name, or product purchased...">
+            </div>
+            <span id="rev-count-pill" style="font-family:var(--font-mono);font-size:12px;color:var(--cyan);">19 Verified Entries</span>
+          </div>
+
+          <div class="reviews-grid" id="reviews-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-slot"></div>
+  </div>
+
+  <script type="module">
+    import { COMPANY, REVIEWS } from "./js/slv-catalog.js";
+    import { escapeHtml, initSharedShell } from "./js/shared-shell.js";
+
+    initSharedShell({ activeNav: "testimonial" });
+
+    const rSum = COMPANY.ratingSummary;
+    document.getElementById("rating-overview-box").innerHTML = `
+      <div>
+        <div style="font-family:var(--font-display);font-size:3.2rem;font-weight:700;color:var(--gold);line-height:1;">${escapeHtml(rSum.score)} <span style="font-size:1.35rem;color:var(--text-muted);">/ ${escapeHtml(rSum.outOf)}</span></div>
+        <div style="color:var(--gold);margin-block:6px;letter-spacing:2px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-stroke"></i></div>
+        <div style="font-size:13px;color:var(--text-secondary);">Reviewed by ${rSum.totalReviews} Verified Buyers</div>
+      </div>
+      <div>
+        ${rSum.distribution
+          .map(
+            (d) => `
+          <div class="rating-bar-row">
+            <span style="font-family:var(--font-mono);">${d.stars}&#9733;</span>
+            <div class="rating-bar-track"><div class="rating-bar-fill" style="width:${d.pct}%;"></div></div>
+            <span style="font-family:var(--font-mono);text-align:right;color:var(--text-secondary);">${d.pct}%</span>
+          </div>
+        `
+          )
+          .join("")}
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;justify-content:space-between;font-size:13.5px;"><span>Quality Satisfaction</span><strong style="color:#4ADE80;font-family:var(--font-mono);">${rSum.satisfaction.quality}%</strong></div>
+        <div style="display:flex;justify-content:space-between;font-size:13.5px;"><span>On-Time Delivery</span><strong style="color:#4ADE80;font-family:var(--font-mono);">${rSum.satisfaction.delivery}%</strong></div>
+        <div style="display:flex;justify-content:space-between;font-size:13.5px;"><span>Response Rate</span><strong style="color:var(--cyan);font-family:var(--font-mono);">${rSum.satisfaction.response}%</strong></div>
+      </div>
+    `;
+
+    const gridEl = document.getElementById("reviews-grid");
+    const filterInput = document.getElementById("rev-filter-input");
+
+    function renderReviews(q = "") {
+      const term = q.trim().toLowerCase();
+      const hits = REVIEWS.filter((r) => !term || `${r.author} ${r.location} ${r.product}`.toLowerCase().includes(term));
+      document.getElementById("rev-count-pill").textContent = `${hits.length} Reviews Displayed`;
+
+      gridEl.innerHTML = hits
+        .map(
+          (r) => `
+        <article class="review-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+            <div>
+              <strong style="color:var(--white);font-size:15px;">${escapeHtml(r.author)}</strong>
+              <div style="font-size:12px;color:var(--text-muted);">${escapeHtml(r.location)}</div>
+            </div>
+            <span style="font-family:var(--font-mono);font-size:11px;color:var(--cyan);">${escapeHtml(r.date)}</span>
+          </div>
+          <div style="color:var(--gold);font-size:12px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <div style="font-size:13px;color:var(--text-secondary);"><span style="color:var(--text-muted);">Product:</span> <strong style="color:var(--white);">${escapeHtml(r.product)}</strong></div>
+          <div class="std-chips">${r.tags.map((t) => `<span class="std-chip">${escapeHtml(t)}</span>`).join("")}</div>
+          ${r.sellerReply ? `<div style="margin-top:4px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,0.04);font-size:12px;color:var(--text-secondary);"><strong>Seller Reply:</strong> ${escapeHtml(r.sellerReply)}</div>` : ""}
+        </article>
+      `
+        )
+        .join("");
+    }
+
+    renderReviews();
+    filterInput.addEventListener("input", (e) => renderReviews(e.target.value));
+  </script>
+</body>
+</html>

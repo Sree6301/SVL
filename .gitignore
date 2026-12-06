@@ -2,3 +2,10 @@ node_modules/
 .DS_Store
 Thumbs.db
 *.log
+.agents/
+.claude/
+.Github/
+.github/
+skills-lock.json
+slvmachines-reference/
+test-security-review.js

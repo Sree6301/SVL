@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Specification &amp; Pricing — SVL Machines</title>
+  <meta name="description" content="Detailed machine specifications, pricing, standards, photo gallery and quote request at SVL Machines.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&family=JetBrains+Mono:wght@500;700&family=Roboto+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <div id="page-content">
+    <div id="site-header-slot"></div>
+
+    <main>
+      <section class="page-hero-band" style="padding-block:clamp(22px,3.2vw,34px);">
+        <div class="container">
+          <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span>&raquo;</span>
+            <a href="products-and-services.html">Products &amp; Services</a>
+            <span>&raquo;</span>
+            <a href="category.html" id="pdp-cat-breadcrumb">Category</a>
+            <span>&raquo;</span>
+            <span id="pdp-prod-breadcrumb">Product</span>
+          </nav>
+        </div>
+      </section>
+
+      <section class="page-body-section" style="padding-top:26px;">
+        <div class="container">
+          <div class="pdp-grid">
+
+            <!-- Left Column: Tight 1:1 Image Frame, Multi-Image Strip & Video Demo -->
+            <div class="pdp-gallery-panel">
+              <div class="pdp-main-frame">
+                <img id="pdp-main-img" src="assets/slv-images/micro-vickers-hardness-tester-automatic-turret-model-hv-1000-a-500x500-4afd9ee9.jpg" alt="Instrument Image">
+              </div>
+
+              <div class="pdp-thumb-strip" id="pdp-thumb-strip" aria-label="Product Gallery Angles"></div>
+
+              <div class="pdp-video-card" id="pdp-video-card" hidden>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                  <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--gold);font-weight:700;"><i class="fas fa-video"></i> MACHINE DEMONSTRATION VIDEO</span>
+                </div>
+                <iframe id="pdp-video-iframe" title="Instrument Demonstration Video" allow="accelerometer;autoplay;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>
+              </div>
+            </div>
+
+            <!-- Right Column: Structured Pricing, Technical Specs & Direct Inquiry -->
+            <div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px;">
+                <a href="category.html" class="dir-cat-code" id="pdp-category-pill">Category</a>
+                <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-muted);" id="pdp-stock-tag">TrustSEAL Verified Supply</span>
+              </div>
+
+              <h1 class="page-title-xl" id="pdp-title" style="font-size:clamp(1.7rem,3vw,2.5rem);">Instrument Title</h1>
+
+              <div class="pdp-price-card">
+                <div>
+                  <div class="pdp-price-label">Approximate Supply Price</div>
+                  <div class="pdp-price-value" id="pdp-price">Rs 0 / Unit</div>
+                </div>
+                <span class="pdp-tier-pill" id="pdp-price-tier">Industrial System</span>
+              </div>
+
+              <div class="pdp-cta-row">
+                <a href="#pdp-quote-box" class="btn-hero-primary" style="padding:11px 22px;font-size:14px;">
+                  <i class="fas fa-file-invoice"></i>
+                  <span>Get Best Quote / Callback</span>
+                </a>
+                <a href="tel:07942550642" class="btn-hero-secondary" style="padding:11px 20px;font-size:14px;">
+                  <i class="fas fa-phone"></i>
+                  <span>Call 07942550642</span>
+                </a>
+              </div>
+
+              <!-- Full Specification Matrix -->
+              <div class="pdp-spec-card">
+                <div class="pdp-spec-head">
+                  <i class="fas fa-table-list" style="color:var(--cyan);"></i>
+                  <span>Technical Specification Structure</span>
+                </div>
+                <table class="pdp-spec-table" id="pdp-spec-table"></table>
+              </div>
+
+              <!-- Overview & Quality Standards -->
+              <div class="pdp-desc-box">
+                <h2>Product Description &amp; Engineering Overview</h2>
+                <p id="pdp-description"></p>
+                <div class="std-chips" id="pdp-standards"></div>
+              </div>
+
+              <!-- Commercial Terms Tied to Price & Structure -->
+              <div class="pdp-spec-card">
+                <div class="pdp-spec-head">
+                  <i class="fas fa-shield-halved" style="color:var(--gold);"></i>
+                  <span>Commercial &amp; Procurement Structure</span>
+                </div>
+                <table class="pdp-spec-table" id="pdp-commercial-table"></table>
+              </div>
+
+              <!-- Direct Product-Bound Quote Request -->
+              <div class="pdp-quote-inline" id="pdp-quote-box">
+                <h3 style="font-family:var(--font-display);font-size:21px;color:var(--white);margin-bottom:6px;">Request Latest Quotation for This Instrument</h3>
+                <p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;" id="pdp-quote-subtitle">Receive itemized pricing and technical datasheet.</p>
+
+                <form id="pdp-quote-form">
+                  <div class="form-grid-2">
+                    <div class="form-field">
+                      <label for="pdp-q-name">Your Name</label>
+                      <input type="text" id="pdp-q-name" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-field">
+                      <label for="pdp-q-phone">Phone / WhatsApp</label>
+                      <input type="tel" id="pdp-q-phone" placeholder="+91 00000 00000" required>
+                    </div>
+                  </div>
+                  <div class="form-field">
+                    <label for="pdp-q-notes">Required Quantity &amp; Delivery Location</label>
+                    <textarea id="pdp-q-notes" rows="2" placeholder="Specify units needed, test samples, or calibration requirements..." required></textarea>
+                  </div>
+                  <button type="submit" class="btn-submit-quote">
+                    <i class="fas fa-paper-plane"></i>
+                    <span>Send Inquiry to SVL Sales Desk</span>
+                  </button>
+                  <div class="quote-status-msg" id="pdp-q-status" hidden role="status" aria-live="polite"></div>
+                </form>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Related Instruments in Same Division -->
+          <div id="pdp-related-section" style="margin-top:56px;padding-top:36px;border-top:1px solid var(--line-subtle);">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+              <div>
+                <span class="section-eyebrow"><i class="fas fa-layer-group"></i> Same Service Division</span>
+                <h2 class="section-heading" style="font-size:1.65rem;" id="pdp-related-heading">Related Equipment</h2>
+              </div>
+              <a href="category.html" id="pdp-related-all-link" class="btn-banner-cat">View Full Division &rarr;</a>
+            </div>
+            <div class="product-catalog-grid" id="pdp-related-grid"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-slot"></div>
+  </div>
+
+  <script type="module" src="js/page-product.js"></script>
+</body>
+</html>

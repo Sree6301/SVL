@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us &amp; Company Profile — SVL Machines</title>
+  <meta name="description" content="Company factsheet, statutory GST/IEC registration, vendor base, bankers and procurement terms for SVL Machines.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&family=JetBrains+Mono:wght@500;700&family=Roboto+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <div id="page-content">
+    <div id="site-header-slot"></div>
+
+    <main>
+      <section class="page-hero-band">
+        <div class="container">
+          <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span>&raquo;</span>
+            <span>About Us &amp; Company Profile</span>
+          </nav>
+          <h1 class="page-title-xl">SVL Machines</h1>
+          <p class="page-lead" id="prof-narrative"></p>
+        </div>
+      </section>
+
+      <section class="page-body-section">
+        <div class="container">
+          <div class="factsheet-grid">
+            <div class="pdp-spec-card">
+              <div class="pdp-spec-head"><i class="fas fa-building" style="color:var(--cyan);"></i><span>Basic Business Information</span></div>
+              <table class="pdp-spec-table" id="prof-basic-table"></table>
+            </div>
+
+            <div class="pdp-spec-card">
+              <div class="pdp-spec-head"><i class="fas fa-file-contract" style="color:var(--gold);"></i><span>Statutory, Banking &amp; Shipment Profile</span></div>
+              <table class="pdp-spec-table" id="prof-statutory-table"></table>
+            </div>
+          </div>
+
+          <div class="pdp-desc-box" style="margin-top:24px;">
+            <h2>Our Vendor Base &amp; Quality Commitment</h2>
+            <p id="prof-vendor-statement"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-slot"></div>
+  </div>
+
+  <script type="module">
+    import { COMPANY } from "./js/slv-catalog.js";
+    import { escapeHtml, initSharedShell } from "./js/shared-shell.js";
+
+    initSharedShell({ activeNav: "profile" });
+
+    document.getElementById("prof-narrative").textContent = COMPANY.aboutNarrative;
+    document.getElementById("prof-vendor-statement").textContent = COMPANY.vendorStatement;
+
+    const basicRows = [
+      ["Nature of Business", COMPANY.natureOfBusiness],
+      ["Proprietor / CEO", COMPANY.proprietor],
+      ["Legal Status of Firm", `${COMPANY.legalStatus} (Est. ${COMPANY.established})`],
+      ["Registered Facility", COMPANY.addressBidar],
+      ["Operations Reference", COMPANY.officeMention],
+      ["Team Size", COMPANY.employees],
+      ["Annual Turnover", COMPANY.turnover]
+    ];
+
+    const statRows = [
+      ["GSTIN", COMPANY.gstin],
+      ["GST Registration Date", COMPANY.gstRegDate],
+      ["Import Export Code (IEC)", COMPANY.iec],
+      ["Bankers", COMPANY.bankers.join(", ")],
+      ["Accepted Payment Modes", COMPANY.paymentModes.join(", ")],
+      ["Shipment Modes", COMPANY.shipmentModes.join(" | ")],
+      ["Contact & Inquiries", `${COMPANY.phone} / ${COMPANY.email}`]
+    ];
+
+    document.getElementById("prof-basic-table").innerHTML = `<tbody>${basicRows
+      .map(([k, v]) => `<tr><th>${escapeHtml(k)}</th><td>${escapeHtml(v)}</td></tr>`)
+      .join("")}</tbody>`;
+    document.getElementById("prof-statutory-table").innerHTML = `<tbody>${statRows
+      .map(([k, v]) => `<tr><th>${escapeHtml(k)}</th><td>${escapeHtml(v)}</td></tr>`)
+      .join("")}</tbody>`;
+  </script>
+</body>
+</html>

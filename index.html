@@ -3,2481 +3,318 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SVL Machines - Global Industrial Machinery Supply</title>
+  <title>SVL Machines — Global Industrial Machinery &amp; Engineering Supply</title>
+  <meta name="description" content="Global exporter & wholesale supplier across 10 machinery divisions: Agricultural, Construction & Mining, Industrial, Food & Packaging, Printing, Medical, Recycling, Vehicles, Power Tools and OEM Spare Parts.">
 
-  <!-- Google Font: DM Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&family=Geist+Mono:wght@400..700&family=Geist:wght@400..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Roboto+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 
-  <!-- FontAwesome 6 for Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-  <!-- Lenis Smooth Scroll Styles -->
   <link rel="stylesheet" href="vendor/lenis.css">
-
-  <!-- Import Map for Three.js ES Module -->
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "./vendor/three.module.js"
-      }
-    }
-  </script>
-
-  <style>
-    /* ==========================================================================
-       DESIGN THEME: PREMIUM INDUSTRIAL BLUE + CINEMATIC MACHINERY PHOTOGRAPHY
-       COLOR PALETTE:
-       - Deep Navy: #07172B
-       - Dark Navy: #101D30
-       - SVL Blue: #075CCB
-       - Cyan: #20B8F0
-       - SVL Red: #EF4444
-       - Light Gray: #F1F5F9
-       - White: #FFFFFF
-       ========================================================================== */
-    :root {
-      --font-primary: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      
-      /* Core Palette */
-      --deep-navy: #07172B;
-      --dark-navy: #101D30;
-      --svl-blue: #075CCB;
-      --svl-blue-hover: #0968e3;
-      --cyan: #20B8F0;
-      --machinery-yellow: #F4B323;
-      --svl-red: #EF4444;
-      --light-gray: #F1F5F9;
-      --white: #FFFFFF;
-
-      /* Text Hierarchy */
-      --text-heading: #FFFFFF;
-      --text-body: #E2E8F0;
-      --text-secondary: #CBD5E1;
-      --text-muted: #94A3B8;
-
-      /* Borders & Accents */
-      --border-subtle: rgba(255, 255, 255, 0.10);
-      --border-cyan: rgba(32, 184, 240, 0.22);
-      --border-cyan-hover: rgba(32, 184, 240, 0.55);
-
-      /* Card Backgrounds (Subtle, clean dark navy - NO excessive glass blur) */
-      --card-navy: rgba(16, 29, 48, 0.82);
-      --card-navy-solid: #101D30;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: var(--font-primary);
-    }
-
-    html {
-      scroll-behavior: auto;
-      background-color: var(--deep-navy);
-      color: var(--text-body);
-    }
-
-    body {
-      position: relative;
-      overflow-x: hidden;
-      min-height: 100vh;
-      line-height: 1.6;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    ul {
-      list-style: none;
-    }
-
-    /* Helper utility classes */
-    .text-cyan { color: var(--cyan); }
-    .text-red { color: var(--svl-red); }
-    .text-white { color: var(--white); }
-    .text-yellow { color: var(--machinery-yellow) !important; }
-
-    /* ==========================================================================
-       FIXED BACKGROUND CANVAS (ANIMATED 4K MACHINERY PHOTOGRAPHY)
-       ========================================================================== */
-    #background-canvas-container {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    #bg-canvas {
-      width: 100vw;
-      height: 100vh;
-      display: block;
-    }
-
-    #page-content {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-    }
-
-    /* ==========================================================================
-       WHITE THEME TOP BAR (PRESERVED FUNCTIONALITY, NO HARD LINE)
-       ========================================================================== */
-    .top-bar {
-      background: var(--white);
-      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-      color: #334155;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 9px 6%;
-      font-size: 13.5px;
-      font-weight: 500;
-      position: relative;
-      z-index: 1001;
-    }
-
-    .top-bar .contact-info {
-      display: flex;
-      gap: 24px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .top-bar .contact-info a {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: #334155;
-      transition: color 0.25s ease;
-    }
-
-    .top-bar .contact-info a i {
-      color: var(--svl-blue);
-      font-size: 13px;
-    }
-
-    .top-bar .contact-info a:hover {
-      color: var(--svl-blue);
-    }
-
-    .top-bar .social-cart {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .top-bar .social-cart a {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: rgba(0, 0, 0, 0.04);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      color: #475569;
-      border: 1px solid rgba(0, 0, 0, 0.08);
-      transition: all 0.25s ease;
-    }
-
-    .top-bar .social-cart a:hover {
-      background: var(--svl-blue);
-      color: var(--white);
-      transform: translateY(-2px);
-      box-shadow: 0 4px 10px rgba(7, 92, 203, 0.25);
-    }
-
-    .cart-btn {
-      margin-left: 8px;
-      cursor: pointer;
-      background: rgba(7, 92, 203, 0.06);
-      border: 1px solid rgba(7, 92, 203, 0.18);
-      color: var(--svl-blue);
-      padding: 5px 14px;
-      border-radius: 20px;
-      font-size: 12.5px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: all 0.25s ease;
-    }
-
-    .cart-btn:hover {
-      background: var(--svl-blue);
-      color: var(--white);
-    }
-
-    /* ==========================================================================
-       WHITE NAVIGATION BAR (PRESERVED LOGO, LINKS, BLUE QUOTE BUTTON)
-       ========================================================================== */
-    header {
-      background: var(--white);
-      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 6%;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-    }
-
-    .scroll-progress-bar {
-      position: absolute;
-      bottom: -1px;
-      left: 0;
-      width: 100%;
-      height: 2.5px;
-      background: linear-gradient(90deg, var(--svl-blue) 0%, var(--cyan) 100%);
-      transform: scaleX(0);
-      transform-origin: left center;
-      pointer-events: none;
-      will-change: transform;
-    }
-
-    .logo-container {
-      display: flex;
-      align-items: center;
-    }
-
-    .logo-container img {
-      height: 44px;
-      width: auto;
-      object-fit: contain;
-      display: block;
-      transition: transform 0.25s ease;
-    }
-
-    .logo-container:hover img {
-      transform: scale(1.02);
-    }
-
-    nav ul {
-      display: flex;
-      gap: 26px;
-      align-items: center;
-    }
-
-    nav ul li a {
-      font-weight: 600;
-      color: var(--dark-navy);
-      font-size: 14px;
-      letter-spacing: -0.2px;
-      position: relative;
-      padding: 6px 0;
-      white-space: nowrap;
-    }
-
-    nav ul li a::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 0%;
-      height: 2px;
-      background: var(--svl-blue);
-      transition: width 0.25s ease;
-      border-radius: 2px;
-    }
-
-    nav ul li a:hover {
-      color: var(--svl-blue);
-    }
-
-    nav ul li a:hover::after {
-      width: 100%;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .search-icon {
-      font-size: 15px;
-      cursor: pointer;
-      color: #475569;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: rgba(0, 0, 0, 0.04);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid rgba(0, 0, 0, 0.08);
-      transition: all 0.25s ease;
-    }
-
-    .search-icon:hover {
-      color: var(--svl-blue);
-      border-color: var(--svl-blue);
-      background: rgba(7, 92, 203, 0.08);
-    }
-
-    .quote-nav-btn {
-      background: var(--svl-blue);
-      color: var(--white);
-      font-weight: 700;
-      font-size: 13.5px;
-      padding: 9px 20px;
-      border-radius: 6px;
-      box-shadow: 0 4px 14px rgba(7, 92, 203, 0.25);
-      transition: all 0.25s ease;
-      white-space: nowrap;
-    }
-
-    .quote-nav-btn:hover {
-      background: var(--svl-blue-hover);
-      box-shadow: 0 6px 18px rgba(7, 92, 203, 0.4);
-      transform: translateY(-1px);
-    }
-
-    .hamburger {
-      display: none;
-      font-size: 22px;
-      cursor: pointer;
-      color: var(--dark-navy);
-      padding: 5px;
-    }
-
-    /* ==========================================================================
-       HERO SECTION - CINEMATIC INDUSTRIAL DIRECTIONAL OVERLAY
-       ========================================================================== */
-    .hero {
-      position: relative;
-      width: 100%;
-      min-height: 88vh;
-      display: flex;
-      align-items: center;
-      padding: 80px 8%;
-      overflow: hidden;
-    }
-
-    /* Cinematic dark navy gradient: dark on left for text readability, 
-       100% transparent on right for crystal-clear excavator visibility.
-       Clean, natural industrial directional gradient without any blur color glow. */
-    .hero-gradient-overlay {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      background: linear-gradient(
-        90deg,
-        var(--deep-navy) 0%,
-        rgba(7, 23, 43, 0.94) 30%,
-        rgba(7, 23, 43, 0.55) 52%,
-        rgba(7, 23, 43, 0.12) 72%,
-        transparent 88%
-      );
-    }
-
-    /* Direct text over background - NO frosted glass card */
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      max-width: 660px;
-      background: transparent;
-      padding: 0;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      color: var(--cyan);
-      margin-bottom: 20px;
-      will-change: transform, opacity;
-    }
-
-    .hero-badge .badge-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 10px var(--cyan);
-    }
-
-    .hero-text h1 {
-      font-size: 64px;
-      font-weight: 900;
-      color: var(--white);
-      line-height: 1.05;
-      letter-spacing: -1.5px;
-      text-transform: uppercase;
-      margin-bottom: 22px;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
-      will-change: transform, opacity;
-    }
-
-    .hero-text h1 .highlight-today {
-      color: var(--svl-red);
-      text-shadow: 0 2px 20px rgba(239, 68, 68, 0.4);
-    }
-
-    .hero-tagline {
-      font-size: 17.5px;
-      color: var(--text-secondary);
-      margin-bottom: 36px;
-      max-width: 550px;
-      line-height: 1.65;
-      font-weight: 400;
-      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
-      will-change: transform, opacity;
-    }
-
-    .hero-cta-group {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      align-items: center;
-      will-change: transform, opacity;
-    }
-
-    .btn-explore {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--svl-blue);
-      color: var(--white);
-      font-weight: 700;
-      font-size: 15px;
-      letter-spacing: 0.2px;
-      padding: 15px 32px;
-      border-radius: 6px;
-      box-shadow: 0 4px 16px rgba(7, 92, 203, 0.4);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .btn-explore:hover {
-      background: var(--svl-blue-hover);
-      box-shadow: 0 6px 24px rgba(7, 92, 203, 0.6);
-      transform: translateY(-2px);
-      color: var(--white);
-    }
-
-    .btn-explore i {
-      transition: transform 0.25s ease;
-      font-size: 13px;
-    }
-
-    .btn-explore:hover i {
-      transform: translateX(4px);
-    }
-
-    .btn-quote-hero {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(7, 23, 43, 0.5);
-      color: var(--white);
-      font-weight: 600;
-      font-size: 15px;
-      letter-spacing: 0.2px;
-      padding: 15px 30px;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .btn-quote-hero:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(255, 255, 255, 0.7);
-      transform: translateY(-2px);
-      color: var(--white);
-    }
-
-    /* ==========================================================================
-       SECTION HEADERS (CONSISTENT CORPORATE IDENTITY)
-       ========================================================================== */
-    .section-header-wrap {
-      margin-bottom: 35px;
-    }
-
-    .section-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12.5px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--cyan);
-      margin-bottom: 10px;
-    }
-
-    .section-title {
-      font-size: 32px;
-      font-weight: 800;
-      color: var(--white);
-      letter-spacing: -0.5px;
-      line-height: 1.2;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
-    }
-
-    .section-desc {
-      font-size: 16px;
-      color: var(--text-secondary);
-      max-width: 620px;
-      margin-top: 8px;
-    }
-
-    /* ==========================================================================
-       PRODUCTS & SERVICES SECTION (INDIVIDUAL CARDS, NO OVERSIZED GLASS BOX)
-       ========================================================================== */
-    .services-section {
-      padding: 60px 6% 40px 6%;
-      position: relative;
-    }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 20px;
-      margin-bottom: 40px;
-    }
-
-    .service-card {
-      background: var(--card-navy);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      box-shadow: 0 6px 20px rgba(7, 23, 43, 0.5);
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      cursor: pointer;
-    }
-
-    .service-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--border-cyan-hover);
-      box-shadow: 0 10px 30px rgba(7, 23, 43, 0.8), 0 0 15px rgba(32, 184, 240, 0.15);
-    }
-
-    .service-icon-box {
-      width: 48px;
-      height: 48px;
-      border-radius: 10px;
-      background: rgba(32, 184, 240, 0.10);
-      border: 1px solid var(--border-cyan);
-      color: var(--cyan);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      transition: all 0.3s ease;
-    }
-
-    .service-card:hover .service-icon-box {
-      background: var(--cyan);
-      color: var(--deep-navy);
-      transform: scale(1.05);
-    }
-
-    .service-card h3 {
-      font-size: 17.5px;
-      font-weight: 700;
-      color: var(--white);
-      line-height: 1.3;
-    }
-
-    .service-card p {
-      font-size: 14px;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-
-    /* Dedicated Global Reach & Logistics Card */
-    .global-reach-card {
-      background: var(--card-navy);
-      border: 1px solid var(--border-cyan);
-      border-radius: 14px;
-      padding: 35px 40px;
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 35px;
-      align-items: center;
-      box-shadow: 0 8px 30px rgba(7, 23, 43, 0.6);
-      margin-top: 10px;
-    }
-
-    .reach-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--cyan);
-      margin-bottom: 12px;
-    }
-
-    .global-reach-card h3 {
-      font-size: 28px;
-      font-weight: 800;
-      color: var(--white);
-      line-height: 1.25;
-      margin-bottom: 14px;
-    }
-
-    .global-reach-card p {
-      color: var(--text-body);
-      font-size: 15px;
-      margin-bottom: 24px;
-      line-height: 1.6;
-    }
-
-    .reach-stats {
-      display: flex;
-      gap: 30px;
-      flex-wrap: wrap;
-    }
-
-    .stat-item {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .stat-number {
-      font-size: 26px;
-      font-weight: 800;
-      color: var(--cyan);
-      line-height: 1;
-      margin-bottom: 4px;
-    }
-
-    .stat-label {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .global-reach-map {
-      background: rgba(7, 23, 43, 0.6);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .global-reach-map img {
-      width: 100%;
-      height: auto;
-      opacity: 0.88;
-      filter: invert(1) hue-rotate(185deg) brightness(1.2);
-    }
-
-    /* ==========================================================================
-       IMAGE GALLERY / CATEGORIES (CLEAN, SHARP IMAGES, 12PX RADIUS)
-       ========================================================================== */
-    .gallery-section {
-      padding: 30px 6%;
-      position: relative;
-    }
-
-    .gallery-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .gallery-title-group {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .gallery-category-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-      background: rgba(32, 184, 240, 0.12);
-      border: 1px solid var(--border-cyan);
-      color: var(--cyan);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-    }
-
-    .gallery-header h2 {
-      color: var(--white);
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.3px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
-    }
-
-    .gallery-tag {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      padding: 5px 12px;
-      border-radius: 6px;
-      background: rgba(16, 29, 48, 0.8);
-      border: 1px solid var(--border-cyan);
-      color: var(--cyan);
-    }
-
-    .carousel-container {
-      --carousel-item-w: 310px;
-      --carousel-item-h: 205px;
-      --carousel-gap: 20px;
-      overflow: hidden;
-      position: relative;
-      width: 100%;
-      border-radius: 12px;
-      padding: 6px 0;
-    }
-
-    .carousel-track {
-      display: flex;
-      gap: var(--carousel-gap);
-      width: max-content;
-      animation: scrollLeft 34s linear infinite;
-    }
-
-    .carousel-track:hover {
-      animation-play-state: paused;
-    }
-
-    .carousel-item {
-      width: var(--carousel-item-w);
-      height: var(--carousel-item-h);
-      flex-shrink: 0;
-      border-radius: 12px;
-      overflow: hidden;
-      position: relative;
-      box-shadow: none !important;
-      cursor: pointer;
-      background: var(--dark-navy);
-      border: 1px solid var(--border-subtle);
-      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .carousel-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-      display: block;
-    }
-
-    .carousel-item:hover {
-      border-color: rgba(255, 255, 255, 0.3);
-      transform: translateY(-3px);
-      box-shadow: none !important;
-    }
-
-    .carousel-item:hover img {
-      transform: scale(1.06);
-    }
-
-    @keyframes scrollLeft {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(calc((var(--carousel-item-w) + var(--carousel-gap)) * -6)); }
-    }
-
-    /* ==========================================================================
-       REQUEST A CUSTOM QUOTE SECTION (DARK NAVY THEME, SHARP INPUT FIELDS)
-       ========================================================================== */
-    .quote-section {
-      padding: 50px 6% 60px 6%;
-      position: relative;
-    }
-
-    .quote-container {
-      background: var(--card-navy);
-      border: 1px solid var(--border-cyan);
-      border-radius: 16px;
-      box-shadow: 0 10px 35px rgba(7, 23, 43, 0.7);
-      padding: 48px;
-    }
-
-    .quote-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 45px;
-      align-items: center;
-    }
-
-    .quote-info-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: #E2E8F0;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 6px 14px;
-      border-radius: 6px;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      box-shadow: none;
-      margin-bottom: 16px;
-    }
-
-    .quote-info-badge i {
-      color: #CBD5E1;
-    }
-
-    .quote-info h2 {
-      font-size: 32px;
-      font-weight: 800;
-      color: var(--white);
-      margin-bottom: 14px;
-      line-height: 1.2;
-    }
-
-    .quote-info p.quote-lead {
-      color: var(--text-body);
-      font-size: 15.5px;
-      margin-bottom: 24px;
-      line-height: 1.6;
-    }
-
-    .quote-contact-details {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .contact-card-item {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      padding: 14px 18px;
-      border-radius: 10px;
-      background: var(--deep-navy);
-      border: 1px solid var(--border-subtle);
-      transition: border-color 0.25s ease;
-    }
-
-    .contact-card-item:hover {
-      border-color: var(--border-cyan);
-    }
-
-    .contact-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 8px;
-      background: rgba(32, 184, 240, 0.1);
-      border: 1px solid var(--border-cyan);
-      color: var(--cyan);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      flex-shrink: 0;
-    }
-
-    .contact-card-item strong {
-      color: var(--white);
-      font-size: 14.5px;
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    .contact-card-item p {
-      color: var(--text-secondary);
-      font-size: 13.5px;
-    }
-
-    .quote-form {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .form-group label {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-
-    .quote-form input, 
-    .quote-form select, 
-    .quote-form textarea {
-      width: 100%;
-      background: var(--deep-navy);
-      border: 1px solid var(--border-subtle);
-      padding: 13px 16px;
-      border-radius: 8px;
-      color: var(--white);
-      font-size: 14.5px;
-      outline: none;
-      transition: all 0.25s ease;
-    }
-
-    .quote-form input::placeholder,
-    .quote-form textarea::placeholder {
-      color: var(--text-muted);
-    }
-
-    .quote-form input:focus, 
-    .quote-form select:focus, 
-    .quote-form textarea:focus {
-      border-color: var(--cyan);
-      box-shadow: 0 0 0 3px rgba(32, 184, 240, 0.15);
-      background: #091c33;
-    }
-
-    .quote-form select option {
-      background: var(--deep-navy);
-      color: var(--white);
-    }
-
-    .btn-submit-quote {
-      background: var(--svl-blue);
-      color: var(--white);
-      font-weight: 700;
-      font-size: 15px;
-      padding: 14px 28px;
-      border-radius: 8px;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 4px 16px rgba(7, 92, 203, 0.35);
-      transition: all 0.25s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 6px;
-    }
-
-    .btn-submit-quote:hover {
-      background: var(--svl-blue-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 22px rgba(7, 92, 203, 0.55);
-    }
-
-    /* ==========================================================================
-       FOOTER
-       ========================================================================== */
-    footer {
-      background: var(--deep-navy);
-      border-top: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      text-align: center;
-      padding: 35px 6%;
-      position: relative;
-    }
-
-    .footer-content {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 15px;
-    }
-
-    .footer-logo {
-      background: var(--white);
-      padding: 6px 14px;
-      border-radius: 8px;
-      display: inline-block;
-    }
-
-    .footer-logo img {
-      height: 36px;
-      width: auto;
-      display: block;
-    }
-
-    footer p {
-      font-size: 13.5px;
-      color: var(--text-muted);
-    }
-
-    /* ==========================================================================
-       COMPREHENSIVE DYNAMIC RESPONSIVE SYSTEM
-       SUPPORTS: ALL DEVICES (MOBILES, TABLETS, LAPTOPS, DESKTOPS, ULTRAWIDE)
-       AND ALL ASPECT RATIOS (16:9, 16:10, 4:3, 9:16, 21:9)
-       ========================================================================== */
-
-    /* 1. Large Displays & Ultrawide (1600px+) */
-    @media (min-width: 1600px) {
-      .top-bar,
-      header,
-      footer {
-        padding-left: max(6%, calc((100% - 1560px) / 2));
-        padding-right: max(6%, calc((100% - 1560px) / 2));
-      }
-      .hero,
-      .services-section,
-      .gallery-section,
-      .quote-section {
-        max-width: 1620px;
-        margin-left: auto;
-        margin-right: auto;
-      }
-    }
-
-    /* 2. Laptops & Small Desktops (1081px - 1366px) */
-    @media (max-width: 1280px) {
-      nav ul {
-        gap: 18px;
-      }
-      nav ul li a {
-        font-size: 13.5px;
-      }
-      .quote-nav-btn {
-        padding: 8px 16px;
-        font-size: 13px;
-      }
-    }
-
-    /* 3. Tablets in Landscape & Portrait (769px - 1080px) */
-    @media (max-width: 1080px) {
-      .hamburger {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        order: 3;
-      }
-
-      .header-actions {
-        order: 2;
-        gap: 12px;
-      }
-
-      nav {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        background: var(--white);
-        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
-        padding: 24px 6%;
-        border-bottom: 2px solid var(--svl-blue);
-        z-index: 1002;
-        order: 4;
-      }
-
-      nav.active {
-        display: block;
-        animation: navSlideDown 0.25s ease-out forwards;
-      }
-
-      nav ul {
-        flex-direction: column;
-        gap: 12px;
-        align-items: flex-start;
-      }
-
-      nav ul li {
-        width: 100%;
-      }
-
-      nav ul li a {
-        font-size: 15px;
-        padding: 10px 0;
-        display: block;
-        width: 100%;
-        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-      }
-
-      .hero {
-        padding: 65px 6%;
-      }
-
-      .hero-text h1 {
-        font-size: clamp(38px, 6vw, 54px);
-      }
-
-      .global-reach-card {
-        grid-template-columns: 1fr;
-        gap: 28px;
-      }
-
-      .quote-grid {
-        grid-template-columns: 1fr;
-        gap: 32px;
-      }
-    }
-
-    /* 4. Tablets & Phablets (481px - 768px) */
-    @media (max-width: 768px) {
-      .top-bar {
-        flex-direction: column;
-        gap: 8px;
-        text-align: center;
-        padding: 8px 4%;
-      }
-
-      .top-bar .contact-info {
-        justify-content: center;
-        gap: 14px;
-      }
-
-      .hero {
-        padding: 50px 5% 45px 5%;
-        min-height: 75vh;
-        min-height: 75dvh;
-      }
-
-      /* Mobile: Vertical dark navy gradient protecting text while keeping machinery visible */
-      .hero-gradient-overlay {
-        background: linear-gradient(
-          180deg,
-          var(--deep-navy) 0%,
-          rgba(7, 23, 43, 0.94) 45%,
-          rgba(7, 23, 43, 0.65) 72%,
-          rgba(7, 23, 43, 0.15) 90%,
-          transparent 100%
-        );
-      }
-
-      .hero-text h1 {
-        font-size: clamp(32px, 7vw, 42px);
-        letter-spacing: -1px;
-      }
-
-      .hero-tagline {
-        font-size: 15px;
-        margin-bottom: 24px;
-      }
-
-      .hero-cta-group {
-        flex-direction: column;
-        width: 100%;
-        gap: 12px;
-      }
-
-      .btn-explore,
-      .btn-quote-hero {
-        width: 100%;
-        justify-content: center;
-        text-align: center;
-        padding: 14px 20px;
-        min-height: 48px;
-      }
-
-      .services-section,
-      .gallery-section,
-      .quote-section {
-        padding: 35px 4%;
-      }
-
-      .quote-container {
-        padding: 26px 18px;
-      }
-
-      .form-row {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* 5. Mobile Phones (320px - 480px) */
-    @media (max-width: 480px) {
-      .top-bar {
-        font-size: 11.5px;
-        padding: 6px 3%;
-      }
-
-      .top-bar .contact-info {
-        gap: 8px;
-      }
-
-      header {
-        padding: 10px 4%;
-      }
-
-      .logo-container img {
-        height: 34px;
-      }
-
-      .search-icon {
-        width: 32px;
-        height: 32px;
-        font-size: 13px;
-      }
-
-      .quote-nav-btn {
-        padding: 7px 12px;
-        font-size: 12px;
-      }
-
-      .hero {
-        padding: 40px 4% 35px 4%;
-        min-height: 70vh;
-        min-height: 70dvh;
-      }
-
-      .hero-badge {
-        font-size: 11px;
-        letter-spacing: 1px;
-        gap: 6px;
-      }
-
-      .hero-text h1 {
-        font-size: clamp(28px, 8.5vw, 36px);
-        letter-spacing: -0.5px;
-        margin-bottom: 16px;
-      }
-
-      .hero-tagline {
-        font-size: 14px;
-        line-height: 1.55;
-        margin-bottom: 22px;
-      }
-
-      .services-grid {
-        grid-template-columns: 1fr;
-        gap: 14px;
-      }
-
-      .service-card {
-        padding: 18px;
-      }
-
-      .global-reach-card {
-        padding: 22px 16px;
-      }
-
-      .global-reach-card h3 {
-        font-size: 20px;
-      }
-
-      .reach-stats {
-        gap: 16px;
-      }
-
-      .stat-number {
-        font-size: 22px;
-      }
-
-      .gallery-section {
-        padding: 24px 3%;
-      }
-
-      .carousel-container {
-        --carousel-item-w: 240px;
-        --carousel-item-h: 160px;
-        --carousel-gap: 14px;
-      }
-
-      .gallery-header h2 {
-        font-size: 18px;
-      }
-
-      .gallery-tag {
-        font-size: 10.5px;
-        padding: 3px 8px;
-      }
-
-      .quote-container {
-        padding: 22px 14px;
-        border-radius: 12px;
-      }
-
-      .quote-info h2 {
-        font-size: 24px;
-      }
-
-      .quote-form input,
-      .quote-form select,
-      .quote-form textarea {
-        font-size: 16px; /* Prevents auto-zoom on iOS */
-        padding: 12px 14px;
-      }
-
-      .btn-submit-quote {
-        padding: 14px 20px;
-        font-size: 14px;
-        min-height: 48px;
-      }
-
-      footer {
-        padding: 25px 4%;
-      }
-    }
-
-    /* 6. Landscape on Short Mobile Screens (Height <= 500px) */
-    @media (max-height: 500px) and (orientation: landscape) {
-      .hero {
-        min-height: auto;
-        padding: 30px 6%;
-      }
-      .hero-text h1 {
-        font-size: 28px;
-        margin-bottom: 10px;
-      }
-      .hero-tagline {
-        font-size: 13px;
-        margin-bottom: 14px;
-      }
-      .hero-cta-group {
-        flex-direction: row;
-      }
-      .btn-explore,
-      .btn-quote-hero {
-        width: auto;
-        padding: 10px 18px;
-        font-size: 13px;
-      }
-    }
-
-    @keyframes navSlideDown {
-      0% {
-        opacity: 0;
-        transform: translateY(-8px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/tailwind-hero.bundle.css">
 </head>
 <body>
 
-  <!-- FIXED BACKGROUND CANVAS (ANIMATED 4K MACHINERY PHOTOGRAPHY) -->
-  <div id="background-canvas-container">
-    <canvas id="bg-canvas"></canvas>
-  </div>
-
-  <!-- MAIN SCROLLABLE CONTENT (CINEMATIC INDUSTRIAL THEME) -->
   <div id="page-content">
+    <div id="site-header-slot"></div>
 
-    <!-- TOP BAR (WHITE THEME, NO HARD TOP/BOTTOM LINES) -->
-    <div class="top-bar">
-      <div class="contact-info">
-        <a href="tel:8618548652"><i class="fas fa-phone"></i> 8618548652</a>
-        <a href="mailto:svlmachines2226@gmail.com"><i class="fas fa-envelope"></i> svlmachines2226@gmail.com</a>
-      </div>
-      <div class="social-cart">
-        <a href="#" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-        <a href="#" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
-        <a href="#" target="_blank" title="Google Plus"><i class="fab fa-google-plus-g"></i></a>
-        <a href="#" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="#" target="_blank" title="RSS"><i class="fas fa-rss"></i></a>
-        <span class="cart-btn" onclick="alert('Your cart is currently empty.')">
-          <i class="fas fa-shopping-cart"></i> 0 Items
-        </span>
-      </div>
-    </div>
-
-    <!-- STICKY WHITE NAVBAR WITH PRESERVED LOGO, LINKS, & BLUE QUOTE BUTTON -->
-    <header>
-      <div class="logo-container">
-        <a href="#home">
-          <img src="SVL Logo.png" alt="SVL Machines Logo">
-        </a>
-      </div>
-
-      <div class="hamburger" id="hamburger-btn" onclick="document.getElementById('mobile-nav').classList.toggle('active')">
-        <i class="fas fa-bars"></i>
-      </div>
-
-      <nav id="mobile-nav">
-        <ul>
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About Us</a></li>
-          <li><a href="#accessories-attachments">Accessories & Attachments</a></li>
-          <li><a href="#components-spare-parts">Components & Spare Parts</a></li>
-          <li><a href="#products">Products</a></li>
-          <li><a href="#quote">Request a Quote</a></li>
-          <li><a href="#contact">Contact Us</a></li>
-        </ul>
-      </nav>
-
-      <div class="header-actions">
-        <div class="search-icon" onclick="alert('Search functionality coming soon!')" title="Search">
-          <i class="fas fa-search"></i>
-        </div>
-        <a href="#quote" class="quote-nav-btn">Request a Quote</a>
-      </div>
-      <div class="scroll-progress-bar" aria-hidden="true"></div>
-    </header>
-
-    <!-- HERO SECTION - CINEMATIC INDUSTRIAL HEAVY MACHINERY OVERLAY -->
-    <section class="hero" id="home">
-      <!-- Dark navy left-to-right gradient: dark for text readability on left, 
-           100% transparent on right to showcase sharp excavator photography -->
-      <div class="hero-gradient-overlay"></div>
-
-      <div class="hero-content">
-        <div class="hero-badge">
-          <span class="badge-dot"></span> Heavy Machinery & Industrial Engineering
-        </div>
-        <div class="hero-text">
-          <h1>MOVING<br>TOMORROW,<br><span class="highlight-today">TODAY</span></h1>
-        </div>
-        <p class="hero-tagline">
-          Global supplier of premium industrial machinery, agricultural equipment, commercial vehicles, and certified spare parts engineered for high performance.
-        </p>
-        <div class="hero-cta-group">
-          <a href="#products" class="btn-explore">
-            Explore Products <i class="fas fa-arrow-right"></i>
-          </a>
-          <a href="#quote" class="btn-quote-hero">
-            Request a Quote
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- PRODUCTS & SERVICES SECTION (INDIVIDUAL CARDS, NO OVERSIZED GLASS CONTAINER) -->
-    <section class="services-section" id="about">
-      <div class="section-header-wrap">
-        <span class="section-eyebrow"><i class="fas fa-industry"></i> SVL ENGINEERING & SUPPLY</span>
-        <h2 class="section-title"><span class="text-yellow">Our Products &</span> <span class="text-cyan">Services</span></h2>
-        <p class="section-desc">Supplying heavy industries worldwide with certified machinery, robust equipment, and dedicated logistics solutions.</p>
-      </div>
-
-      <div class="services-grid">
-        <div class="service-card">
-          <div class="service-icon-box"><i class="fas fa-tractor"></i></div>
-          <h3>Agricultural & Farm Machinery</h3>
-          <p>Tractors, combine harvesters, precision seeders, and specialized farm implements.</p>
-        </div>
-
-        <div class="service-card">
-          <div class="service-icon-box"><i class="fas fa-trowel-bricks"></i></div>
-          <h3>Construction & Mining Machinery</h3>
-          <p>Excavators, wheel loaders, heavy dumpers, bulldozers, and quarry crushers.</p>
-        </div>
-
-        <div class="service-card">
-          <div class="service-icon-box"><i class="fas fa-industry"></i></div>
-          <h3>Industrial & Manufacturing Machinery</h3>
-          <p>CNC machining centers, automated assembly lines, presses, and robotic units.</p>
-        </div>
-
-        <div class="service-card">
-          <div class="service-icon-box"><i class="fas fa-cogs"></i></div>
-          <h3>Food Processing & Packaging</h3>
-          <p>Sanitary food lines, canning automation, sealing units, and sterile packaging.</p>
-        </div>
-
-        <div class="service-card">
-          <div class="service-icon-box"><i class="fas fa-bolt"></i></div>
-          <h3>Electrical, Power & Generators</h3>
-          <p>Industrial diesel power plants, high-output generators, transformers, and switchgear.</p>
-        </div>
-
-        <div class="service-card">
-          <div class="service-icon-box"><i class="fas fa-truck"></i></div>
-          <h3>Automobile & Commercial Vehicles</h3>
-          <p>Prime movers, tipper trucks, transit concrete mixers, and heavy haulers.</p>
-        </div>
-
-        <div class="service-card">
-          <div class="service-icon-box"><i class="fas fa-plus-square"></i></div>
-          <h3>Medical & Cleaning Equipment</h3>
-          <p>Sanitization plants, cleanroom scrubbers, vacuum road sweepers, and waste washers.</p>
-        </div>
-
-        <div class="service-card">
-          <div class="service-icon-box"><i class="fas fa-recycle"></i></div>
-          <h3>Recycling & Waste Management</h3>
-          <p>Industrial shredders, scrap metal balers, optical sorters, and bio-waste systems.</p>
-        </div>
-
-        <div class="service-card">
-          <div class="service-icon-box"><i class="fas fa-wrench"></i></div>
-          <h3>Power Tools & Printing Machinery</h3>
-          <p>Hydraulic torque tools, sheet-fed offset presses, laser cutters, and welders.</p>
-        </div>
-
-        <div class="service-card">
-          <div class="service-icon-box"><i class="fas fa-cog"></i></div>
-          <h3>Components & Spare Parts</h3>
-          <p>Hydraulic pumps, slew bearings, undercarriages, engine blocks, and seal kits.</p>
-        </div>
-      </div>
-
-      <!-- GLOBAL REACH & LOGISTICS CARD -->
-      <div class="global-reach-card">
-        <div class="global-reach-content">
-          <span class="reach-tag"><i class="fas fa-globe-americas"></i> WORLDWIDE NETWORK</span>
-          <h3><span class="text-yellow">Quality Machines</span> <span class="text-white">•</span> <span class="text-white">Reliable Supply</span> <span class="text-white">•</span> <span class="text-cyan">Global Reach</span></h3>
-          <p>
-            SVL delivers fully inspected machinery directly to ports and project sites worldwide. Comprehensive pre-shipment inspections, multi-modal containerization, and customs support guarantee seamless delivery.
-          </p>
-          <div class="reach-stats">
-            <div class="stat-item">
-              <span class="stat-number">45+</span>
-              <span class="stat-label">Countries Supplied</span>
+    <main>
+      <!-- ====================================================================
+           HERO SECTION (#home)
+           ==================================================================== -->
+      <section class="hero-section" id="home">
+        <div class="container hero-grid">
+          <div class="hero-left">
+            <div class="hero-kicker">
+              <span class="kicker-dot" aria-hidden="true"></span>
+              <span>Heavy Machinery &amp; Industrial Engineering</span>
             </div>
-            <div class="stat-item">
-              <span class="stat-number">100%</span>
-              <span class="stat-label">Certified Inspections</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-number">24/7</span>
-              <span class="stat-label">Port Logistics Support</span>
-            </div>
-          </div>
-        </div>
-        <div class="global-reach-map">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg" alt="SVL Global Delivery Map">
-        </div>
-      </div>
-    </section>
-
-    <!-- DYNAMIC INFRASTRUCTURE / GALLERY CAROUSELS -->
-    <div id="products"></div>
-    <div id="dynamic-categories-container"></div>
-
-    <!-- REQUEST A CUSTOM QUOTE SECTION (DARK NAVY THEME, HIGH VISIBILITY) -->
-    <section class="quote-section" id="quote">
-      <div class="quote-container">
-        <div class="quote-grid">
-          <div class="quote-info">
-            <span class="quote-info-badge"><i class="fas fa-file-invoice-dollar"></i> FAST PROCUREMENT</span>
-            <h2><span class="text-yellow">Request a</span> <span class="text-cyan">Custom Quote</span></h2>
-            <p class="quote-lead">
-              Connect directly with our engineering specialists. We source, inspect, and ship global machinery directly to your project location with comprehensive warranties.
+            <h1 class="hero-title">
+              MOVING<br>
+              TOMORROW,<br>
+              <span class="accent-red">TODAY</span>
+            </h1>
+            <p class="hero-lead">
+              Global supplier of premium industrial machinery, agricultural equipment, commercial vehicles, and certified spare parts engineered for high performance.
             </p>
-            <div class="quote-contact-details">
-              <div class="contact-card-item">
-                <div class="contact-icon"><i class="fas fa-phone-volume"></i></div>
+            <div class="hero-cta-row">
+              <a href="#products" class="btn-hero-primary">
+                <span>Explore Products</span>
+                <i class="fas fa-arrow-right"></i>
+              </a>
+              <a href="#quote" class="btn-hero-secondary">
+                <span>Request a Quote</span>
+              </a>
+            </div>
+            <div class="hero-metrics">
+              <div>
+                <span class="hero-metric-val">10</span>
+                <span class="hero-metric-label">Industrial Divisions</span>
+              </div>
+              <div>
+                <span class="hero-metric-val" id="hero-model-count">823+</span>
+                <span class="hero-metric-label">Cataloged Equipment</span>
+              </div>
+              <div>
+                <span class="hero-metric-val">100%</span>
+                <span class="hero-metric-label">Quality &amp; Delivery Score</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual-stage" id="hero-visual-stage"></div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           OUR PRODUCTS & SERVICES 10-BOX GRID (#services-overview)
+           ==================================================================== -->
+      <section class="svl-services-overview" id="services-overview" aria-label="Our Products and Services Overview">
+        <div class="container">
+          <div class="svl-services-head">
+            <span class="svl-services-eyebrow">SVL ENGINEERING &amp; SUPPLY</span>
+            <h2 class="svl-services-title">Our <span>Products &amp; Services</span></h2>
+            <p class="svl-services-subtitle">
+              Supplying heavy industries worldwide with certified machinery, robust equipment, and dedicated logistics solutions.
+            </p>
+          </div>
+
+          <div class="svl-services-grid">
+            <a href="category.html?cat=agricultural" class="svl-service-box">
+              <div class="svl-service-icon"><i class="fas fa-tractor"></i></div>
+              <h3>Agricultural &amp; Farm Machinery</h3>
+              <p>Tractors, combine harvesters, precision seeders, and specialized farm implements.</p>
+            </a>
+
+            <a href="category.html?cat=construction" class="svl-service-box">
+              <div class="svl-service-icon"><i class="fas fa-trowel-bricks"></i></div>
+              <h3>Construction &amp; Mining Machinery</h3>
+              <p>Excavators, wheel loaders, heavy dumpers, bulldozers, and quarry crushers.</p>
+            </a>
+
+            <a href="category.html?cat=industrial" class="svl-service-box">
+              <div class="svl-service-icon"><i class="fas fa-industry"></i></div>
+              <h3>Industrial &amp; Manufacturing Machinery</h3>
+              <p>CNC machining centers, automated assembly lines, presses, and robotic units.</p>
+            </a>
+
+            <a href="category.html?cat=food-processing" class="svl-service-box">
+              <div class="svl-service-icon"><i class="fas fa-gears"></i></div>
+              <h3>Food Processing &amp; Packaging</h3>
+              <p>Sanitary food lines, canning automation, sealing units, and sterile packaging.</p>
+            </a>
+
+            <a href="category.html?cat=industrial&amp;title=Electrical%2C%20Power%20%26%20Generators" class="svl-service-box">
+              <div class="svl-service-icon"><i class="fas fa-bolt"></i></div>
+              <h3>Electrical, Power &amp; Generators</h3>
+              <p>Industrial diesel power plants, high-output generators, transformers, and switchgear.</p>
+            </a>
+
+            <a href="category.html?cat=commercial-vehicles" class="svl-service-box">
+              <div class="svl-service-icon"><i class="fas fa-truck"></i></div>
+              <h3>Automobile &amp; Commercial Vehicles</h3>
+              <p>Prime movers, tipper trucks, transit concrete mixers, and heavy haulers.</p>
+            </a>
+
+            <a href="category.html?cat=medical-cleaning" class="svl-service-box">
+              <div class="svl-service-icon"><i class="fas fa-square-plus"></i></div>
+              <h3>Medical &amp; Cleaning Equipment</h3>
+              <p>Sanitization plants, cleanroom scrubbers, vacuum road sweepers, and waste washers.</p>
+            </a>
+
+            <a href="category.html?cat=recycling-waste" class="svl-service-box">
+              <div class="svl-service-icon"><i class="fas fa-recycle"></i></div>
+              <h3>Recycling &amp; Waste Management</h3>
+              <p>Industrial shredders, scrap metal balers, optical sorters, and bio-waste systems.</p>
+            </a>
+
+            <a href="category.html?cat=power-tools,printing-machinery&amp;title=Power%20Tools%20%26%20Printing%20Machinery" class="svl-service-box">
+              <div class="svl-service-icon"><i class="fas fa-print"></i></div>
+              <h3>Power Tools &amp; Printing Machinery</h3>
+              <p>Hydraulic torque tools, sheet-fed offset presses, laser cutters, and welders.</p>
+            </a>
+
+            <a href="category.html?cat=components-parts" class="svl-service-box">
+              <div class="svl-service-icon"><i class="fas fa-cogs"></i></div>
+              <h3>Components &amp; Spare Parts</h3>
+              <p>Hydraulic pumps, slew bearings, undercarriages, engine blocks, and seal kits.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           EDITORIAL STICKY STACKING 10-SERVICE CARDS (#products)
+           ==================================================================== -->
+      <section class="ed-stack-section" id="products" aria-label="10 Industrial Service Divisions Editorial Stack"></section>
+
+      <!-- ====================================================================
+           REQUEST LATEST PRICE & TECHNICAL QUOTE (#quote)
+           Positioned immediately below #products AND directly above #leadership
+           ==================================================================== -->
+      <section class="quote-section" id="quote">
+        <div class="container quote-grid">
+          <div>
+            <span class="section-eyebrow"><i class="fas fa-file-signature"></i> Direct Procurement &amp; Engineering Desk</span>
+            <h2 class="section-heading">Request Latest Price &amp; Technical Quote</h2>
+            <p class="cat-description" style="margin-top:12px;">
+              Share your required equipment model, capacity, voltage (50Hz/60Hz), or destination port directly with SVL Machines for itemized EXW, FOB, or CIF quotations.
+            </p>
+
+            <div class="quote-contact-list">
+              <div class="quote-contact-card">
+                <div class="quote-contact-icon"><i class="fas fa-phone-volume"></i></div>
                 <div>
-                  <strong>Direct Line</strong>
-                  <p>+91 8618548652</p>
+                  <strong>Direct Inquiry Desk</strong>
+                  <div style="color:var(--text-secondary);font-size:14px;">07942550642 &bull; +91 8618548652</div>
                 </div>
               </div>
-              <div class="contact-card-item">
-                <div class="contact-icon"><i class="fas fa-envelope-open-text"></i></div>
+              <div class="quote-contact-card">
+                <div class="quote-contact-icon"><i class="fas fa-envelope-open-text"></i></div>
                 <div>
-                  <strong>Email Inquiries</strong>
-                  <p>svlmachines2226@gmail.com</p>
+                  <strong>Official Email &amp; Statutory ID</strong>
+                  <div style="color:var(--text-secondary);font-size:14px;">svlmachines2226@gmail.com &bull; GST: 29AXDPP3892P1ZH</div>
                 </div>
               </div>
-              <div class="contact-card-item">
-                <div class="contact-icon"><i class="fas fa-globe-americas"></i></div>
+              <div class="quote-contact-card">
+                <div class="quote-contact-icon"><i class="fas fa-ship"></i></div>
                 <div>
-                  <strong>Supply Logistics</strong>
-                  <p>Worldwide Freight & Port Delivery</p>
+                  <strong>Dispatch &amp; Payment Modes</strong>
+                  <div style="color:var(--text-secondary);font-size:14px;">By Road &bull; IEC AXDPP3892P Export &bull; Bank Transfer / Cheque / DD</div>
                 </div>
               </div>
             </div>
           </div>
 
-          <form class="quote-form" onsubmit="event.preventDefault(); alert('Thank you! Your quote request has been sent to our sales team.');">
-            <div class="form-row">
-              <div class="form-group">
-                <label>Your Name</label>
-                <input type="text" placeholder="John Doe" required>
+          <form class="quote-form" id="svl-quote-form">
+            <div class="form-grid-2">
+              <div class="form-field">
+                <label for="quote-name">Full Name</label>
+                <input type="text" id="quote-name" placeholder="Your full name" required>
               </div>
-              <div class="form-group">
-                <label>Email Address</label>
-                <input type="email" placeholder="john@company.com" required>
+              <div class="form-field">
+                <label for="quote-email">Business Email</label>
+                <input type="email" id="quote-email" placeholder="procurement@company.com" required>
               </div>
             </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label>Phone Number</label>
-                <input type="tel" placeholder="+91 00000 00000" required>
+
+            <div class="form-grid-2">
+              <div class="form-field">
+                <label for="quote-phone">Phone / WhatsApp</label>
+                <input type="tel" id="quote-phone" placeholder="+91 00000 00000" required>
               </div>
-              <div class="form-group">
-                <label>Machinery Category</label>
-                <select required>
-                  <option value="" disabled selected>Select Category</option>
-                  <option value="agricultural">Agricultural & Farm Machinery</option>
-                  <option value="construction">Construction & Mining Machinery</option>
-                  <option value="industrial">Industrial & Manufacturing</option>
-                  <option value="food">Food Processing & Packaging</option>
-                  <option value="power">Electrical, Power & Generators</option>
-                  <option value="automobile">Automobile & Commercial Vehicles</option>
-                  <option value="medical">Medical & Cleaning Equipment</option>
-                  <option value="recycling">Recycling & Waste Management</option>
-                  <option value="tools">Power Tools & Printing Machinery</option>
-                  <option value="accessories">Accessories & Attachments</option>
-                  <option value="spare-parts">Components & Spare Parts</option>
+              <div class="form-field">
+                <label for="quote-category">Service Division (10 Categories)</label>
+                <select id="quote-category" required>
+                  <option value="" disabled selected>Select Service Category (01 – 10)</option>
                 </select>
               </div>
             </div>
-            <div class="form-group">
-              <label>Project Requirements & Equipment Details</label>
-              <textarea rows="4" placeholder="Specify machine models, required capacity, destination port, or procurement timeline..." required></textarea>
+
+            <div class="form-field">
+              <label for="quote-model">Equipment / Model Reference (Price on Request)</label>
+              <input type="text" id="quote-model" placeholder="e.g., Agricultural Baler, All Terrain Cranes, Screw Air Compressor">
             </div>
+
+            <div class="form-field">
+              <label for="quote-notes">Required Specifications, Quantity &amp; Destination Port</label>
+              <textarea id="quote-notes" rows="3" placeholder="Mention capacity, voltage, quantity, and city/port..." required></textarea>
+            </div>
+
             <button type="submit" class="btn-submit-quote">
-              <i class="fas fa-paper-plane"></i> Submit Request for Quote
+              <i class="fas fa-paper-plane"></i>
+              <span>Request Best Price Quote</span>
             </button>
+            <div class="quote-status-msg" id="quote-status-msg" hidden role="status" aria-live="polite"></div>
           </form>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- FOOTER -->
-    <footer id="contact">
-      <div class="footer-content">
-        <div class="footer-logo">
-          <img src="SVL Logo.png" alt="SVL Machines Logo">
+      <!-- ====================================================================
+           DRIVEN BY ENGINEERING & GLOBAL TRADE SPECIALISTS (#leadership) ABOVE FOOTER
+           ==================================================================== -->
+      <section class="leadership-section" id="leadership">
+        <div class="container">
+          <div class="section-header-centered">
+            <span class="section-eyebrow"><i class="fas fa-users-gear"></i> Executive Leadership</span>
+            <h2 class="section-heading">Driven by Engineering &amp; Global Trade Specialists</h2>
+            <p>Led by Proprietor Kashinath Dhulappa Patil across Bidar &amp; Pune operations with vendor verification, Factory Acceptance Testing, and pan-India / global export logistics.</p>
+          </div>
+
+          <div class="leadership-grid">
+            <article class="team-card is-director">
+              <div class="team-photo-wrap">
+                <img src="assets/team/director.jpg" alt="Kashinath Dhulappa Patil — Proprietor at SVL Machines" loading="lazy">
+                <span class="team-role-pill"><i class="fas fa-award"></i> Proprietor &amp; Director</span>
+              </div>
+              <div class="team-body">
+                <h3 class="team-name">Kashinath Dhulappa Patil</h3>
+                <div class="team-title">Proprietor &amp; Principal — SVL Machines</div>
+                <p class="team-bio">
+                  Directing multi-division industrial machinery sourcing, OEM alliances, and turnkey equipment fulfillment since 2010 across all 10 specialized engineering divisions.
+                </p>
+                <div class="team-credentials">
+                  <span>Est. 2010</span>
+                  <span>IEC AXDPP3892P</span>
+                  <span>TrustSEAL Verified</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="team-card">
+              <div class="team-photo-wrap">
+                <img src="assets/team/engineering-head.jpg" alt="Engineering &amp; Quality Assurance Specialist" loading="lazy">
+                <span class="team-role-pill">Engineering</span>
+              </div>
+              <div class="team-body">
+                <h3 class="team-name">Engineering &amp; Quality Inspection</h3>
+                <div class="team-title">Pre-Shipment FAT &amp; Standards Verification</div>
+                <p class="team-bio">
+                  Conducts Factory Acceptance Testing, hydraulic &amp; electrical diagnostics (50Hz/60Hz), and strict OEM component cross-referencing prior to container crating.
+                </p>
+                <div class="team-credentials">
+                  <span>FAT Inspection</span>
+                  <span>ISO / CE Checks</span>
+                  <span>100% Quality Score</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="team-card">
+              <div class="team-photo-wrap">
+                <img src="assets/team/logistics-head.jpg" alt="Global Supply &amp; Port Logistics Specialist" loading="lazy">
+                <span class="team-role-pill">Logistics</span>
+              </div>
+              <div class="team-body">
+                <h3 class="team-name">Global Supply &amp; Port Logistics</h3>
+                <div class="team-title">Road Freight, Breakbulk &amp; Ro-Ro Export</div>
+                <p class="team-bio">
+                  Coordinates heavy flat-rack ocean freight, domestic PAN-India transport, and rapid spare-parts dispatch supported by Bank of Baroda &amp; Canara Bank trade channels.
+                </p>
+                <div class="team-credentials">
+                  <span>Breakbulk &amp; Ro-Ro</span>
+                  <span>Export Customs</span>
+                  <span>100% Delivery Score</span>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
-        <p>&copy; 2024 SVL Machines. All Rights Reserved. Global Machinery Supply & Engineering Solutions.</p>
-      </div>
-    </footer>
+      </section>
+    </main>
 
+    <div id="site-footer-slot"></div>
   </div>
 
-  <!-- JAVASCRIPT: BACKGROUND ANIMATION ENGINE & GALLERY CAROUSELS -->
-  <script>
-    // =========================================================================
-    // 1. DATA: CATEGORIES, ACCESSORIES & SPARE PARTS
-    // =========================================================================
-    const categories = [
-      { 
-        title: "Agricultural & Farm Machinery", 
-        slug: "agricultural-farm-machinery",
-        icon: "fa-tractor", 
-        images: [
-          "https://images.unsplash.com/photo-1592982537447-7440770cbfc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1589923188900-85dae523342b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1563514227147-6d2ff665a6a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1530267981375-f0de937f5f13?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-        ]
-      },
-      { 
-        title: "Construction & Mining Machinery", 
-        slug: "construction-mining-machinery",
-        icon: "fa-trowel-bricks", 
-        images: [
-          "https://images.unsplash.com/photo-1579412690850-bd41cd0af397?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1508450859948-4e04fabaa4ea?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1584467541268-b040f83be3fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1590486803833-1c5dc8ddd4c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-        ]
-      },
-      { 
-        title: "Industrial & Manufacturing Machinery", 
-        slug: "industrial-manufacturing-machinery",
-        icon: "fa-industry", 
-        images: [
-          "https://images.unsplash.com/photo-1565514020179-026b92b84bb6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1616401784845-180882ba9ba8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-        ]
-      },
-      { 
-        title: "Food Processing & Packaging Machinery", 
-        slug: "food-processing-packaging-machinery",
-        icon: "fa-cogs", 
-        images: [
-          "https://images.unsplash.com/photo-1587293852726-70cdb56c2866?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1581093588401-fbb62a02f120?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-        ]
-      },
-      { 
-        title: "Electrical, Power & Generators", 
-        slug: "electrical-power-generators",
-        icon: "fa-bolt", 
-        images: [
-          "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1558449028-b53a39d100fc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1581092160607-ee22621dd758?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1509391366360-2e959784a276?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-        ]
-      },
-      { 
-        title: "Automobile & Commercial Vehicles", 
-        slug: "automobile-commercial-vehicles",
-        icon: "fa-truck", 
-        images: [
-          "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1519003722824-194d4455a60c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1506015391300-4802dc74de2e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1592838064575-70ed626d3a0e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-        ]
-      },
-      { 
-        title: "Medical & Cleaning Equipment", 
-        slug: "medical-cleaning-equipment",
-        icon: "fa-plus-square", 
-        images: [
-          "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1582719508461-905c673771fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1583947215259-38e31be8751f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1516549655169-df83a0774514?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-        ]
-      },
-      { 
-        title: "Recycling & Waste Management", 
-        slug: "recycling-waste-management",
-        icon: "fa-recycle", 
-        images: [
-          "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1581092160607-ee22621dd758?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1605600659908-0ef719419d41?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-        ]
-      },
-      { 
-        title: "Power Tools & Printing Machinery", 
-        slug: "power-tools-printing-machinery",
-        icon: "fa-wrench", 
-        images: [
-          "https://images.unsplash.com/photo-1504148455328-c376907d081c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1572981779307-38b8cabb2407?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1565514020179-026b92b84bb6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1586864387967-d02ef85d93e8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1616401784845-180882ba9ba8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-        ]
-      },
-      { 
-        title: "Accessories & Attachments", 
-        slug: "accessories-attachments",
-        icon: "fa-puzzle-piece", 
-        images: [
-          "https://images.unsplash.com/photo-1504148455328-c376907d081c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1581092160607-ee22621dd758?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1572981779307-38b8cabb2407?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1565514020179-026b92b84bb6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1616401784845-180882ba9ba8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-        ]
-      },
-      { 
-        title: "Components & Spare Parts", 
-        slug: "components-spare-parts",
-        icon: "fa-cog", 
-        images: [
-          "https://images.unsplash.com/photo-1586864387967-d02ef85d93e8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1616401784845-180882ba9ba8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-        ]
-      }
-    ];
-
-    // =========================================================================
-    // 2. INJECT GALLERY CAROUSELS (CLEAN SECTIONS, 12PX RADIUS, NO OVERSIZED GLASS)
-    // =========================================================================
-    function buildSections() {
-      const container = document.getElementById('dynamic-categories-container');
-      let htmlContent = '';
-
-      categories.forEach((category) => {
-        let imagesHTML = '';
-        const fallbackImg = "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80";
-        category.images.forEach((imgUrl, index) => {
-          imagesHTML += `<div class="carousel-item"><img src="${imgUrl}" alt="${category.title} ${index + 1}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackImg}';"></div>`;
-        });
-        category.images.forEach((imgUrl, index) => {
-          imagesHTML += `<div class="carousel-item"><img src="${imgUrl}" alt="${category.title} Duplicate ${index + 1}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackImg}';"></div>`;
-        });
-
-        const yellowTitles = [];
-        const isYellowTitle = yellowTitles.includes(category.title);
-        const titleClass = isYellowTitle ? 'text-yellow' : '';
-        const iconStyle = isYellowTitle ? 'style="color: var(--machinery-yellow); border-color: rgba(244, 179, 35, 0.35); background: rgba(244, 179, 35, 0.12);"' : '';
-
-        htmlContent += `
-          <section class="gallery-section" id="${category.slug}">
-            <div class="gallery-header">
-              <div class="gallery-title-group">
-                <span class="gallery-category-icon" ${iconStyle}><i class="fas ${category.icon}"></i></span>
-                <h2 class="${titleClass}">${category.title}</h2>
-              </div>
-              <span class="gallery-tag">Industrial Certified</span>
-            </div>
-            <div class="carousel-container">
-              <div class="carousel-track">
-                ${imagesHTML}
-              </div>
-            </div>
-          </section>
-        `;
-      });
-
-      container.innerHTML = htmlContent;
-    }
-
-    buildSections();
-
-    // =========================================================================
-    // 3. NAV AUTO-CLOSE (MOBILE / TABLET)
-    // =========================================================================
-    const mobileNav = document.getElementById("mobile-nav");
-    document.querySelectorAll("nav ul li a").forEach((link) => {
-      link.addEventListener("click", () => {
-        if (mobileNav.classList.contains("active")) {
-          mobileNav.classList.remove("active");
-        }
-      });
-    });
-
-    document.addEventListener("click", (e) => {
-      if (!e.target.closest("header") && mobileNav.classList.contains("active")) {
-        mobileNav.classList.remove("active");
-      }
-    });
-  </script>
-
-  <!-- VENDOR LIBRARIES: GSAP, ScrollTrigger, & Lenis -->
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
   <script src="vendor/lenis.min.js"></script>
-
-  <!-- THREE.JS 3D SCENE + GSAP SCROLLTRIGGER + LENIS ORCHESTRATION -->
-  <script type="module">
-    import * as THREE from "three";
-
-    gsap.registerPlugin(ScrollTrigger);
-
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    // =========================================================================
-    // 4. LENIS SMOOTH SCROLLING + GSAP TICKER SYNC
-    // =========================================================================
-    const lenis = new Lenis({
-      duration: prefersReducedMotion ? 0.01 : 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: !prefersReducedMotion,
-      wheelMultiplier: 1,
-      touchMultiplier: 1.3,
-      anchors: false
-    });
-
-    lenis.on("scroll", ScrollTrigger.update);
-
-    // Smooth anchor navigation with sticky header offset
-    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-      anchor.addEventListener("click", (e) => {
-        const href = anchor.getAttribute("href");
-        if (!href || href === "#") return;
-        const target = document.querySelector(href);
-        if (!target) return;
-        e.preventDefault();
-        lenis.scrollTo(target, {
-          offset: href === "#home" ? -120 : -76,
-          duration: prefersReducedMotion ? 0 : 1.15
-        });
-      });
-    });
-
-    // Smooth keyboard navigation synced with Lenis (skip when typing in form fields)
-    window.addEventListener("keydown", (e) => {
-      const tag = document.activeElement?.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-
-      const step = 160;
-      if (e.key === "ArrowDown") {
-        e.preventDefault();
-        lenis.scrollTo(lenis.targetScroll + step, { duration: prefersReducedMotion ? 0 : 0.55 });
-      } else if (e.key === "ArrowUp") {
-        e.preventDefault();
-        lenis.scrollTo(lenis.targetScroll - step, { duration: prefersReducedMotion ? 0 : 0.55 });
-      }
-    });
-
-    // =========================================================================
-    // 5. THREE.JS 3D SCENE + 230-FRAME 4K MACHINERY SEQUENCE
-    // =========================================================================
-    const canvas = document.getElementById("bg-canvas");
-    const frameFiles = Array.from({ length: 230 }, (_, i) => `ezgif-frame-${String(i + 9).padStart(3, "0")}.jpg`);
-    const frameCount = frameFiles.length;
-    const getFramePath = (index) => `Main/${frameFiles[index]}?v=4k2`;
-
-    const images = new Array(frameCount);
-    let targetFrame = 0;
-    let currentFrame = 0;
-    let lastDrawnFrame = -1;
-    let latestAspectW = 3840;
-    let latestAspectH = 2160;
-
-    function getValidImage(index) {
-      if (images[index] && images[index].complete && images[index].naturalWidth > 0) {
-        return images[index];
-      }
-      for (let offset = 1; offset < frameCount; offset++) {
-        const prev = index - offset;
-        if (prev >= 0 && images[prev]?.complete && images[prev].naturalWidth > 0) {
-          return images[prev];
-        }
-        const next = index + offset;
-        if (next < frameCount && images[next]?.complete && images[next].naturalWidth > 0) {
-          return images[next];
-        }
-      }
-      return null;
-    }
-
-    // State driven by GSAP ScrollTrigger + pointer parallax
-    const sceneState = {
-      dollyZ: 10,
-      panY: 0,
-      reticleSpin: 0,
-      scrollProgress: 0
-    };
-
-    const pointer = { x: 0, y: 0, smoothX: 0, smoothY: 0 };
-    window.addEventListener("pointermove", (e) => {
-      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
-      pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
-    }, { passive: true });
-
-    let renderSceneFrame = null;
-    let handleSceneResize = null;
-
-    function createParticleTexture() {
-      const pCanvas = document.createElement("canvas");
-      pCanvas.width = 64;
-      pCanvas.height = 64;
-      const pCtx = pCanvas.getContext("2d");
-      const grad = pCtx.createRadialGradient(32, 32, 0, 32, 32, 32);
-      grad.addColorStop(0, "rgba(255, 255, 255, 1)");
-      grad.addColorStop(0.35, "rgba(255, 255, 255, 0.7)");
-      grad.addColorStop(1, "rgba(255, 255, 255, 0)");
-      pCtx.fillStyle = grad;
-      pCtx.fillRect(0, 0, 64, 64);
-      const tex = new THREE.CanvasTexture(pCanvas);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      return tex;
-    }
-
-    try {
-      const renderer = new THREE.WebGLRenderer({
-        canvas,
-        antialias: true,
-        alpha: false,
-        powerPreference: "high-performance"
-      });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(window.innerWidth, window.innerHeight, false);
-      renderer.outputColorSpace = THREE.SRGBColorSpace;
-      renderer.setClearColor(0x07172b, 1);
-
-      const scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(0x07172b, 0.032);
-
-      const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
-      camera.position.set(0, 0, 10);
-
-      // 1) Sharp 4K Machinery Backdrop Plane (un-fogged, true sRGB color)
-      const bgTexture = new THREE.Texture();
-      bgTexture.minFilter = THREE.LinearFilter;
-      bgTexture.magFilter = THREE.LinearFilter;
-      bgTexture.generateMipmaps = false;
-      bgTexture.colorSpace = THREE.SRGBColorSpace;
-
-      const backdropGeo = new THREE.PlaneGeometry(1, 1);
-      const backdropMat = new THREE.MeshBasicMaterial({
-        map: bgTexture,
-        toneMapped: false,
-        fog: false,
-        depthWrite: false
-      });
-      const backdropMesh = new THREE.Mesh(backdropGeo, backdropMat);
-      backdropMesh.position.set(0, 0, -2);
-      backdropMesh.renderOrder = -1;
-      scene.add(backdropMesh);
-
-      function updateBackdropCoverScale() {
-        const dist = 12; // camera base z (10) - backdrop z (-2)
-        const vFov = THREE.MathUtils.degToRad(camera.fov);
-        const visibleH = 2 * Math.tan(vFov / 2) * dist;
-        const visibleW = visibleH * camera.aspect;
-        const imgAspect = latestAspectW / latestAspectH;
-        const overscan = 1.12; // Safe margin for 3D camera parallax
-
-        let planeW, planeH;
-        if (camera.aspect >= imgAspect) {
-          planeW = visibleW * overscan;
-          planeH = planeW / imgAspect;
-        } else {
-          planeH = visibleH * overscan;
-          planeW = planeH * imgAspect;
-        }
-        backdropMesh.scale.set(planeW, planeH, 1);
-      }
-
-      // 2) Subtle 3D Engineering Perspective Floor Grid
-      const floorGrid = new THREE.GridHelper(34, 40, 0x20b8f0, 0x075ccb);
-      floorGrid.position.set(0, -3.7, 1);
-      const gridMats = Array.isArray(floorGrid.material) ? floorGrid.material : [floorGrid.material];
-      gridMats.forEach((m) => {
-        m.transparent = true;
-        m.opacity = 0.13;
-        m.depthWrite = false;
-      });
-      scene.add(floorGrid);
-
-      // 3) Subtle 3D Precision Wireframe CAD Rings (dark left flank on wider screens)
-      const reticleGroup = new THREE.Group();
-      reticleGroup.position.set(-4.1, 0.15, 0.8);
-
-      const outerRingGeo = new THREE.TorusGeometry(2.05, 0.012, 8, 96);
-      const outerRingMat = new THREE.MeshBasicMaterial({
-        color: 0x20b8f0,
-        transparent: true,
-        opacity: 0.16,
-        depthWrite: false
-      });
-      const outerRing = new THREE.Mesh(outerRingGeo, outerRingMat);
-
-      const innerRingGeo = new THREE.TorusGeometry(1.45, 0.01, 8, 72);
-      const innerRingMat = new THREE.MeshBasicMaterial({
-        color: 0xf4b323,
-        transparent: true,
-        opacity: 0.14,
-        depthWrite: false
-      });
-      const innerRing = new THREE.Mesh(innerRingGeo, innerRingMat);
-      innerRing.rotation.x = 0.35;
-
-      const geoWireframe = new THREE.LineSegments(
-        new THREE.EdgesGeometry(new THREE.OctahedronGeometry(0.65, 0)),
-        new THREE.LineBasicMaterial({
-          color: 0x20b8f0,
-          transparent: true,
-          opacity: 0.15,
-          depthWrite: false
-        })
-      );
-
-      reticleGroup.add(outerRing, innerRing, geoWireframe);
-      scene.add(reticleGroup);
-
-      // 4) 3D Atmospheric Industrial Dust / Spark Motes
-      const particleCount = window.innerWidth < 768 ? 65 : 150;
-      const positions = new Float32Array(particleCount * 3);
-      const colors = new Float32Array(particleCount * 3);
-      const speeds = new Float32Array(particleCount);
-
-      const cCyan = new THREE.Color(0x20b8f0);
-      const cYellow = new THREE.Color(0xf4b323);
-      const cWhite = new THREE.Color(0xe2e8f0);
-
-      for (let i = 0; i < particleCount; i++) {
-        positions[i * 3] = (Math.random() - 0.5) * 16;
-        positions[i * 3 + 1] = (Math.random() - 0.5) * 9;
-        positions[i * 3 + 2] = -1.0 + Math.random() * 6.0;
-        speeds[i] = 0.15 + Math.random() * 0.45;
-
-        const pick = Math.random();
-        const col = pick < 0.45 ? cCyan : pick < 0.72 ? cYellow : cWhite;
-        colors[i * 3] = col.r;
-        colors[i * 3 + 1] = col.g;
-        colors[i * 3 + 2] = col.b;
-      }
-
-      const particleGeo = new THREE.BufferGeometry();
-      particleGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-      particleGeo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-
-      const particleMat = new THREE.PointsMaterial({
-        size: 0.11,
-        map: createParticleTexture(),
-        vertexColors: true,
-        transparent: true,
-        opacity: 0.65,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false
-      });
-
-      const particles = new THREE.Points(particleGeo, particleMat);
-      scene.add(particles);
-
-      function syncFrameTexture(frameIndex) {
-        if (frameIndex === lastDrawnFrame) return;
-        const img = getValidImage(frameIndex);
-        if (!img) return;
-
-        if (img.naturalWidth && img.naturalHeight && (img.naturalWidth !== latestAspectW || img.naturalHeight !== latestAspectH)) {
-          latestAspectW = img.naturalWidth;
-          latestAspectH = img.naturalHeight;
-          updateBackdropCoverScale();
-        }
-
-        bgTexture.image = img;
-        bgTexture.needsUpdate = true;
-        lastDrawnFrame = frameIndex;
-      }
-
-      handleSceneResize = () => {
-        const w = window.innerWidth;
-        const h = window.innerHeight;
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        renderer.setSize(w, h, false);
-        reticleGroup.visible = w >= 900;
-        updateBackdropCoverScale();
-      };
-
-      const clock = new THREE.Clock();
-
-      renderSceneFrame = (frameIndex) => {
-        syncFrameTexture(frameIndex);
-
-        const dt = Math.min(clock.getDelta(), 0.05);
-        const elapsed = clock.elapsedTime;
-        const isSmallViewport = window.innerWidth < 768;
-
-        // Smooth pointer parallax damping
-        const damp = 1 - Math.exp(-6 * dt);
-        pointer.smoothX += (pointer.x - pointer.smoothX) * damp;
-        pointer.smoothY += (pointer.y - pointer.smoothY) * damp;
-
-        const ampX = prefersReducedMotion ? 0 : (isSmallViewport ? 0.05 : 0.24);
-        const ampY = prefersReducedMotion ? 0 : (isSmallViewport ? 0.04 : 0.15);
-
-        camera.position.x = pointer.smoothX * ampX;
-        camera.position.y = sceneState.panY + pointer.smoothY * ampY;
-        camera.position.z = sceneState.dollyZ;
-        camera.lookAt(pointer.smoothX * (ampX * 0.25), sceneState.panY * 0.5, -2);
-
-        // Gently rotate 3D CAD reticles with time + scroll
-        if (!prefersReducedMotion) {
-          outerRing.rotation.z = elapsed * 0.08 + sceneState.reticleSpin;
-          innerRing.rotation.z = -elapsed * 0.12 - sceneState.reticleSpin * 1.4;
-          geoWireframe.rotation.y = elapsed * 0.2 + sceneState.reticleSpin;
-          geoWireframe.rotation.x = elapsed * 0.12;
-          reticleGroup.position.y = 0.15 - sceneState.scrollProgress * 0.6;
-        }
-
-        // Scroll-reactive 3D floor grid drift
-        floorGrid.position.z = 1 + (sceneState.scrollProgress * 2.5) % 0.85;
-
-        // Animate 3D dust / spark motes reacting to Lenis velocity
-        if (!prefersReducedMotion) {
-          const velBoost = Math.min(Math.abs(lenis.velocity || 0) * 0.04, 2.5);
-          const posAttr = particleGeo.attributes.position;
-          for (let i = 0; i < particleCount; i++) {
-            let y = posAttr.getY(i) + dt * (speeds[i] * 0.35 + velBoost * 0.45);
-            let x = posAttr.getX(i) + Math.sin(elapsed * 0.4 + i) * dt * 0.06;
-            if (y > 4.6) y = -4.6;
-            posAttr.setXY(i, x, y);
-          }
-          posAttr.needsUpdate = true;
-        }
-
-        renderer.render(scene, camera);
-      };
-
-      handleSceneResize();
-    } catch (webglError) {
-      // Graceful 2D Canvas fallback if WebGL context is unavailable
-      const ctx = canvas.getContext("2d", { alpha: false });
-      handleSceneResize = () => {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = window.innerWidth * dpr;
-        canvas.height = window.innerHeight * dpr;
-        canvas.style.width = window.innerWidth + "px";
-        canvas.style.height = window.innerHeight + "px";
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        lastDrawnFrame = -1;
-      };
-      renderSceneFrame = (frameIndex) => {
-        if (frameIndex === lastDrawnFrame) return;
-        const img = getValidImage(frameIndex);
-        if (!img) return;
-        const viewW = window.innerWidth;
-        const viewH = window.innerHeight;
-        const scale = Math.max(viewW / (img.naturalWidth || 3840), viewH / (img.naturalHeight || 2160));
-        const drawW = (img.naturalWidth || 3840) * scale;
-        const drawH = (img.naturalHeight || 2160) * scale;
-        ctx.drawImage(img, (viewW - drawW) / 2, (viewH - drawH) / 2, drawW, drawH);
-        lastDrawnFrame = frameIndex;
-      };
-      handleSceneResize();
-    }
-
-    // Preload all 230 4K machinery frames
-    for (let i = 0; i < frameCount; i++) {
-      const img = new Image();
-      img.src = getFramePath(i);
-      img.onload = () => {
-        if (Math.round(currentFrame) === i || lastDrawnFrame === -1) {
-          lastDrawnFrame = -1;
-          if (renderSceneFrame) renderSceneFrame(Math.round(currentFrame));
-        }
-      };
-      images[i] = img;
-    }
-
-    // =========================================================================
-    // 6. GSAP SCROLLTRIGGER CHOREOGRAPHY (RESPONSIVE + REDUCED MOTION)
-    // =========================================================================
-    const mm = gsap.matchMedia();
-
-    mm.add(
-      {
-        isDesktop: "(min-width: 769px)",
-        isMobile: "(max-width: 768px)",
-        reduceMotion: "(prefers-reduced-motion: reduce)"
-      },
-      (context) => {
-        const { isDesktop, reduceMotion } = context.conditions;
-
-        // 1) Header scroll progress indicator
-        gsap.to(".scroll-progress-bar", {
-          scaleX: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: document.body,
-            start: "top top",
-            end: "bottom bottom",
-            scrub: true
-          }
-        });
-
-        // 2) Master 230-frame scrub + 3D camera depth choreography
-        ScrollTrigger.create({
-          trigger: document.body,
-          start: "top top",
-          end: "bottom bottom",
-          scrub: reduceMotion ? false : 0.45,
-          onUpdate: (self) => {
-            targetFrame = self.progress * (frameCount - 1);
-            sceneState.scrollProgress = self.progress;
-          }
-        });
-
-        if (!reduceMotion) {
-          const cameraTl = gsap.timeline({
-            scrollTrigger: {
-              trigger: document.body,
-              start: "top top",
-              end: "bottom bottom",
-              scrub: 1
-            }
-          });
-          cameraTl
-            .to(sceneState, { dollyZ: isDesktop ? 9.35 : 9.65, panY: 0.16, reticleSpin: Math.PI * 0.65, ease: "none" })
-            .to(sceneState, { dollyZ: isDesktop ? 9.75 : 9.9, panY: -0.1, reticleSpin: Math.PI * 1.4, ease: "none" });
-        }
-
-        // 3) Hero staging timeline
-        if (!reduceMotion) {
-          gsap.timeline({ defaults: { ease: "power3.out" } })
-            .from(".hero-badge", { y: 18, autoAlpha: 0, duration: 0.55 })
-            .from(".hero-text h1", { y: 28, autoAlpha: 0, duration: 0.7 }, "-=0.35")
-            .from(".hero-tagline", { y: 20, autoAlpha: 0, duration: 0.6 }, "-=0.4")
-            .from(".hero-cta-group > *", { y: 16, autoAlpha: 0, duration: 0.5, stagger: 0.1 }, "-=0.35");
-        }
-
-        // 4) Services section header + batched service cards
-        if (!reduceMotion) {
-          gsap.from(".services-section .section-header-wrap > *", {
-            y: 24,
-            autoAlpha: 0,
-            duration: 0.6,
-            stagger: 0.08,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: ".services-section",
-              start: "top 86%",
-              once: true
-            }
-          });
-
-          gsap.set(".service-card", { y: 24, autoAlpha: 0 });
-          ScrollTrigger.batch(".service-card", {
-            interval: 0.08,
-            batchMax: isDesktop ? 5 : 2,
-            start: "top 92%",
-            once: true,
-            onEnter: (batch) => {
-              gsap.to(batch, {
-                y: 0,
-                autoAlpha: 1,
-                duration: 0.55,
-                stagger: 0.06,
-                ease: "power2.out",
-                overwrite: true
-              });
-            },
-            onEnterBack: (batch) => {
-              gsap.to(batch, {
-                y: 0,
-                autoAlpha: 1,
-                duration: 0.45,
-                stagger: 0.04,
-                ease: "power2.out",
-                overwrite: true
-              });
-            }
-          });
-        }
-
-        // 5) Global reach card & stat counters
-        if (!reduceMotion) {
-          gsap.from(".global-reach-card", {
-            y: 30,
-            autoAlpha: 0,
-            duration: 0.7,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: ".global-reach-card",
-              start: "top 88%",
-              once: true
-            }
-          });
-
-          const statEls = document.querySelectorAll(".stat-number");
-          statEls.forEach((el) => {
-            const raw = el.textContent.trim();
-            const match = raw.match(/^(\d+)(.*)$/);
-            if (!match) return;
-            const endVal = parseInt(match[1], 10);
-            const suffix = match[2];
-            const counter = { val: 0 };
-            gsap.to(counter, {
-              val: endVal,
-              duration: 1.4,
-              ease: "power2.out",
-              scrollTrigger: {
-                trigger: ".reach-stats",
-                start: "top 90%",
-                once: true
-              },
-              onUpdate: () => {
-                el.textContent = `${Math.round(counter.val)}${suffix}`;
-              }
-            });
-          });
-        }
-
-        // 6) Gallery sections reveal
-        if (!reduceMotion) {
-          gsap.set(".gallery-section", { y: 24, autoAlpha: 0 });
-          ScrollTrigger.batch(".gallery-section", {
-            interval: 0.1,
-            batchMax: 3,
-            start: "top 92%",
-            once: true,
-            onEnter: (batch) => {
-              gsap.to(batch, {
-                y: 0,
-                autoAlpha: 1,
-                duration: 0.6,
-                stagger: 0.08,
-                ease: "power2.out",
-                overwrite: true
-              });
-            },
-            onEnterBack: (batch) => {
-              gsap.to(batch, {
-                y: 0,
-                autoAlpha: 1,
-                duration: 0.45,
-                stagger: 0.05,
-                ease: "power2.out",
-                overwrite: true
-              });
-            }
-          });
-        }
-
-        // 7) Quote section reveal
-        if (!reduceMotion) {
-          gsap.from(".quote-container", {
-            y: 30,
-            autoAlpha: 0,
-            duration: 0.7,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: ".quote-section",
-              start: "top 88%",
-              once: true
-            }
-          });
-        }
-      }
-    );
-
-    // =========================================================================
-    // 7. UNIFIED GSAP TICKER LOOP (LENIS + THREE.JS + FRAME INTERPOLATION)
-    // =========================================================================
-    gsap.ticker.add((time) => {
-      lenis.raf(time * 1000);
-
-      const frameDiff = targetFrame - currentFrame;
-      if (Math.abs(frameDiff) > 0.001) {
-        currentFrame += prefersReducedMotion ? frameDiff : frameDiff * 0.16;
-      }
-
-      if (renderSceneFrame) {
-        renderSceneFrame(Math.round(currentFrame));
-      }
-    });
-    gsap.ticker.lagSmoothing(0);
-
-    // Debounced resize / orientation sync for Three.js + ScrollTrigger + Lenis
-    let resizeTimer;
-    function onViewportChange() {
-      if (handleSceneResize) handleSceneResize();
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => {
-        lenis.resize();
-        ScrollTrigger.refresh();
-      }, 150);
-    }
-
-    window.addEventListener("resize", onViewportChange);
-    window.addEventListener("orientationchange", () => setTimeout(onViewportChange, 150));
-    window.addEventListener("load", () => {
-      lenis.resize();
-      ScrollTrigger.refresh();
-    });
-  </script>
+  <script type="module" src="js/hero-slider.bundle.js"></script>
+  <script type="module" src="js/editorial-stack.bundle.js"></script>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>

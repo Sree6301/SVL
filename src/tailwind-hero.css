@@ -1,0 +1,19 @@
+@import "tailwindcss/theme.css";
+@import "tailwindcss/utilities.css";
+@source "../src/**/*.jsx";
+
+.hero-slider-stage {
+  transition: background-color 600ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-drum-word {
+  font-family: 'Roboto Condensed', 'Geist', sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+  white-space: nowrap;
+  user-select: none;
+  margin: 0;
+}

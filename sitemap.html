@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete Sitemap — SVL Machines</title>
+  <meta name="description" content="Complete storefront sitemap linking all 10 product divisions with top 10 models inline and full service drawer modal.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&family=JetBrains+Mono:wght@500;700&family=Roboto+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <div id="page-content">
+    <div id="site-header-slot"></div>
+
+    <main>
+      <section class="page-hero-band">
+        <div class="container">
+          <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span>&raquo;</span>
+            <span>Sitemap</span>
+          </nav>
+          <h1 class="page-title-xl">Complete Storefront Sitemap (10 Divisions &amp; 823 Equipment Models)</h1>
+          <p class="page-lead">
+            Showing the top 10 featured products per service division cleanly inline. Click <strong>Show More</strong> on any division to inspect all products for that service in an aligned in-tab window, or click any product to open its full specification page in a new tab.
+          </p>
+        </div>
+      </section>
+
+      <section class="page-body-section">
+        <div class="container">
+          <div class="sitemap-grid" id="sitemap-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-slot"></div>
+  </div>
+
+  <!-- In-Tab Service Products Overlay Window -->
+  <div class="sitemap-modal-backdrop" id="sitemap-service-modal" hidden role="dialog" aria-modal="true" aria-labelledby="sitemap-modal-title">
+    <div class="sitemap-modal-window">
+      <div class="sitemap-modal-header">
+        <div>
+          <span class="dir-cat-code" id="sitemap-modal-badge">Division 01 / 10</span>
+          <h2 id="sitemap-modal-title" style="font-family:var(--font-display);font-size:clamp(1.35rem,2.4vw,1.9rem);color:var(--white);margin-top:6px;line-height:1.15;">Service Title</h2>
+        </div>
+        <button type="button" class="sitemap-modal-close" id="sitemap-modal-close" aria-label="Close service products window" title="Close">
+          <i class="fas fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="sitemap-modal-subbar">
+        <div class="toolbar-search" style="max-width:440px;">
+          <i class="fas fa-search"></i>
+          <input type="search" id="sitemap-modal-filter" placeholder="Search equipment inside this service division...">
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span id="sitemap-modal-count" style="font-family:var(--font-mono);font-size:12px;color:var(--cyan);">0 Products</span>
+          <a href="category.html" id="sitemap-modal-cat-link" class="btn-banner-cat" style="padding:7px 14px;font-size:12px;">
+            <span>Open Category Page</span>
+            <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="sitemap-modal-body">
+        <div class="sitemap-modal-grid" id="sitemap-modal-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { CATEGORIES, getCategoryBySlug, buildCategoryUrl, buildProductUrl } from "./js/slv-catalog.js";
+    import { escapeHtml, initSharedShell } from "./js/shared-shell.js";
+
+    initSharedShell({ activeNav: "sitemap" });
+
+    const VISIBLE_LIMIT = 10;
+
+    const coreCard = `
+      <div class="sitemap-card">
+        <h3>Core Website Pages</h3>
+        <ul>
+          <li><a href="index.html"><span>Home (Scroll Banner Showcase)</span><span>index.html</span></a></li>
+          <li><a href="profile.html"><span>About Us &amp; Statutory Profile</span><span>profile.html</span></a></li>
+          <li><a href="products-and-services.html"><span>All 10 Divisions Directory</span><span>products-and-services.html</span></a></li>
+          <li><a href="photos.html"><span>Machinery Photo Gallery</span><span>photos.html</span></a></li>
+          <li><a href="testimonial.html"><span>Customer Reviews (3.8/5)</span><span>testimonial.html</span></a></li>
+          <li><a href="corporate-video.html"><span>Corporate &amp; Demo Videos</span><span>corporate-video.html</span></a></li>
+          <li><a href="index.html#quote"><span>Request Latest Price &amp; Quote</span><span>#quote</span></a></li>
+        </ul>
+      </div>
+    `;
+
+    const catCards = CATEGORIES.map((c) => {
+      const topTen = c.models.slice(0, VISIBLE_LIMIT);
+      const remainingCount = Math.max(0, c.models.length - VISIBLE_LIMIT);
+      return `
+        <div class="sitemap-card" data-sitemap-cat="${escapeHtml(c.slug)}">
+          <h3><a href="${buildCategoryUrl(c.slug)}">${escapeHtml(c.code)}. ${escapeHtml(c.title)} (${c.models.length})</a></h3>
+          <ul>
+            ${topTen
+              .map(
+                (m, idx) =>
+                  `<li><a href="${buildProductUrl(c.slug, m.id)}" target="_blank" rel="noopener noreferrer"><span>${String(idx + 1).padStart(2, "0")}. ${escapeHtml(m.name)}</span><span style="color:var(--gold);white-space:nowrap;">${escapeHtml(m.price)}</span></a></li>`
+              )
+              .join("")}
+          </ul>
+          ${
+            remainingCount > 0
+              ? `<button type="button" class="btn-sitemap-more" data-show-more="${escapeHtml(c.slug)}">
+                  <i class="fas fa-grid-2"></i>
+                  <span>Show More (+${remainingCount} Products)</span>
+                </button>`
+              : ""
+          }
+        </div>
+      `;
+    }).join("");
+
+    document.getElementById("sitemap-grid").innerHTML = coreCard + catCards;
+
+    // In-Tab Service Products Overlay Window Controller
+    const modalEl = document.getElementById("sitemap-service-modal");
+    const closeBtn = document.getElementById("sitemap-modal-close");
+    const badgeEl = document.getElementById("sitemap-modal-badge");
+    const titleEl = document.getElementById("sitemap-modal-title");
+    const filterInput = document.getElementById("sitemap-modal-filter");
+    const countEl = document.getElementById("sitemap-modal-count");
+    const catLinkEl = document.getElementById("sitemap-modal-cat-link");
+    const gridEl = document.getElementById("sitemap-modal-grid");
+
+    let activeModalCat = null;
+    let lastTriggerBtn = null;
+
+    function renderModalProducts(query = "") {
+      if (!activeModalCat) return;
+      const q = query.trim().toLowerCase();
+      const filtered = activeModalCat.models
+        .map((m, idx) => ({ m, num: idx + 1 }))
+        .filter(({ m }) => !q || m.name.toLowerCase().includes(q));
+
+      countEl.textContent = `Showing ${filtered.length} of ${activeModalCat.models.length} Products`;
+
+      if (!filtered.length) {
+        gridEl.innerHTML = `<p style="color:var(--text-muted);padding:12px;">No instruments matched "${escapeHtml(query)}" in ${escapeHtml(activeModalCat.title)}.</p>`;
+        return;
+      }
+
+      gridEl.innerHTML = filtered
+        .map(
+          ({ m, num }) => `
+          <a href="${buildProductUrl(activeModalCat.slug, m.id)}" target="_blank" rel="noopener noreferrer" class="sitemap-modal-item">
+            <div class="sitemap-modal-thumb">
+              <img src="${escapeHtml(m.mainImage)}" alt="${escapeHtml(m.name)}" loading="lazy">
+            </div>
+            <div class="sitemap-modal-info">
+              <div class="sitemap-modal-num">${escapeHtml(activeModalCat.code)}-${String(num).padStart(3, "0")}</div>
+              <div class="sitemap-modal-name">${escapeHtml(m.name)}</div>
+              <div class="sitemap-modal-price">${escapeHtml(m.price)}</div>
+            </div>
+            <i class="fas fa-arrow-up-right-from-square" style="color:var(--cyan);font-size:12px;flex-shrink:0;"></i>
+          </a>
+        `
+        )
+        .join("");
+    }
+
+    function openServiceModal(slug, triggerEl) {
+      activeModalCat = getCategoryBySlug(slug);
+      lastTriggerBtn = triggerEl || document.activeElement;
+
+      badgeEl.textContent = `Division ${activeModalCat.code} / ${String(CATEGORIES.length).padStart(2, "0")} • ${activeModalCat.models.length} Products`;
+      titleEl.textContent = activeModalCat.title;
+      catLinkEl.href = buildCategoryUrl(activeModalCat.slug);
+      filterInput.value = "";
+      renderModalProducts("");
+
+      modalEl.hidden = false;
+      document.body.style.overflow = "hidden";
+      setTimeout(() => closeBtn.focus(), 40);
+    }
+
+    function closeServiceModal() {
+      if (modalEl.hidden) return;
+      modalEl.hidden = true;
+      document.body.style.overflow = "";
+      if (lastTriggerBtn && typeof lastTriggerBtn.focus === "function") {
+        lastTriggerBtn.focus();
+      }
+    }
+
+    document.querySelectorAll(".btn-sitemap-more").forEach((btn) => {
+      btn.addEventListener("click", () => openServiceModal(btn.dataset.showMore, btn));
+    });
+
+    closeBtn.addEventListener("click", closeServiceModal);
+    modalEl.addEventListener("click", (e) => {
+      if (e.target === modalEl) closeServiceModal();
+    });
+    filterInput.addEventListener("input", (e) => renderModalProducts(e.target.value));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modalEl.hidden) closeServiceModal();
+    });
+  </script>
+</body>
+</html>
