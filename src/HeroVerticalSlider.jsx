@@ -103,11 +103,6 @@ export function HeroVerticalSlider() {
   const hudBtnBorder = activeSlide.isLight ? "rgba(13, 13, 15, 0.28)" : "rgba(255, 255, 255, 0.26)";
   const hudBtnBg = activeSlide.isLight ? "rgba(13, 13, 15, 0.08)" : "rgba(255, 255, 255, 0.1)";
 
-  // Sync live theme accent CSS custom property so the background Particle Globe matches active theme/slide
-  useEffect(() => {
-    document.documentElement.style.setProperty("--globe-particle-color", activeSlide.accent);
-  }, [activeSlide]);
-
   const goStep = useCallback(
     (delta) => {
       setActiveIdx((prev) => (prev + delta + total) % total);

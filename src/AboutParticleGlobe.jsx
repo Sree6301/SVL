@@ -1,403 +1,525 @@
-import React, { useEffect, useRef } from "react";
-import * as THREE from "three";
+// Based on the AI Toolkit by NinA AI Agency, https://www.nina-ai.nl/en/toolkit/cinematic/deeltjesbol
+import React, { useEffect, useRef, useSyncExternalStore } from "react";
+
+const AANTAL = 900; // Fibonacci sphere light points
+const STRAAL_MUIS = 80; // Cursor repulsion radius in CSS px
+const AUTO = 0.18; // Resting Y-axis auto-rotation speed (rad/s)
+const KANTEL = 0.38; // Resting downward camera tilt angle (rad)
+const GEVOEL = 0.006; // Drag sensitivity (rad/px)
+const DIEPTE = 3.6; // Perspective camera distance in globe radii
+const BAAN = 1.5; // Orbiting satellite ring radius in globe radii
+const LAGEN = 12; // Depth brightness buckets (back to front)
+const TAU = Math.PI * 2;
+
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+const subscribeReducedMotion = (cb) => {
+  const mq = window.matchMedia(REDUCED_MOTION_QUERY);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+};
+const getReducedMotion = () => window.matchMedia(REDUCED_MOTION_QUERY).matches;
+const getServerReducedMotion = () => false;
+
+const clamp = (x, min, max) => Math.min(max, Math.max(min, x));
+
+// Constant SVL site theme depth ramp: deep SVL blue (back) -> bright cyan-white (front)
+const LAYER_COLOR = Array.from({ length: LAGEN }, (_, i) => {
+  const t = i / (LAGEN - 1);
+  const r = Math.round(14 + (228 - 14) * t);
+  const g = Math.round(78 + (246 - 78) * t);
+  const b = Math.round(176 + (255 - 176) * t);
+  return `rgb(${r}, ${g}, ${b})`;
+});
+
+const LAYER_ALPHA = Array.from({ length: LAGEN }, (_, i) => 0.12 + 0.88 * Math.pow(i / (LAGEN - 1), 1.6));
+
+// Precompute 900 evenly distributed Fibonacci sphere coordinates
+const SPHERE_POINTS = (() => {
+  const p = new Float32Array(AANTAL * 3);
+  const golden = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < AANTAL; i += 1) {
+    const y = 1 - (i / (AANTAL - 1)) * 2;
+    const r = Math.sqrt(1 - y * y);
+    const h = i * golden;
+    p[i * 3] = Math.cos(h) * r;
+    p[i * 3 + 1] = y;
+    p[i * 3 + 2] = Math.sin(h) * r;
+  }
+  return p;
+})();
+
+const FILM_GRAIN_SVG =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23k)'/%3E%3C/svg%3E\")";
 
 /**
- * Simplified equirectangular continent polygons [longitude, latitude] in degrees.
- * Keeps oceans completely transparent/empty while outlining Earth's landmasses cleanly.
+ * Interactive Particle Globe background for About Us (profile.html).
+ * Locked to constant SVL Cyan / Royal-Blue theme palette with auto-rotation,
+ * pointer inertia dragging, keyboard arrow control, and cursor spring repulsion.
  */
-const WORLD_LAND_POLYGONS = [
-  // North & Central America
-  [
-    [-168, 65], [-162, 70], [-140, 70], [-125, 71], [-100, 72], [-82, 70], [-78, 62],
-    [-64, 60], [-55, 52], [-60, 46], [-70, 42], [-75, 35], [-81, 31], [-80, 25],
-    [-83, 29], [-90, 29], [-97, 26], [-96, 19], [-88, 21], [-87, 16], [-83, 14],
-    [-83, 9], [-78, 8], [-80, 9], [-86, 11], [-93, 15], [-105, 19], [-110, 24],
-    [-114, 31], [-117, 32], [-124, 41], [-124, 49], [-135, 57], [-152, 60], [-164, 59], [-168, 65]
-  ],
-  // Greenland
-  [[-55, 60], [-43, 60], [-32, 68], [-18, 76], [-26, 82], [-50, 82], [-68, 76], [-56, 68]],
-  // South America
-  [
-    [-79, 9], [-72, 12], [-62, 10], [-51, 2], [-35, -6], [-38, -13], [-41, -22],
-    [-48, -28], [-53, -34], [-62, -41], [-66, -50], [-69, -55], [-74, -52],
-    [-73, -42], [-71, -30], [-70, -18], [-77, -12], [-81, -5], [-79, 2]
-  ],
-  // Europe (mainland & Scandinavia)
-  [
-    [-9, 37], [-9, 43], [-2, 43], [-5, 48], [2, 51], [8, 54], [10, 57], [5, 60],
-    [12, 66], [24, 71], [32, 70], [42, 67], [58, 69], [60, 58], [45, 48],
-    [39, 45], [29, 41], [24, 38], [22, 37], [18, 40], [15, 38], [12, 42],
-    [9, 44], [5, 43], [0, 39], [-6, 36]
-  ],
-  // Great Britain & Ireland
-  [[-10, 52], [-6, 55], [-5, 58], [-1, 58], [2, 53], [-5, 50]],
-  // Africa
-  [
-    [-17, 15], [-16, 21], [-13, 28], [-6, 36], [10, 37], [12, 33], [24, 32],
-    [33, 31], [39, 21], [43, 12], [51, 12], [47, 3], [41, -3], [40, -11],
-    [35, -24], [28, -33], [19, -35], [15, -26], [12, -16], [12, -5],
-    [9, 4], [2, 6], [-8, 5], [-15, 11]
-  ],
-  // Madagascar
-  [[44, -25], [47, -25], [50, -16], [49, -12], [45, -16]],
-  // Asia (Middle East, India, Southeast Asia, East Asia, Siberia)
-  [
-    [27, 41], [36, 37], [35, 30], [43, 13], [59, 22], [56, 26], [49, 30],
-    [54, 27], [62, 25], [68, 23], [73, 18], [77, 8], [80, 13], [87, 22],
-    [92, 21], [97, 16], [100, 12], [104, 2], [104, 10], [109, 13], [108, 21],
-    [116, 23], [121, 30], [120, 36], [124, 39], [129, 35], [131, 42], [141, 51],
-    [140, 56], [152, 60], [163, 60], [176, 66], [168, 70], [135, 72], [104, 76],
-    [82, 73], [65, 70], [58, 58], [45, 48], [39, 42]
-  ],
-  // Japan Archipelago
-  [[130, 31], [136, 34], [141, 38], [145, 44], [140, 45], [136, 37], [130, 34]],
-  // Maritime Southeast Asia (Sumatra / Java / Borneo / Philippines rough shelf)
-  [[95, 5], [105, -6], [116, -8], [119, 0], [118, 6], [110, 2], [103, 1]],
-  [[120, 12], [126, 7], [126, 15], [121, 18]],
-  // Australia & Tasmania
-  [
-    [114, -22], [122, -17], [131, -12], [136, -12], [137, -15], [142, -11],
-    [146, -18], [153, -26], [151, -34], [147, -38], [145, -43], [140, -38],
-    [135, -35], [129, -32], [121, -34], [115, -34], [114, -27]
-  ],
-  // New Zealand
-  [[167, -46], [173, -43], [178, -37], [174, -35], [170, -42]]
-];
-
-function pointInPolygon(lon, lat, poly) {
-  let inside = false;
-  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-    const xi = poly[i][0];
-    const yi = poly[i][1];
-    const xj = poly[j][0];
-    const yj = poly[j][1];
-    const intersect =
-      yi > lat !== yj > lat &&
-      lon < ((xj - xi) * (lat - yi)) / (yj - yi + 1e-9) + xi;
-    if (intersect) inside = !inside;
-  }
-  return inside;
-}
-
-function isContinentCoordinate(lon, lat) {
-  for (let i = 0; i < WORLD_LAND_POLYGONS.length; i += 1) {
-    if (pointInPolygon(lon, lat, WORLD_LAND_POLYGONS[i])) return true;
-  }
-  return false;
-}
-
-/**
- * Generates evenly distributed Fibonacci sphere coordinates filtered strictly
- * to continental landmasses so oceans stay transparent.
- */
-function buildContinentalParticles(radius = 2.05, totalSamples = 21000) {
-  const positions = [];
-  const phases = [];
-  const sizes = [];
-  const goldenAngle = Math.PI * (3 - Math.sqrt(5));
-
-  for (let i = 0; i < totalSamples; i += 1) {
-    const y = 1 - (i / (totalSamples - 1)) * 2;
-    const r = Math.sqrt(Math.max(0, 1 - y * y));
-    const theta = goldenAngle * i;
-
-    const x = Math.cos(theta) * r;
-    const z = Math.sin(theta) * r;
-
-    const lat = Math.asin(y) * (180 / Math.PI);
-    const lon = Math.atan2(z, x) * (180 / Math.PI);
-
-    if (!isContinentCoordinate(lon, lat)) continue;
-
-    // Slight organic jitter while keeping crisp coastline silhouette
-    const jx = x * radius + (Math.sin(i * 12.9898) * 0.012);
-    const jy = y * radius + (Math.cos(i * 78.233) * 0.012);
-    const jz = z * radius + (Math.sin(i * 39.425) * 0.012);
-
-    positions.push(jx, jy, jz);
-    phases.push((i % 360) * 0.01745);
-    sizes.push(1.0 + ((i * 7) % 10) * 0.14);
-  }
-
-  return {
-    positions: new Float32Array(positions),
-    phases: new Float32Array(phases),
-    sizes: new Float32Array(sizes),
-    count: phases.length
-  };
-}
-
-/**
- * Resolves the live theme color from CSS variables (--globe-particle-color or --primary-color)
- */
-function resolveThemeGlobeColor(fallback = "#38bdf8") {
-  const rootStyle = getComputedStyle(document.documentElement);
-  const bodyStyle = getComputedStyle(document.body);
-  const candidate =
-    rootStyle.getPropertyValue("--globe-particle-color").trim() ||
-    bodyStyle.getPropertyValue("--globe-particle-color").trim() ||
-    rootStyle.getPropertyValue("--primary-color").trim() ||
-    rootStyle.getPropertyValue("--cyan").trim() ||
-    fallback;
-
-  const col = new THREE.Color();
-  try {
-    col.set(candidate || fallback);
-  } catch {
-    col.set(fallback);
-  }
-  return col;
-}
-
 export function AboutParticleGlobe() {
-  const containerRef = useRef(null);
+  const reducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotion,
+    getServerReducedMotion
+  );
+
+  const wrapperRef = useRef(null);
+  const canvasRef = useRef(null);
+  const glowRef = useRef(null);
+  const stateRef = useRef({ reducedMotion });
+  const wakeRef = useRef(() => {});
 
   useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return undefined;
+    stateRef.current.reducedMotion = reducedMotion;
+    wakeRef.current();
+  }, [reducedMotion]);
 
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let renderer;
+  useEffect(() => {
+    const el = wrapperRef.current;
+    const canvas = canvasRef.current;
+    if (!el || !canvas) return undefined;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return undefined;
+    const st = stateRef.current;
 
-    try {
-      renderer = new THREE.WebGLRenderer({
-        antialias: true,
-        alpha: true,
-        powerPreference: "high-performance"
-      });
-    } catch {
-      return undefined;
-    }
+    let w = 1;
+    let h = 1;
+    let dpr = 1;
+    let cx = 0;
+    let cy = 0;
+    let R = 100;
+    let ringGradient = "rgba(32, 184, 240, 0.34)";
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setClearColor(0x000000, 0);
-    renderer.domElement.style.width = "100%";
-    renderer.domElement.style.height = "100%";
-    renderer.domElement.style.display = "block";
-    container.appendChild(renderer.domElement);
+    let draai = 0.6;
+    let kantel = KANTEL;
+    let vDraai = st.reducedMotion ? 0 : AUTO;
+    let vKantel = 0;
+    let baan = 0.8;
 
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(
-      42,
-      Math.max(container.clientWidth, 1) / Math.max(container.clientHeight, 1),
-      0.1,
-      50
-    );
-    camera.position.set(0, 0.05, 5.7);
+    const duw = new Float32Array(AANTAL);
+    const duwV = new Float32Array(AANTAL);
+    const sx = new Float32Array(AANTAL);
+    const sy = new Float32Array(AANTAL);
+    const sr = new Float32Array(AANTAL);
+    const laag = new Uint8Array(AANTAL);
 
-    // Continental Landmass Point Cloud
-    const globeData = buildContinentalParticles(2.08, 22000);
-    const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute("position", new THREE.BufferAttribute(globeData.positions, 3));
-    geometry.setAttribute("aPhase", new THREE.BufferAttribute(globeData.phases, 1));
-    geometry.setAttribute("aSize", new THREE.BufferAttribute(globeData.sizes, 1));
+    const mouse = { x: 0, y: 0, active: false };
+    const drag = { active: false, id: -1, x: 0, y: 0, t: 0 };
 
-    const initialColor = resolveThemeGlobeColor("#38bdf8");
-    const uniforms = {
-      uTime: { value: 0 },
-      uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
-      uColor: { value: initialColor }
+    const project = (x, y, z) => {
+      const f = DIEPTE / (DIEPTE - z);
+      return { x: cx + x * R * f, y: cy - y * R * f, f };
     };
 
-    const material = new THREE.ShaderMaterial({
-      uniforms,
-      transparent: true,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-      vertexShader: `
-        attribute float aPhase;
-        attribute float aSize;
-        uniform float uTime;
-        uniform float uPixelRatio;
-        varying float vFacing;
-        varying float vShimmer;
+    const orbitPoint = (angle) => {
+      const x = Math.cos(angle) * BAAN;
+      const z = Math.sin(angle) * BAAN;
+      const cb = Math.cos(kantel);
+      const sb = Math.sin(kantel);
+      const y1 = -z * sb;
+      const z1 = z * cb;
+      const roll = -0.28;
+      return {
+        x: x * Math.cos(roll) - y1 * Math.sin(roll),
+        y: x * Math.sin(roll) + y1 * Math.cos(roll),
+        z: z1
+      };
+    };
 
-        void main() {
-          // Subtle organic drift around each continental point
-          vec3 baseDir = normalize(position);
-          float drift = sin(uTime * 1.15 + aPhase) * 0.014;
-          vec3 displaced = position + baseDir * drift;
-
-          vec4 mvPosition = modelViewMatrix * vec4(displaced, 1.0);
-          vec3 viewNormal = normalize(normalMatrix * baseDir);
-
-          // Front hemisphere facing score [-1 .. +1]
-          vFacing = clamp(viewNormal.z, -1.0, 1.0);
-          vShimmer = 0.78 + 0.22 * sin(uTime * 1.8 + aPhase * 2.0);
-
-          float depthScale = 235.0 / max(-mvPosition.z, 0.5);
-          gl_PointSize = clamp(aSize * depthScale * uPixelRatio * 0.058, 1.4, 7.5);
-          gl_Position = projectionMatrix * mvPosition;
+    const drawOrbitAndSatellite = (front) => {
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = front ? "rgba(32, 184, 240, 0.44)" : "rgba(7, 92, 203, 0.22)";
+      ctx.beginPath();
+      let drawing = false;
+      for (let i = 0; i <= 128; i += 1) {
+        const p = orbitPoint((i / 128) * TAU);
+        if ((p.z >= 0) !== front) {
+          drawing = false;
+          continue;
         }
-      `,
-      fragmentShader: `
-        uniform vec3 uColor;
-        varying float vFacing;
-        varying float vShimmer;
+        const s = project(p.x, p.y, p.z);
+        if (drawing) ctx.lineTo(s.x, s.y);
+        else ctx.moveTo(s.x, s.y);
+        drawing = true;
+      }
+      ctx.stroke();
 
-        void main() {
-          vec2 cxy = 2.0 * gl_PointCoord - 1.0;
-          float distSq = dot(cxy, cxy);
-          if (distSq > 1.0) discard;
+      const sat = orbitPoint(baan);
+      if ((sat.z >= 0) !== front) return;
+      const s = project(sat.x, sat.y, sat.z);
+      ctx.globalCompositeOperation = "lighter";
+      ctx.fillStyle = "rgb(32, 184, 240)";
+      ctx.globalAlpha = front ? 0.42 : 0.16;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, 9 * s.f, 0, TAU);
+      ctx.fill();
 
-          // Bright front hemisphere, softly faded limbs & backside silhouette
-          float frontMask = smoothstep(-0.32, 0.85, vFacing);
-          float edgeGlow = exp(-distSq * 3.1);
-          float alpha = edgeGlow * mix(0.06, 0.92, frontMask) * vShimmer;
+      ctx.fillStyle = "rgb(228, 246, 255)";
+      ctx.globalAlpha = front ? 1 : 0.4;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, 2.4 * s.f, 0, TAU);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = "source-over";
+    };
 
-          vec3 col = mix(uColor * 0.65, uColor * 1.25 + vec3(0.14), frontMask);
-          gl_FragColor = vec4(col, alpha);
+    const renderFrame = (dt) => {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+
+      const rect = canvas.getBoundingClientRect();
+      const mx = mouse.x - rect.left;
+      const my = mouse.y - rect.top;
+      const ca = Math.cos(draai);
+      const sa = Math.sin(draai);
+      const cb = Math.cos(kantel);
+      const sb = Math.sin(kantel);
+      const springActive = !st.reducedMotion;
+      const pointScale = Math.max(0.8, R / 125);
+
+      let unsettled = false;
+      let pushedPoints = 0;
+
+      for (let i = 0; i < AANTAL; i += 1) {
+        const x = SPHERE_POINTS[i * 3];
+        const y = SPHERE_POINTS[i * 3 + 1];
+        const z = SPHERE_POINTS[i * 3 + 2];
+
+        const x1 = x * ca + z * sa;
+        const z1 = z * ca - x * sa;
+        const y2 = y * cb - z1 * sb;
+        const z2 = y * sb + z1 * cb;
+        const f0 = DIEPTE / (DIEPTE - z2);
+        const bx = cx + x1 * R * f0;
+        const by = cy - y2 * R * f0;
+
+        let targetPush = 0;
+        if (mouse.active && z2 > -0.25) {
+          const dx = bx - mx;
+          const dy = by - my;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < STRAAL_MUIS * STRAAL_MUIS) {
+            const k = 1 - Math.sqrt(d2) / STRAAL_MUIS;
+            targetPush = k * k * (3 - 2 * k) * Math.min(1, (z2 + 0.25) / 0.5);
+          }
         }
-      `
-    });
 
-    const globeGroup = new THREE.Group();
-    const globePoints = new THREE.Points(geometry, material);
-    // Start facing Europe / Africa / Asia / Indian subcontinent
-    globeGroup.rotation.y = -1.15;
-    globeGroup.rotation.x = 0.22;
-    globeGroup.add(globePoints);
-    scene.add(globeGroup);
+        if (springActive) {
+          duwV[i] += ((targetPush - duw[i]) * 170 - duwV[i] * 12) * dt;
+          duw[i] += duwV[i] * dt;
+          if (Math.abs(duw[i]) > 0.002 || Math.abs(duwV[i]) > 0.01) unsettled = true;
+        } else {
+          duw[i] = targetPush;
+          duwV[i] = 0;
+        }
 
-    // Theme MutationObserver reading --globe-particle-color / --primary-color dynamically
-    const syncColor = () => {
-      uniforms.uColor.value.copy(resolveThemeGlobeColor("#38bdf8"));
+        const p = duw[i];
+        if (p > 0.03) pushedPoints += 1;
+
+        const radScale = 1 + 0.14 * p;
+        const f = DIEPTE / (DIEPTE - z2 * radScale);
+        let px = cx + x1 * radScale * R * f;
+        let py = cy - y2 * radScale * R * f;
+
+        if (p > 0.001) {
+          const dx = bx - mx;
+          const dy = by - my;
+          const d = Math.sqrt(dx * dx + dy * dy) || 1;
+          px += (dx / d) * p * 9;
+          py += (dy / d) * p * 9;
+        }
+
+        const t = (z2 + 1) / 2;
+        sx[i] = px;
+        sy[i] = py;
+        sr[i] = (0.48 + 1.28 * t) * f * pointScale;
+        laag[i] = Math.min(LAGEN - 1, Math.floor(t * LAGEN));
+      }
+
+      // Back half of satellite orbit + outer cyan atmosphere ring
+      drawOrbitAndSatellite(false);
+      ctx.strokeStyle = ringGradient;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R * 1.16, 0, TAU);
+      ctx.stroke();
+
+      // Bucketed particle pass for 900 dots
+      ctx.globalCompositeOperation = "lighter";
+      for (let l = 0; l < LAGEN; l += 1) {
+        ctx.globalAlpha = LAYER_ALPHA[l];
+        ctx.fillStyle = LAYER_COLOR[l];
+        ctx.beginPath();
+        for (let i = 0; i < AANTAL; i += 1) {
+          if (laag[i] !== l) continue;
+          ctx.moveTo(sx[i] + sr[i], sy[i]);
+          ctx.arc(sx[i], sy[i], sr[i], 0, TAU);
+        }
+        ctx.fill();
+      }
+
+      // Cyan aura & bright highlight core on cursor-excited points
+      ctx.fillStyle = "rgb(32, 184, 240)";
+      for (let i = 0; i < AANTAL; i += 1) {
+        const p = duw[i];
+        if (p <= 0.03) continue;
+        ctx.globalAlpha = Math.min(1, p) * 0.36;
+        ctx.beginPath();
+        ctx.arc(sx[i], sy[i], sr[i] * 4.5, 0, TAU);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = "rgb(208, 244, 255)";
+      for (let i = 0; i < AANTAL; i += 1) {
+        const p = duw[i];
+        if (p <= 0.03) continue;
+        ctx.globalAlpha = Math.min(1, p);
+        ctx.beginPath();
+        ctx.arc(sx[i], sy[i], sr[i] * 1.25, 0, TAU);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = "source-over";
+
+      drawOrbitAndSatellite(true);
+
+      window.__SVL_ABOUT_GLOBE__ = {
+        particleCount: AANTAL,
+        themeColor: "#20b8f0",
+        rotationY: Number(draai.toFixed(3)),
+        pushedPoints
+      };
+
+      return unsettled;
     };
 
-    const observer = new MutationObserver(syncColor);
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-theme", "class", "style"]
-    });
-    if (document.body) {
-      observer.observe(document.body, {
-        attributes: true,
-        attributeFilter: ["data-theme", "class", "style"]
-      });
-    }
-
-    // Resize handling
-    const handleResize = () => {
-      const w = Math.max(container.clientWidth || window.innerWidth, 1);
-      const h = Math.max(container.clientHeight || window.innerHeight, 1);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h, false);
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      renderer.setPixelRatio(dpr);
-      uniforms.uPixelRatio.value = dpr;
+    const advance = (dt) => {
+      if (drag.active || st.reducedMotion) return;
+      vDraai = AUTO + (vDraai - AUTO) * Math.exp(-dt / 0.9);
+      vKantel *= Math.exp(-dt / 0.45);
+      draai += vDraai * dt;
+      kantel += vKantel * dt;
+      kantel = clamp(kantel + (KANTEL - kantel) * (1 - Math.exp(-dt / 2.4)), -1.2, 1.2);
+      baan += dt * 0.55;
     };
-    handleResize();
-    window.addEventListener("resize", handleResize);
 
-    // Interactive Drag-to-Spin + Smooth Rotational Momentum (no zoom/pan)
-    const AUTO_ROTATE_SPEED = prefersReducedMotion ? 0 : 0.0022;
-    let isDragging = false;
-    let prevX = 0;
-    let prevY = 0;
-    let velX = 0;
-    let velY = AUTO_ROTATE_SPEED;
+    const resize = () => {
+      w = Math.max(1, el.clientWidth);
+      h = Math.max(1, el.clientHeight);
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      cx = w / 2;
+      cy = h * 0.46;
+      R = Math.min(w * 0.3, h * 0.31);
 
-    const shouldIgnoreDragStart = (target) =>
+      const g = ctx.createLinearGradient(0, cy - R * 1.16, 0, cy + R * 1.16);
+      g.addColorStop(0, "rgba(32, 184, 240, 0.38)");
+      g.addColorStop(0.5, "rgba(7, 92, 203, 0.12)");
+      g.addColorStop(1, "rgba(32, 184, 240, 0.2)");
+      ringGradient = g;
+
+      const glowEl = glowRef.current;
+      if (glowEl) {
+        const size = R * 3.4;
+        glowEl.style.width = `${size}px`;
+        glowEl.style.height = `${size}px`;
+        glowEl.style.left = `${cx - size / 2}px`;
+        glowEl.style.top = `${cy - size / 2}px`;
+      }
+      renderFrame(0);
+    };
+
+    let raf = 0;
+    let prevTime = 0;
+    let inView = false;
+
+    const tick = (now) => {
+      raf = 0;
+      const dt = Math.min(0.033, Math.max(0.001, (now - prevTime) / 1000));
+      prevTime = now;
+      advance(dt);
+      const unsettled = renderFrame(dt);
+      if (inView && !document.hidden && (!st.reducedMotion || drag.active || unsettled)) {
+        raf = window.requestAnimationFrame(tick);
+      }
+    };
+
+    const start = () => {
+      if (raf || !inView || document.hidden) return;
+      prevTime = performance.now();
+      raf = window.requestAnimationFrame(tick);
+    };
+
+    const stop = () => {
+      window.cancelAnimationFrame(raf);
+      raf = 0;
+    };
+
+    wakeRef.current = () => {
+      if (st.reducedMotion) {
+        vDraai = 0;
+        vKantel = 0;
+        renderFrame(0);
+      }
+      start();
+    };
+
+    const shouldIgnoreDrag = (target) =>
       Boolean(target.closest("a, button, input, select, textarea, #about-division-slider, header, footer"));
 
     const onPointerDown = (e) => {
-      if (shouldIgnoreDragStart(e.target)) return;
-      isDragging = true;
-      prevX = e.clientX;
-      prevY = e.clientY;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      mouse.active = true;
+      if (!shouldIgnoreDrag(e.target)) {
+        drag.active = true;
+        drag.id = e.pointerId;
+        drag.x = e.clientX;
+        drag.y = e.clientY;
+        drag.t = performance.now();
+        vDraai = 0;
+        vKantel = 0;
+      }
+      start();
     };
 
     const onPointerMove = (e) => {
-      if (!isDragging) return;
-      const dx = e.clientX - prevX;
-      const dy = e.clientY - prevY;
-      prevX = e.clientX;
-      prevY = e.clientY;
-
-      velY = dx * 0.0045;
-      velX = dy * 0.0032;
-      globeGroup.rotation.y += velY;
-      globeGroup.rotation.x = Math.max(-0.95, Math.min(0.95, globeGroup.rotation.x + velX));
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      mouse.active = true;
+      if (drag.active && e.pointerId === drag.id) {
+        const now = performance.now();
+        const dDraai = (e.clientX - drag.x) * GEVOEL;
+        const dKantel = (e.clientY - drag.y) * GEVOEL;
+        const dt = Math.max(8, now - drag.t) / 1000;
+        draai += dDraai;
+        kantel = clamp(kantel + dKantel, -1.2, 1.2);
+        vDraai = 0.7 * (dDraai / dt) + 0.3 * vDraai;
+        vKantel = 0.7 * (dKantel / dt) + 0.3 * vKantel;
+        drag.x = e.clientX;
+        drag.y = e.clientY;
+        drag.t = now;
+      }
+      start();
     };
 
-    const onPointerUp = () => {
-      isDragging = false;
+    const onPointerUp = (e) => {
+      if (drag.active && e.pointerId === drag.id) {
+        drag.active = false;
+        drag.id = -1;
+        if (st.reducedMotion || performance.now() - drag.t > 90) {
+          vDraai = 0;
+          vKantel = 0;
+        }
+        vDraai = clamp(vDraai, -7, 7);
+        vKantel = clamp(vKantel, -4, 4);
+      }
+      if (e.pointerType !== "mouse") mouse.active = false;
+      start();
     };
 
-    const onTouchStart = (e) => {
-      if (!e.touches.length || shouldIgnoreDragStart(e.target)) return;
-      isDragging = true;
-      prevX = e.touches[0].clientX;
-      prevY = e.touches[0].clientY;
+    const onPointerLeave = () => {
+      mouse.active = false;
+      start();
     };
 
-    const onTouchMove = (e) => {
-      if (!isDragging || !e.touches.length) return;
-      const dx = e.touches[0].clientX - prevX;
-      const dy = e.touches[0].clientY - prevY;
-      prevX = e.touches[0].clientX;
-      prevY = e.touches[0].clientY;
-      velY = dx * 0.0045;
-      velX = dy * 0.0032;
-      globeGroup.rotation.y += velY;
-      globeGroup.rotation.x = Math.max(-0.95, Math.min(0.95, globeGroup.rotation.x + velX));
+    const onKeyDown = (e) => {
+      if (document.activeElement && document.activeElement.closest("input, textarea, #about-division-slider")) return;
+      if (e.key === "ArrowRight") {
+        vDraai = 1.6;
+        start();
+      } else if (e.key === "ArrowLeft") {
+        vDraai = -1.6;
+        start();
+      } else if (e.key === "ArrowDown") {
+        vKantel = 0.9;
+        start();
+      } else if (e.key === "ArrowUp") {
+        vKantel = -0.9;
+        start();
+      }
     };
+
+    const onVisibility = () => (document.hidden ? stop() : start());
+
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(el);
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        inView = entries[0]?.isIntersecting ?? false;
+        if (inView) start();
+        else stop();
+      },
+      { rootMargin: "80px" }
+    );
+    io.observe(el);
 
     window.addEventListener("pointerdown", onPointerDown, { passive: true });
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerup", onPointerUp, { passive: true });
     window.addEventListener("pointercancel", onPointerUp, { passive: true });
-    window.addEventListener("touchstart", onTouchStart, { passive: true });
-    window.addEventListener("touchmove", onTouchMove, { passive: true });
-    window.addEventListener("touchend", onPointerUp, { passive: true });
-
-    // Animation loop
-    let rafId = 0;
-    const clock = new THREE.Clock();
-
-    const animate = () => {
-      rafId = window.requestAnimationFrame(animate);
-      uniforms.uTime.value = prefersReducedMotion ? 0 : clock.getElapsedTime();
-
-      if (!isDragging) {
-        // Inertia eases smoothly back to continuous Y auto-rotation
-        velY += (AUTO_ROTATE_SPEED - velY) * 0.035;
-        velX *= 0.93;
-        globeGroup.rotation.y += velY;
-        globeGroup.rotation.x = Math.max(-0.95, Math.min(0.95, globeGroup.rotation.x + velX));
-      }
-
-      window.__SVL_ABOUT_GLOBE__ = {
-        particleCount: globeData.count,
-        colorHex: `#${uniforms.uColor.value.getHexString()}`,
-        rotationY: Number(globeGroup.rotation.y.toFixed(3))
-      };
-
-      renderer.render(scene, camera);
-    };
-
-    animate();
+    window.addEventListener("keydown", onKeyDown);
+    document.documentElement.addEventListener("pointerleave", onPointerLeave);
+    document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
-      window.cancelAnimationFrame(rafId);
-      observer.disconnect();
-      window.removeEventListener("resize", handleResize);
+      stop();
+      ro.disconnect();
+      io.disconnect();
       window.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerup", onPointerUp);
       window.removeEventListener("pointercancel", onPointerUp);
-      window.removeEventListener("touchstart", onTouchStart);
-      window.removeEventListener("touchmove", onTouchMove);
-      window.removeEventListener("touchend", onPointerUp);
-      geometry.dispose();
-      material.dispose();
-      renderer.dispose();
-      if (renderer.domElement.parentNode === container) {
-        container.removeChild(renderer.domElement);
-      }
+      window.removeEventListener("keydown", onKeyDown);
+      document.documentElement.removeEventListener("pointerleave", onPointerLeave);
+      document.removeEventListener("visibilitychange", onVisibility);
+      wakeRef.current = () => {};
     };
   }, []);
 
-  return <div ref={containerRef} className="h-full w-full" aria-hidden="true" />;
+  return (
+    <div
+      ref={wrapperRef}
+      tabIndex={0}
+      role="img"
+      aria-label="Interactive rotating particle globe in SVL cyan and deep blue theme with orbiting satellite indicator"
+      className="relative isolate h-full w-full select-none overflow-hidden bg-[#050F1E] outline-none"
+    >
+      {/* Ambient Deep-Navy Top Radial Gradient matching SVL site theme */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{ background: "radial-gradient(120% 85% at 50% 0%, #0B1F3A 0%, #071426 48%, #050F1E 100%)" }}
+      />
+      {/* Soft cyan/royal-blue glow behind the globe */}
+      <div
+        ref={glowRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute rounded-full"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(32,184,240,0.28) 0%, rgba(7,92,203,0.12) 34%, rgba(5,15,30,0) 64%)"
+        }}
+      />
+      <canvas
+        ref={canvasRef}
+        className="absolute inset-0 block h-full w-full"
+      />
+      {/* Subtle architectural vignette & film grain */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{ background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 56%, rgba(3,8,18,0.58) 100%)" }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.045] mix-blend-overlay"
+        style={{ backgroundImage: FILM_GRAIN_SVG }}
+      />
+    </div>
+  );
 }
