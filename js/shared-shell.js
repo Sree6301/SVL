@@ -15,14 +15,12 @@ export function escapeHtml(str) {
 }
 
 function getNavItems(activeNav) {
-  const quoteHref = activeNav === "home" ? "#quote" : "index.html#quote";
   return [
     { key: "home", label: "Home", href: "index.html" },
     { key: "profile", label: "About Us", href: "profile.html" },
     { key: "products", label: "Products", href: "products-and-services.html" },
     { key: "accessories", label: "Accessories & Attachments", href: buildCategoryUrl("power-tools") },
     { key: "components", label: "Components & Spare Parts", href: buildCategoryUrl("components-parts") },
-    { key: "quote", label: "Request a Quote", href: quoteHref },
     { key: "contact", label: "Contact Us", href: "#contact" }
   ];
 }

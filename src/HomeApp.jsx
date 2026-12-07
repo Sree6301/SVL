@@ -9,9 +9,9 @@ if (scrollBgEl) {
   createRoot(scrollBgEl).render(<ScrollBackgroundStage />);
 }
 
-const heroStageEl = document.getElementById("hero-visual-stage");
-if (heroStageEl) {
-  createRoot(heroStageEl).render(<HeroVerticalSlider />);
+const aboutSliderEl = document.getElementById("about-division-slider") || document.getElementById("hero-visual-stage");
+if (aboutSliderEl) {
+  createRoot(aboutSliderEl).render(<HeroVerticalSlider />);
 }
 
 const productsEl = document.getElementById("products");

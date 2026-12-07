@@ -456,8 +456,7 @@ ul {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
-  gap: clamp(24px, 3.6vw, 54px);
+  grid-template-columns: minmax(0, 720px);
   align-items: center;
 }
 
@@ -592,13 +591,4 @@ ul {
   font-size: 12px;
   color: var(--text-muted);
   margin-top: 4px;
-}
-
-/* Open Interactive Vertical Stack Slider Stage on Right of Hero */
-.hero-visual-stage {
-  position: relative;
-  perspective: 1400px;
-  max-width: 680px;
-  width: 100%;
-  margin-inline: auto;
 }
