@@ -146,7 +146,7 @@
 .ed-stack-section {
   position: relative;
   overflow: visible;
-  background-color: #0E0E0E;
+  background-color: rgba(10, 12, 16, 0.44);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   padding: clamp(56px, 8vw, 108px) clamp(16px, 4vw, 32px) clamp(72px, 10vw, 128px);
@@ -1532,7 +1532,8 @@
 }
 
 .site-footer {
-  background: #030A14;
+  background: rgba(3, 10, 20, 0.78);
+  backdrop-filter: blur(8px);
   border-top: 1px solid var(--line-subtle);
   padding-top: 56px;
   padding-bottom: 28px;

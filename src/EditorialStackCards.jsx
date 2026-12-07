@@ -1,5 +1,4 @@
 import React, { useRef, useState } from "react";
-import { createRoot } from "react-dom/client";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { CATEGORIES, buildCategoryUrl, buildProductUrl } from "../js/slv-catalog.js";
 
@@ -180,7 +179,7 @@ function EditorialDispatchCard({ cat, index, total, containerProgress }) {
   );
 }
 
-function EditorialStackSection() {
+export function EditorialStackSection() {
   const containerRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -210,9 +209,4 @@ function EditorialStackSection() {
       </div>
     </div>
   );
-}
-
-const mountEl = document.getElementById("products");
-if (mountEl) {
-  createRoot(mountEl).render(<EditorialStackSection />);
 }

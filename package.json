@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build:stack": "tailwindcss -i src/tailwind-hero.css -o css/tailwind-hero.bundle.css --minify && esbuild src/HeroVerticalSlider.jsx --bundle --format=esm --jsx=automatic --minify --outfile=js/hero-slider.bundle.js && esbuild src/EditorialStackCards.jsx --bundle --format=esm --jsx=automatic --minify --outfile=js/editorial-stack.bundle.js",
+    "build:stack": "tailwindcss -i src/tailwind-hero.css -o css/tailwind-hero.bundle.css --minify && esbuild src/HomeApp.jsx --bundle --format=esm --jsx=automatic --minify --outfile=js/home-app.bundle.js",
     "sync:catalog": "node scripts/sync-catalog.mjs",
     "test": "echo \"Error: no test specified\" && exit 1"
   },

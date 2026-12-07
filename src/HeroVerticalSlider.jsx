@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { createRoot } from "react-dom/client";
 import { AnimatePresence, motion } from "framer-motion";
 import { CATEGORIES, buildCategoryUrl, buildProductUrl } from "../js/slv-catalog.js";
 
@@ -81,7 +80,7 @@ function KineticSplitTitle({ text, slideKey, textColor }) {
   );
 }
 
-function HeroVerticalSlider() {
+export function HeroVerticalSlider() {
   const [activeIdx, setActiveIdx] = useState(0);
   const [prodIndices, setProdIndices] = useState(() => HERO_SLIDES.map(() => 0));
   const [autoTick, setAutoTick] = useState(0);
@@ -455,9 +454,4 @@ function HeroVerticalSlider() {
       </div>
     </div>
   );
-}
-
-const mountNode = document.getElementById("hero-visual-stage");
-if (mountNode) {
-  createRoot(mountNode).render(<HeroVerticalSlider />);
 }
