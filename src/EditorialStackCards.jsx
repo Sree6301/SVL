@@ -9,7 +9,7 @@ function getCompactSpecLine(cat, model) {
   return drive || cfg || cat.tagline;
 }
 
-function EditorialDispatchCard({ cat, index, total, containerProgress }) {
+function EditorialDispatchCard({ cat, index, total }) {
   const slotRef = useRef(null);
   const [prodIdx, setProdIdx] = useState(0);
 
@@ -17,24 +17,13 @@ function EditorialDispatchCard({ cat, index, total, containerProgress }) {
   const activeModel = models[prodIdx] || models[0];
   const prodUrl = buildProductUrl(cat.slug, activeModel?.id || "");
   const catUrl = buildCategoryUrl(cat.slug);
-  const isLast = index === total - 1;
-  const isWarmPaper = index % 2 === 0;
 
-  // Scroll-linked cover entrance zoom-to-life (1.12 -> 1.0 as card locks into sticky slot)
+  // Gentle scroll-linked cover scale as each sequential card enters the viewport
   const { scrollYProgress: enterProgress } = useScroll({
     target: slotRef,
-    offset: ["start end", "start 22%"]
+    offset: ["start end", "center center"]
   });
-  const coverScale = useTransform(enterProgress, [0, 1], [1.12, 1]);
-
-  // Scroll-linked 3D depth lean, scale down & dim as subsequent cards pile over this card
-  const startStep = index / total;
-  const endLeanStep = Math.min(1, (index + 1.8) / total);
-  const targetScale = isLast ? 1 : 1 - (total - 1 - index) * 0.017;
-
-  const cardScale = useTransform(containerProgress, [startStep, 1], [1, targetScale]);
-  const cardRotateX = useTransform(containerProgress, [startStep, endLeanStep], [0, isLast ? 0 : -4]);
-  const dimOpacity = useTransform(containerProgress, [startStep, 1], [0, isLast ? 0 : 0.36]);
+  const coverScale = useTransform(enterProgress, [0, 1], [1.08, 1]);
 
   const shiftProduct = (delta) => {
     if (!models.length) return;
@@ -46,20 +35,8 @@ function EditorialDispatchCard({ cat, index, total, containerProgress }) {
       ref={slotRef}
       className="ed-card-slot"
       id={`card-${index + 1}`}
-      style={{
-        top: `calc(78px + ${index * 11}px)`,
-        zIndex: index + 1
-      }}
     >
-      <motion.article
-        className={`ed-dispatch-card ${isWarmPaper ? "is-warm-paper" : "is-dark-charcoal"}`}
-        style={{
-          scale: cardScale,
-          rotateX: cardRotateX,
-          transformPerspective: 1200,
-          transformOrigin: "top center"
-        }}
-      >
+      <article className="ed-dispatch-card is-glass-card">
         <div className="ed-dispatch-grid">
           {/* Asymmetric Left Cover Column + Arrow Shift Controls */}
           <div className="ed-media-column">
@@ -167,43 +144,29 @@ function EditorialDispatchCard({ cat, index, total, containerProgress }) {
             </div>
           </div>
         </div>
-
-        {/* Depth Dim Overlay when subsequent dispatches stack above */}
-        <motion.div
-          className="ed-dim-overlay"
-          style={{ opacity: dimOpacity }}
-          aria-hidden="true"
-        />
-      </motion.article>
+      </article>
     </div>
   );
 }
 
 export function EditorialStackSection() {
-  const containerRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"]
-  });
-
   return (
     <div className="ed-stack-wrapper">
       <div className="ed-stack-header">
         <span className="ed-header-eyebrow">ARCHIVE INDEX // 10 INDUSTRIAL DIVISIONS</span>
         <h2 className="ed-header-serif">Certified Equipment Across Every Division</h2>
         <p className="ed-header-lead">
-          Scroll to pile each machinery dispatch cleanly over the deck, or shift left and right inside any card to preview catalog units.
+          Explore all 10 machinery divisions sequentially in order, or shift left and right inside any card to preview catalog units.
         </p>
       </div>
 
-      <div ref={containerRef} className="ed-cards-track">
+      <div className="ed-cards-track">
         {CATEGORIES.map((cat, idx) => (
           <EditorialDispatchCard
             key={cat.slug}
             cat={cat}
             index={idx}
             total={CATEGORIES.length}
-            containerProgress={scrollYProgress}
           />
         ))}
       </div>
