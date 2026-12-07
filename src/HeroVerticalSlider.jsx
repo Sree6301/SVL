@@ -103,6 +103,11 @@ export function HeroVerticalSlider() {
   const hudBtnBorder = activeSlide.isLight ? "rgba(13, 13, 15, 0.28)" : "rgba(255, 255, 255, 0.26)";
   const hudBtnBg = activeSlide.isLight ? "rgba(13, 13, 15, 0.08)" : "rgba(255, 255, 255, 0.1)";
 
+  // Sync live theme accent CSS custom property so the background Particle Globe matches active theme/slide
+  useEffect(() => {
+    document.documentElement.style.setProperty("--globe-particle-color", activeSlide.accent);
+  }, [activeSlide]);
+
   const goStep = useCallback(
     (delta) => {
       setActiveIdx((prev) => (prev + delta + total) % total);
@@ -213,11 +218,11 @@ export function HeroVerticalSlider() {
       onKeyDown={handleKeyDown}
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}
-      className="hero-slider-stage relative w-full overflow-hidden rounded-[26px] border shadow-[0_32px_80px_rgba(2,8,20,0.68)] outline-none select-none cursor-grab active:cursor-grabbing"
+      className="hero-slider-stage relative h-full w-full overflow-hidden rounded-[24px] border shadow-[0_32px_80px_rgba(2,8,20,0.68)] outline-none select-none cursor-grab active:cursor-grabbing"
       style={{
         backgroundColor: activeSlide.bg,
         borderColor: activeSlide.isLight ? "rgba(13, 13, 15, 0.16)" : "rgba(255, 255, 255, 0.16)",
-        minHeight: "clamp(460px, 73dvh, 600px)"
+        minHeight: "clamp(480px, 64vh, 560px)"
       }}
     >
       {/* Blurred Ambient Echo Layer behind Stage */}
