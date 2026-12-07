@@ -4,12 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Products &amp; Services (10 Divisions) — SVL Machines</title>
-  <link rel="icon" type="image/png" href="SVL Logo.png">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
   <meta name="description" content="Complete directory of all 10 industrial machinery and equipment divisions (823+ models) from SVL Machines.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&family=JetBrains+Mono:wght@500;700&family=Roboto+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Roboto+Condensed:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 
   <link rel="stylesheet" href="css/base.css">
@@ -21,28 +22,57 @@
     <div id="site-header-slot"></div>
 
     <main>
-      <section class="page-hero-band">
+      <section class="catalog-masthead">
         <div class="container">
           <nav class="breadcrumb-nav" aria-label="Breadcrumb">
             <a href="index.html">Home</a>
             <span>&raquo;</span>
             <span>Products &amp; Services</span>
           </nav>
-          <h1 class="page-title-xl">All 10 Industrial Machinery &amp; Service Divisions</h1>
-          <p class="page-lead">
-            Explore our complete 823-product catalog organized across 10 specialized machinery &amp; equipment services. Click any division to browse all models inside that service, or click any product to open full technical details in a new tab.
-          </p>
+
+          <div class="catalog-masthead-grid">
+            <div>
+              <span class="catalog-eyebrow">GLOBAL EQUIPMENT DIRECTORY &bull; ISO &amp; CE VERIFIED</span>
+              <h1 class="catalog-serif-title">Products &amp; Services</h1>
+            </div>
+            <div class="catalog-masthead-right">
+              <p class="catalog-lead">
+                Browse our complete 823-model industrial machinery catalog structured across 10 specialized engineering divisions. Open any division for full filtering or launch individual technical specification sheets in a new tab.
+              </p>
+            </div>
+          </div>
+
+          <div class="catalog-metrics-bar">
+            <div class="catalog-metric-cell">
+              <span class="catalog-metric-val">10</span>
+              <span class="catalog-metric-label">Machinery Divisions</span>
+            </div>
+            <div class="catalog-metric-cell">
+              <span class="catalog-metric-val">823+</span>
+              <span class="catalog-metric-label">Cataloged Models</span>
+            </div>
+            <div class="catalog-metric-cell">
+              <span class="catalog-metric-val">100%</span>
+              <span class="catalog-metric-label">FAT &amp; Load Inspected</span>
+            </div>
+            <div class="catalog-metric-cell">
+              <span class="catalog-metric-val">PAN-INDIA</span>
+              <span class="catalog-metric-label">&amp; Global Port Dispatch</span>
+            </div>
+          </div>
         </div>
       </section>
 
       <section class="page-body-section">
         <div class="container">
-          <div class="toolbar-bar">
+          <div class="toolbar-bar catalog-toolbar">
             <div class="toolbar-search">
-              <i class="fas fa-filter"></i>
-              <input type="search" id="dir-filter-input" placeholder="Filter 10 divisions or 823 equipment names (e.g., Baler, Crane, CNC, Auger, X-Ray, Tire)...">
+              <i class="fas fa-search"></i>
+              <input type="search" id="dir-filter-input" placeholder="Search 10 divisions or 823 equipment models (e.g., Baler, Crane, CNC, Auger, X-Ray, Tire)..." aria-label="Filter equipment divisions or models">
             </div>
-            <span id="dir-count-label" style="font-family:var(--font-mono);font-size:12px;color:var(--cyan);">10 Divisions &bull; 823 Products</span>
+            <div class="toolbar-meta-group">
+              <span id="dir-count-label" class="toolbar-count-chip">10 Divisions &bull; 823 Listings</span>
+            </div>
           </div>
 
           <div class="directory-grid" id="directory-grid"></div>

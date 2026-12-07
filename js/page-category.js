@@ -123,7 +123,7 @@ function renderProducts() {
             }
             <div class="product-card-footer">
               <a href="${prodUrl}" target="_blank" rel="noopener noreferrer" class="btn-view-product">
-                <span>View Product Details</span>
+                <span>View Specifications</span>
                 <i class="fas fa-arrow-up-right-from-square"></i>
               </a>
             </div>

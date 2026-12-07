@@ -276,10 +276,16 @@ ul {
 }
 
 #site-header-slot.is-scrolled .brand-logo {
-  background: rgba(255, 255, 255, 0.94);
-  padding: 3px 9px;
-  border-radius: 9px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+#site-header-slot.is-scrolled .brand-logo img {
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.92))
+    drop-shadow(0 0 8px rgba(255, 255, 255, 0.28))
+    drop-shadow(0 4px 12px rgba(2, 8, 20, 0.68));
 }
 
 #site-header-slot.is-scrolled .main-nav a {
@@ -328,6 +334,7 @@ ul {
   width: auto;
   object-fit: contain;
   display: block;
+  transition: filter 0.25s ease;
 }
 
 .main-nav ul {

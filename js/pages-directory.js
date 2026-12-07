@@ -23,7 +23,14 @@ function renderDirectory(query = "") {
 
   if (!gridEl) return;
   if (!filtered.length) {
-    gridEl.innerHTML = `<p style="color:var(--text-muted);padding:20px 0;">No product divisions matched "${escapeHtml(query)}".</p>`;
+    gridEl.innerHTML = `<div class="catalog-empty-state"><p>No product divisions matched "${escapeHtml(query)}".</p><button type="button" class="catalog-reset-btn" id="dir-reset-btn">Clear Filter</button></div>`;
+    const resetBtn = document.getElementById("dir-reset-btn");
+    if (resetBtn && filterInput) {
+      resetBtn.addEventListener("click", () => {
+        filterInput.value = "";
+        renderDirectory("");
+      });
+    }
     return;
   }
 
@@ -33,12 +40,12 @@ function renderDirectory(query = "") {
       return `
         <article class="dir-cat-card">
           <div class="dir-cat-header">
-            <span class="dir-cat-code">${escapeHtml(cat.code)} &bull; ${cat.models.length} Model${cat.models.length > 1 ? "s" : ""}</span>
-            <a href="${buildCategoryUrl(cat.slug)}" style="font-size:12px;color:var(--gold);font-weight:700;">Open Division &rarr;</a>
+            <span class="dir-cat-code">DIVISION ${escapeHtml(cat.code)}</span>
+            <span class="dir-cat-count">${cat.models.length} Model${cat.models.length > 1 ? "s" : ""}</span>
           </div>
-          <div>
+          <div class="dir-cat-heading">
             <h2 class="dir-cat-title"><a href="${buildCategoryUrl(cat.slug)}">${escapeHtml(cat.title)}</a></h2>
-            <p style="font-size:12.5px;color:var(--text-muted);margin-top:4px;">${escapeHtml(cat.tagline)}</p>
+            <p class="dir-cat-tagline">${escapeHtml(cat.tagline)}</p>
           </div>
           <div class="dir-cat-thumbs">
             ${topModels
@@ -54,19 +61,24 @@ function renderDirectory(query = "") {
           <div class="dir-cat-links">
             ${topModels
               .map(
-                (m) => `
+                (m) => {
+                  const metaText = m.numericPrice ? m.price : "Spec Sheet";
+                  return `
               <a href="${buildProductUrl(cat.slug, m.id)}" target="_blank" rel="noopener noreferrer" class="dir-cat-item-link">
-                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(m.name)}</span>
-                <span>${escapeHtml(m.price)}</span>
+                <span class="dir-cat-item-name">${escapeHtml(m.name)}</span>
+                <span class="dir-cat-item-meta">${escapeHtml(metaText)} <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
               </a>
-            `
+            `;
+                }
               )
               .join("")}
           </div>
-          <a href="${buildCategoryUrl(cat.slug)}" class="btn-view-product" style="margin-top:auto;">
-            <span>View All ${cat.models.length} in ${escapeHtml(cat.title)}</span>
-            <i class="fas fa-arrow-right"></i>
-          </a>
+          <div class="dir-cat-footer">
+            <a href="${buildCategoryUrl(cat.slug)}" class="dir-cat-cta">
+              <span>Explore All ${cat.models.length} Models</span>
+              <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
         </article>
       `;
     })
