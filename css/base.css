@@ -260,8 +260,52 @@ ul {
   z-index: 1000;
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid rgba(15, 23, 42, 0.08);
   box-shadow: 0 6px 28px rgba(3, 10, 22, 0.16);
+  transition: background-color 0.28s ease, backdrop-filter 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+/* Transparent frosted-glass navbar when scrolled down page */
+#site-header-slot.is-scrolled .site-header {
+  background: rgba(5, 15, 30, 0.22);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 32px rgba(2, 8, 20, 0.2);
+}
+
+#site-header-slot.is-scrolled .brand-logo {
+  background: rgba(255, 255, 255, 0.94);
+  padding: 3px 9px;
+  border-radius: 9px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+#site-header-slot.is-scrolled .main-nav a {
+  color: #F8FAFC;
+}
+
+#site-header-slot.is-scrolled .main-nav a::after {
+  background: var(--cyan);
+}
+
+#site-header-slot.is-scrolled .main-nav a:hover,
+#site-header-slot.is-scrolled .main-nav a.is-active {
+  color: var(--cyan);
+}
+
+#site-header-slot.is-scrolled .icon-btn,
+#site-header-slot.is-scrolled .hamburger-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #F8FAFC;
+}
+
+#site-header-slot.is-scrolled .icon-btn:hover {
+  background: var(--cyan);
+  border-color: var(--cyan);
+  color: #050F1E;
 }
 
 .header-inner {
@@ -276,6 +320,7 @@ ul {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
+  transition: background-color 0.25s ease, padding 0.25s ease;
 }
 
 .brand-logo img {
