@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
+    "build": "npm run build:stack && node scripts/build-vercel.mjs",
     "build:stack": "tailwindcss -i src/tailwind-hero.css -o css/tailwind-hero.bundle.css --minify && esbuild src/HomeApp.jsx --bundle --format=esm --jsx=automatic --minify --outfile=js/home-app.bundle.js",
     "sync:catalog": "node scripts/sync-catalog.mjs",
     "test": "echo \"Error: no test specified\" && exit 1"

@@ -1,0 +1,12 @@
+node_modules
+.git
+.agents
+.claude
+.Github
+.github
+dist
+skills-lock.json
+slvmachines-reference
+test-security-review.js
+Main/Main Video.mp4
+SVL.html
