@@ -1256,6 +1256,10 @@
   border-bottom: 1px solid var(--line-subtle);
 }
 
+.team-photo-wrap.is-empty {
+  background: rgba(6, 15, 30, 0.52);
+}
+
 .team-photo-wrap img {
   width: 100%;
   height: 100%;

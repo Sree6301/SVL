@@ -78,12 +78,12 @@ export function initSharedShell({ activeNav = "home", onQuoteJump = null } = {})
             <a href="mailto:${escapeHtml(COMPANY.email)}"><i class="fas fa-envelope"></i> ${escapeHtml(COMPANY.email)}</a>
           </div>
           <div class="top-bar-right">
-            <div class="top-bar-socials" aria-label="Quick Links &amp; Socials">
-              <a href="profile.html" class="top-social-btn" aria-label="Company Profile"><i class="fab fa-facebook-f"></i></a>
-              <a href="products-and-services.html" class="top-social-btn" aria-label="All Machinery Divisions"><i class="fab fa-twitter"></i></a>
-              <a href="testimonial.html" class="top-social-btn" aria-label="Customer Reviews"><i class="fab fa-google-plus-g"></i></a>
-              <a href="photos.html" class="top-social-btn" aria-label="Equipment Photo Gallery"><i class="fab fa-instagram"></i></a>
-              <a href="sitemap.html" class="top-social-btn" aria-label="Sitemap Feed"><i class="fas fa-rss"></i></a>
+            <div class="top-bar-socials" aria-label="Social Media Channels">
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="top-social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" class="top-social-btn" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+              <a href="https://www.google.com/" target="_blank" rel="noopener noreferrer" class="top-social-btn" aria-label="Google"><i class="fab fa-google-plus-g"></i></a>
+              <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="top-social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="sitemap.html" target="_blank" rel="noopener noreferrer" class="top-social-btn" aria-label="Sitemap Feed"><i class="fas fa-rss"></i></a>
             </div>
             <a href="${quoteTargetHref}" class="rfq-pill-btn" id="rfq-pill-btn">
               <i class="fas fa-shopping-cart"></i>
