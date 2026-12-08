@@ -21,6 +21,7 @@ function getNavItems(activeNav) {
     { key: "products", label: "Products", href: "products-and-services.html" },
     { key: "accessories", label: "Accessories & Attachments", href: buildCategoryUrl("power-tools") },
     { key: "components", label: "Components & Spare Parts", href: buildCategoryUrl("components-parts") },
+    { key: "imports-exports", label: "Imports and Exports", isStaticRich: true },
     { key: "contact", label: "Contact Us", href: "#contact" }
   ];
 }
@@ -57,16 +58,18 @@ export function initSharedShell({ activeNav = "home", onQuoteJump = null } = {})
 
   if (headerSlot) {
     const navLinksHtml = navItems
-      .map(
-        (item) =>
-          `<li><a href="${item.href}" class="${activeNav === item.key ? "is-active" : ""}">${escapeHtml(item.label)}</a></li>`
+      .map((item) =>
+        item.isStaticRich
+          ? `<li><span class="nav-rich-badge" aria-label="${escapeHtml(item.label)}"><i class="fas fa-globe" aria-hidden="true"></i><span>${escapeHtml(item.label)}</span></span></li>`
+          : `<li><a href="${item.href}" class="${activeNav === item.key ? "is-active" : ""}">${escapeHtml(item.label)}</a></li>`
       )
       .join("");
 
     const mobileLinksHtml = navItems
-      .map(
-        (item, idx) =>
-          `<li><a href="${item.href}"><span>${String(idx + 1).padStart(2, "0")}. ${escapeHtml(item.label)}</span><i class="fas fa-chevron-right"></i></a></li>`
+      .map((item, idx) =>
+        item.isStaticRich
+          ? `<li><span class="mobile-nav-rich"><span>${String(idx + 1).padStart(2, "0")}. ${escapeHtml(item.label)}</span><i class="fas fa-globe" aria-hidden="true"></i></span></li>`
+          : `<li><a href="${item.href}"><span>${String(idx + 1).padStart(2, "0")}. ${escapeHtml(item.label)}</span><i class="fas fa-chevron-right"></i></a></li>`
       )
       .join("");
 
@@ -145,16 +148,12 @@ export function initSharedShell({ activeNav = "home", onQuoteJump = null } = {})
         <div class="container">
           <div class="footer-grid">
             <div class="footer-brand">
-              <img src="SVL Logo.png" alt="${escapeHtml(COMPANY.legalName)}">
-              <p>${escapeHtml(COMPANY.brandName)} — Global Wholesale Trader, Exporter &amp; Industrial Machinery Supply across 10 divisions since ${escapeHtml(COMPANY.established)}. Proprietor: ${escapeHtml(COMPANY.proprietor)}.</p>
-              <div class="footer-statutory-pills">
-                <span>GST: ${escapeHtml(COMPANY.gstin)}</span>
-                <span>IEC: ${escapeHtml(COMPANY.iec)}</span>
-              </div>
+              <img src="SVL Logo.png" alt="SVL Machinery and Equipment Trading India Pvt Ltd">
+              <p class="footer-legal-name">SVL Machinery and Equipment Trading India Pvt Ltd</p>
               <div class="footer-contact-list">
                 <a href="tel:${escapeHtml(COMPANY.phone)}"><i class="fas fa-phone"></i> ${escapeHtml(COMPANY.phone)} / ${escapeHtml(COMPANY.mobile)}</a>
                 <a href="mailto:${escapeHtml(COMPANY.email)}"><i class="fas fa-envelope"></i> ${escapeHtml(COMPANY.email)}</a>
-                <span><i class="fas fa-location-dot"></i> ${escapeHtml(COMPANY.addressBidar)}</span>
+                <span><i class="fas fa-location-dot"></i> # 3rd Floor, No.49 A, Sri Sai Garden Layout, T C Palya Main Road, Ramurthy Nagar, Bangalore-560016.</span>
               </div>
             </div>
 
@@ -183,8 +182,7 @@ export function initSharedShell({ activeNav = "home", onQuoteJump = null } = {})
           </div>
 
           <div class="footer-bottom">
-            <span>&copy; ${new Date().getFullYear()} ${escapeHtml(COMPANY.brandName)}. All Rights Reserved.</span>
-            <span>Bankers: ${escapeHtml(COMPANY.bankers.join(" & "))} &bull; Payment Protected</span>
+            <span>&copy; ${new Date().getFullYear()} SVL Machinery and Equipment Trading India Pvt Ltd. All Rights Reserved.</span>
           </div>
         </div>
       </footer>
