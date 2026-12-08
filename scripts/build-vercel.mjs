@@ -44,22 +44,13 @@ for (const dir of STATIC_DIRS) {
   fs.cpSync(src, path.join(DIST, dir), { recursive: true });
 }
 
-// Copy only sequenced JPEG frames from Main/ (excluding source Main Video.mp4)
-const mainSrc = path.join(ROOT, "Main");
-const mainDest = path.join(DIST, "Main");
-fs.mkdirSync(mainDest, { recursive: true });
-const frameFiles = fs
-  .readdirSync(mainSrc)
-  .filter((name) => /^ezgif-frame-\d+\.jpg$/.test(name))
-  .sort();
-
-if (frameFiles.length < 238) {
-  throw new Error(`Expected 238 frames in Main/, found ${frameFiles.length}`);
-}
-
-for (const frame of frameFiles) {
-  fs.copyFileSync(path.join(mainSrc, frame), path.join(mainDest, frame));
-}
+const requiredVideos = [
+  "assets/bg-videos/construction-machinery.mp4",
+  "assets/bg-videos/industrial-machinery.mp4",
+  "assets/bg-videos/food-processing-machinery.mp4",
+  "assets/bg-videos/printing-machinery.mp4",
+  "assets/bg-videos/medical-equipment.mp4"
+];
 
 // Sanity verify critical compiled assets in dist
 const requiredInDist = [
@@ -67,8 +58,7 @@ const requiredInDist = [
   "css/tailwind-hero.bundle.css",
   "js/home-app.bundle.js",
   "js/slv-catalog.js",
-  "Main/ezgif-frame-001.jpg",
-  "Main/ezgif-frame-238.jpg"
+  ...requiredVideos
 ];
 
 for (const rel of requiredInDist) {
@@ -77,4 +67,4 @@ for (const rel of requiredInDist) {
   }
 }
 
-process.stdout.write(`Vercel dist ready (${HTML_PAGES.length} pages, ${frameFiles.length} sequence frames).\n`);
+process.stdout.write(`Vercel dist ready (${HTML_PAGES.length} pages, ${requiredVideos.length} background videos).\n`);
