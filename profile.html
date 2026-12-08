@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Us &amp; Company Profile — SVL Machines</title>
+  <title>About Us &amp; Company Profile — SVL Machinery and Equipment Trading India Pvt Ltd</title>
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/favicon.png">
-  <meta name="description" content="Company profile, leadership, 10 machinery divisions, GST/IEC credentials, vendor base, banking and export capabilities at SVL Machines.">
+  <meta name="description" content="Company profile, 10 machinery divisions, OEM sourcing standards, and global supply infrastructure at SVL Machinery and Equipment Trading India Pvt Ltd.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,7 +36,7 @@
 
           <div class="about-masthead-grid">
             <div>
-              <span class="about-eyebrow">ESTABLISHED 2010 &bull; IEC AXDPP3892P &bull; BIDAR &amp; PUNE</span>
+              <span class="about-eyebrow">GLOBAL MACHINERY &amp; ENGINEERING SUPPLY &bull; BANGALORE</span>
               <h1 class="about-serif-title">SVL Machines</h1>
             </div>
             <div class="about-masthead-right">
@@ -55,10 +55,6 @@
 
           <div class="about-stats-bar">
             <div class="about-stat-cell">
-              <span class="about-stat-num">Est. 2010</span>
-              <span class="about-stat-label">Operating Heritage</span>
-            </div>
-            <div class="about-stat-cell">
               <span class="about-stat-num">10 Divisions</span>
               <span class="about-stat-label">Industrial Coverage</span>
             </div>
@@ -67,32 +63,26 @@
               <span class="about-stat-label">Cataloged Equipment</span>
             </div>
             <div class="about-stat-cell">
-              <span class="about-stat-num">29AXDPP3892P1ZH</span>
-              <span class="about-stat-label">Verified GSTIN</span>
+              <span class="about-stat-num">PAN-India &amp; Export</span>
+              <span class="about-stat-label">Global Supply Reach</span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Equal-Height Architectural Split: Left Corporate Dossier + Right Interactive Vertical Slider -->
+      <!-- Equal-Height Architectural Split: Left Corporate Profile + Right Transparent Interactive Division Slider -->
       <section class="about-showcase-section">
         <div class="container">
           <div class="about-dossier-grid">
             <div class="about-dossier-col">
               <div>
-                <div class="about-section-kicker">01 // CORPORATE DOSSIER</div>
+                <div class="about-section-kicker">01 // COMPANY OVERVIEW</div>
                 <h2 class="about-sub-serif">Basic Business Information</h2>
                 <p class="about-ledger-intro">
-                  Single-point procurement, Factory Acceptance Testing, and multi-port export dispatch engineered across 10 specialized machinery divisions.
+                  Single-point machinery sourcing, quality inspection, and multi-region supply across 10 specialized engineering divisions.
                 </p>
 
                 <dl class="about-ledger" id="prof-basic-ledger"></dl>
-              </div>
-
-              <div class="about-dossier-badges">
-                <span><i class="fas fa-shield-check"></i> TrustSEAL Verified</span>
-                <span><i class="fas fa-globe"></i> Ro-Ro &amp; Container Export</span>
-                <span><i class="fas fa-landmark"></i> Bank of Baroda &amp; Canara Bank</span>
               </div>
             </div>
 
@@ -101,7 +91,7 @@
         </div>
       </section>
 
-      <!-- Full-Width Symmetrical 3-Column Capabilities Band -->
+      <!-- Symmetrical 2-Column Capabilities & Direct Contact Band -->
       <section class="about-pillars-section">
         <div class="container">
           <div class="about-pillars-grid">
@@ -112,14 +102,8 @@
             </article>
 
             <article class="about-pillar">
-              <span class="about-pillar-code">02 // BANKING &amp; EXPORT DESK</span>
-              <h3 class="about-pillar-title">Trade &amp; Freight Infrastructure</h3>
-              <dl class="about-mini-ledger" id="prof-trade-ledger"></dl>
-            </article>
-
-            <article class="about-pillar">
-              <span class="about-pillar-code">03 // DIRECT DESK</span>
-              <h3 class="about-pillar-title">Registered Hubs &amp; Contact</h3>
+              <span class="about-pillar-code">02 // DIRECT DESK</span>
+              <h3 class="about-pillar-title">Corporate Office &amp; Contact</h3>
               <dl class="about-mini-ledger" id="prof-contact-ledger"></dl>
             </article>
           </div>
@@ -137,7 +121,8 @@
 
     initSharedShell({ activeNav: "profile" });
 
-    document.getElementById("prof-narrative").textContent = COMPANY.aboutNarrative;
+    document.getElementById("prof-narrative").textContent =
+      "SVL Machinery and Equipment Trading India Pvt Ltd supplies certified heavy machinery, industrial processing systems, commercial fleets, and OEM spare parts across 10 engineering divisions.";
     document.getElementById("prof-vendor-statement").textContent = COMPANY.vendorStatement;
 
     const renderLedger = (rows) =>
@@ -152,32 +137,21 @@
         .join("");
 
     const basicRows = [
-      ["Nature of Business", COMPANY.natureOfBusiness],
-      ["Proprietor / CEO", COMPANY.proprietor],
-      ["Legal Status", `${COMPANY.legalStatus} (Est. ${COMPANY.established})`],
-      ["Registered Facility", COMPANY.addressBidar],
-      ["Operations Hub", COMPANY.officeMention],
-      ["Team Strength", COMPANY.employees],
-      ["Annual Turnover", COMPANY.turnover]
-    ];
-
-    const tradeRows = [
-      ["GSTIN / IEC", `${COMPANY.gstin} / ${COMPANY.iec}`],
-      ["GST Registration", COMPANY.gstRegDate],
-      ["Bankers", COMPANY.bankers.join(" & ")],
-      ["Payment Modes", COMPANY.paymentModes.join(", ")],
-      ["Shipment Modes", COMPANY.shipmentModes.join(" | ")]
+      ["Legal Entity", "SVL Machinery and Equipment Trading India Pvt Ltd"],
+      ["Managing Director", "Reddamma S"],
+      ["Nature of Business", "Wholesale Supplier, Global Trade & Industrial Machinery Sourcing"],
+      ["Equipment Scope", "10 Specialized Divisions • 823+ Industrial Models"],
+      ["Registered Office", "# 3rd Floor, No.49 A, Sri Sai Garden Layout, T C Palya Main Road, Ramurthy Nagar, Bangalore-560016."]
     ];
 
     const contactRows = [
       ["Landline", COMPANY.phone],
       ["Direct Mobile", COMPANY.mobile],
       ["Official Email", COMPANY.email],
-      ["Dispatch Hub", "Bidar (KA) & Pune (MH), India"]
+      ["Dispatch Coverage", "PAN-India & Global Freight Networks"]
     ];
 
     document.getElementById("prof-basic-ledger").innerHTML = renderLedger(basicRows);
-    document.getElementById("prof-trade-ledger").innerHTML = renderLedger(tradeRows);
     document.getElementById("prof-contact-ledger").innerHTML = renderLedger(contactRows);
   </script>
 </body>

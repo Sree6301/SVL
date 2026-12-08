@@ -2,29 +2,27 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CATEGORIES, buildCategoryUrl, buildProductUrl } from "../js/slv-catalog.js";
 
-const SLIDE_PALETTES = [
-  { word: "HARVEST", bg: "#0D0D0F", accent: "#38BDF8", isLight: false },
-  { word: "EARTH", bg: "#C84B31", accent: "#FBBF24", isLight: false },
-  { word: "COBALT", bg: "#1428A0", accent: "#60A5FA", isLight: false },
-  { word: "FORM", bg: "#F2EFE9", accent: "#B45309", isLight: true },
-  { word: "PRESS", bg: "#2D4221", accent: "#A3E635", isLight: false },
-  { word: "STERILE", bg: "#0F4C5C", accent: "#2DD4BF", isLight: false },
-  { word: "SHRED", bg: "#1B3B2B", accent: "#4ADE80", isLight: false },
-  { word: "HAULAGE", bg: "#4A1D1F", accent: "#FB923C", isLight: false },
-  { word: "TORQUE", bg: "#1E1B4B", accent: "#A78BFA", isLight: false },
-  { word: "DRIVE", bg: "#18181B", accent: "#60A5FA", isLight: false }
+const SLIDE_WORDS = [
+  "HARVEST",
+  "EARTH",
+  "COBALT",
+  "FORM",
+  "PRESS",
+  "STERILE",
+  "SHRED",
+  "HAULAGE",
+  "TORQUE",
+  "DRIVE"
 ];
 
-const HERO_SLIDES = CATEGORIES.map((cat, idx) => {
-  const palette = SLIDE_PALETTES[idx % SLIDE_PALETTES.length];
-  return {
-    ...palette,
-    cat,
-    models: cat.models || [],
-    code: cat.code,
-    title: cat.title
-  };
-});
+const HERO_SLIDES = CATEGORIES.map((cat, idx) => ({
+  word: SLIDE_WORDS[idx % SLIDE_WORDS.length],
+  accent: "#20B8F0",
+  cat,
+  models: cat.models || [],
+  code: cat.code,
+  title: cat.title
+}));
 
 function getCircularOffset(index, activeIndex, total) {
   let diff = (index - activeIndex) % total;
@@ -98,10 +96,10 @@ export function HeroVerticalSlider() {
   const prodUrl = buildProductUrl(activeSlide.cat.slug, activeModel?.id || "");
   const catUrl = buildCategoryUrl(activeSlide.cat.slug);
 
-  const fgPrimary = activeSlide.isLight ? "#0D0D0F" : "#F8FAFC";
-  const fgMuted = activeSlide.isLight ? "rgba(13, 13, 15, 0.65)" : "rgba(248, 250, 252, 0.68)";
-  const hudBtnBorder = activeSlide.isLight ? "rgba(13, 13, 15, 0.28)" : "rgba(255, 255, 255, 0.26)";
-  const hudBtnBg = activeSlide.isLight ? "rgba(13, 13, 15, 0.08)" : "rgba(255, 255, 255, 0.1)";
+  const fgPrimary = "#F8FAFC";
+  const fgMuted = "rgba(203, 213, 225, 0.72)";
+  const hudBtnBorder = "rgba(255, 255, 255, 0.24)";
+  const hudBtnBg = "rgba(255, 255, 255, 0.08)";
 
   const goStep = useCallback(
     (delta) => {
@@ -213,40 +211,13 @@ export function HeroVerticalSlider() {
       onKeyDown={handleKeyDown}
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}
-      className="hero-slider-stage relative h-full w-full overflow-hidden rounded-[24px] border shadow-[0_32px_80px_rgba(2,8,20,0.68)] outline-none select-none cursor-grab active:cursor-grabbing"
+      className="hero-slider-stage relative h-full w-full overflow-hidden rounded-[24px] border backdrop-blur-md shadow-[0_24px_64px_rgba(2,8,20,0.45)] outline-none select-none cursor-grab active:cursor-grabbing"
       style={{
-        backgroundColor: activeSlide.bg,
-        borderColor: activeSlide.isLight ? "rgba(13, 13, 15, 0.16)" : "rgba(255, 255, 255, 0.16)",
-        minHeight: "clamp(480px, 64vh, 560px)"
+        backgroundColor: "rgba(5, 13, 28, 0.54)",
+        borderColor: "rgba(255, 255, 255, 0.14)",
+        minHeight: "clamp(460px, 60vh, 530px)"
       }}
     >
-      {/* Blurred Ambient Echo Layer behind Stage */}
-      <AnimatePresence mode="sync">
-        <motion.div
-          key={`ambient-${activeSlide.cat.slug}-${activeModel?.id}`}
-          initial={{ opacity: 0, scale: 1.18 }}
-          animate={{ opacity: activeSlide.isLight ? 0.14 : 0.26, scale: 1.26 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
-          aria-hidden="true"
-        >
-          <img
-            src={activeModel?.mainImage || activeSlide.cat.fallbackHeroImage}
-            alt=""
-            className="h-full w-full object-cover blur-[42px] saturate-150"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background: activeSlide.isLight
-                ? "radial-gradient(circle at 25% 50%, rgba(242,239,233,0.84) 0%, rgba(242,239,233,0.45) 100%)"
-                : "linear-gradient(115deg, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0.12) 60%, rgba(0,0,0,0.48) 100%)"
-            }}
-          />
-        </motion.div>
-      </AnimatePresence>
-
       {/* Main Stage Grid: Left Vertical Word Drum + Bottom HUD | Right Product Card */}
       <div className="relative z-10 flex h-full min-h-[inherit] flex-col justify-between p-5 sm:p-7">
         {/* Top Minimalist HUD Row */}
@@ -263,12 +234,6 @@ export function HeroVerticalSlider() {
               DIVISION {activeSlide.code} / {String(total).padStart(2, "0")}
             </span>
           </div>
-          <span
-            className="font-mono text-[10px] font-bold tracking-[0.14em] uppercase hidden sm:inline-block"
-            style={{ color: fgMuted }}
-          >
-            WHEEL &bull; DRAG &bull; KEYS
-          </span>
         </div>
 
         {/* Center Interactive Area: Vertical Depth-of-Field Word Drum & Sharp Product Card */}
@@ -367,8 +332,8 @@ export function HeroVerticalSlider() {
 
             <div className="flex items-center justify-between gap-2.5 bg-[#061325] px-3.5 py-3 text-white border-t border-white/10">
               <div className="min-w-0">
-                <div className="font-mono text-[10px] font-bold tracking-wider text-amber-400 uppercase truncate">
-                  {String(activeProdIdx + 1).padStart(2, "0")} / {String(models.length).padStart(2, "0")} &bull; {activeModel?.price || "Price on Request"}
+                <div className="font-mono text-[10px] font-bold tracking-wider text-cyan-400 uppercase truncate">
+                  {String(activeProdIdx + 1).padStart(2, "0")} / {String(models.length).padStart(2, "0")} &bull; {activeSlide.cat.shortName}
                 </div>
                 <a
                   href={prodUrl}
@@ -393,8 +358,9 @@ export function HeroVerticalSlider() {
         </div>
 
         {/* Bottom HUD: Circular Down/Up Controls + 01/10 Counter + Kinetic Split-Character Title */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-2 border-t"
-          style={{ borderColor: activeSlide.isLight ? "rgba(13,13,15,0.12)" : "rgba(255,255,255,0.14)" }}
+        <div
+          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-2 border-t"
+          style={{ borderColor: "rgba(255,255,255,0.12)" }}
         >
           <div className="min-w-0 flex-1">
             <KineticSplitTitle
