@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { CATEGORIES, buildCategoryUrl } from "../js/slv-catalog.js";
+import { CATEGORIES } from "../js/slv-catalog.js";
 import { addSavedQuoteItem } from "../js/shared-shell.js";
 
 const DIVISION_META = [
@@ -150,17 +150,7 @@ function DivisionMarqueeRow({ cat, meta, isModalOpen, onSelectProduct }) {
   };
 
   return (
-    <section
-      className="svl-marquee-band"
-      aria-label={meta.title}
-      onMouseEnter={() => {
-        isHoveredRef.current = true;
-      }}
-      onMouseLeave={() => {
-        isHoveredRef.current = false;
-        dragStateRef.current.active = false;
-      }}
-    >
+    <section className="svl-marquee-band" aria-label={meta.title}>
       <div className="container">
         <div className="svl-marquee-head">
           <div className="svl-marquee-title-wrap">
@@ -169,16 +159,19 @@ function DivisionMarqueeRow({ cat, meta, isModalOpen, onSelectProduct }) {
             </span>
             <h2 className="svl-marquee-title">{meta.title}</h2>
           </div>
-
-          <a href={buildCategoryUrl(cat.slug)} className="svl-marquee-badge">
-            INDUSTRIAL CERTIFIED
-          </a>
         </div>
       </div>
 
       <div
         ref={viewportRef}
         className="svl-marquee-viewport"
+        onMouseEnter={() => {
+          isHoveredRef.current = true;
+        }}
+        onMouseLeave={() => {
+          isHoveredRef.current = false;
+          dragStateRef.current.active = false;
+        }}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerEnd}
@@ -217,7 +210,9 @@ function ProductQuickModal({ selection, onClose }) {
       : [selection.model.mainImage || selection.cat.fallbackHeroImage];
   const [activeImg, setActiveImg] = useState(images[0]);
   const [buyerName, setBuyerName] = useState("");
-  const [buyerContact, setBuyerContact] = useState("");
+  const [buyerEmail, setBuyerEmail] = useState("");
+  const [buyerPhone, setBuyerPhone] = useState("");
+  const [buyerDesc, setBuyerDesc] = useState("");
   const [submittedMsg, setSubmittedMsg] = useState("");
 
   useEffect(() => {
@@ -237,10 +232,12 @@ function ProductQuickModal({ selection, onClose }) {
     e.preventDefault();
     addSavedQuoteItem(selection.model.name);
     setSubmittedMsg(
-      `Quote request submitted for "${selection.model.name}". We will contact ${buyerName.trim() || "you"} shortly.`
+      `Quote sent for "${selection.model.name}" (${buyerEmail.trim()}). We will contact ${buyerName.trim() || "you"} shortly.`
     );
     setBuyerName("");
-    setBuyerContact("");
+    setBuyerEmail("");
+    setBuyerPhone("");
+    setBuyerDesc("");
   };
 
   return (
@@ -254,66 +251,108 @@ function ProductQuickModal({ selection, onClose }) {
       }}
     >
       <div className="svl-quick-modal-card">
-        <button
-          type="button"
-          className="svl-quick-modal-close"
-          onClick={onClose}
-          aria-label="Close product window"
-        >
-          <i className="fas fa-xmark" />
-        </button>
-
-        <div className="svl-quick-modal-media">
-          <img src={activeImg} alt={selection.model.name} />
+        <div className="svl-quick-modal-topbar">
+          <span className="svl-quick-modal-kicker">Product Quotation</span>
+          <button
+            type="button"
+            className="svl-quick-modal-close"
+            onClick={onClose}
+            aria-label="Close product window"
+          >
+            <i className="fas fa-xmark" />
+          </button>
         </div>
 
-        {images.length > 1 && (
-          <div className="svl-quick-modal-thumbs">
-            {images.map((src, i) => (
-              <button
-                type="button"
-                key={src + i}
-                className={`svl-quick-thumb-btn ${activeImg === src ? "is-active" : ""}`}
-                onClick={() => setActiveImg(src)}
-                aria-label={`View image ${i + 1}`}
-              >
-                <img src={src} alt={`${selection.model.name} ${i + 1}`} />
-              </button>
-            ))}
-          </div>
-        )}
-
-        <h3 id="svl-quick-modal-title" className="svl-quick-modal-title">
-          {selection.model.name}
-        </h3>
-
-        <form className="svl-quick-quote-form" onSubmit={handleSubmit}>
-          <div className="svl-quick-quote-fields">
-            <input
-              type="text"
-              placeholder="Your Name"
-              value={buyerName}
-              onChange={(e) => setBuyerName(e.target.value)}
-              required
-            />
-            <input
-              type="text"
-              placeholder="Phone / Email"
-              value={buyerContact}
-              onChange={(e) => setBuyerContact(e.target.value)}
-              required
-            />
-          </div>
-          <button type="submit" className="svl-quick-quote-submit">
-            <i className="fas fa-paper-plane" />
-            <span>Request Quote</span>
-          </button>
-          {submittedMsg && (
-            <div className="svl-quick-quote-status" role="status">
-              {submittedMsg}
+        <div className="svl-quick-modal-body">
+          {/* Left Column: Quote Form */}
+          <form className="svl-quick-quote-form" onSubmit={handleSubmit}>
+            <div className="svl-quick-field">
+              <label htmlFor="svl-q-name">Name</label>
+              <input
+                id="svl-q-name"
+                type="text"
+                placeholder="Your Full Name"
+                value={buyerName}
+                onChange={(e) => setBuyerName(e.target.value)}
+                required
+              />
             </div>
-          )}
-        </form>
+
+            <div className="svl-quick-field">
+              <label htmlFor="svl-q-email">Email</label>
+              <input
+                id="svl-q-email"
+                type="email"
+                placeholder="you@company.com"
+                value={buyerEmail}
+                onChange={(e) => setBuyerEmail(e.target.value)}
+                required
+              />
+            </div>
+
+            <div className="svl-quick-field">
+              <label htmlFor="svl-q-phone">Phone Number</label>
+              <input
+                id="svl-q-phone"
+                type="tel"
+                placeholder="+91 00000 00000"
+                value={buyerPhone}
+                onChange={(e) => setBuyerPhone(e.target.value)}
+                required
+              />
+            </div>
+
+            <div className="svl-quick-field">
+              <label htmlFor="svl-q-desc">Description</label>
+              <textarea
+                id="svl-q-desc"
+                rows="3"
+                placeholder="Quantity, capacity, or delivery requirements..."
+                value={buyerDesc}
+                onChange={(e) => setBuyerDesc(e.target.value)}
+                required
+              />
+            </div>
+
+            <button type="submit" className="svl-quick-quote-submit">
+              <i className="fas fa-paper-plane" />
+              <span>Send Quote</span>
+            </button>
+
+            {submittedMsg && (
+              <div className="svl-quick-quote-status" role="status">
+                {submittedMsg}
+              </div>
+            )}
+          </form>
+
+          {/* Right Column: Product Images & Name */}
+          <div className="svl-quick-product-col">
+            <div className="svl-quick-modal-media">
+              <img src={activeImg} alt={selection.model.name} />
+            </div>
+
+            {images.length > 1 && (
+              <div className="svl-quick-modal-thumbs">
+                {images.map((src, i) => (
+                  <button
+                    type="button"
+                    key={src + i}
+                    className={`svl-quick-thumb-btn ${activeImg === src ? "is-active" : ""}`}
+                    onClick={() => setActiveImg(src)}
+                    aria-label={`View image ${i + 1}`}
+                  >
+                    <img src={src} alt={`${selection.model.name} ${i + 1}`} />
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <h3 id="svl-quick-modal-title" className="svl-quick-modal-title">
+              {selection.model.name}
+            </h3>
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -324,6 +363,12 @@ export function EditorialStackSection() {
 
   return (
     <div className="svl-marquee-stack">
+      <div className="container">
+        <div className="svl-marquee-section-head">
+          <h2>Industrial Machinery Showcase</h2>
+        </div>
+      </div>
+
       {DIVISION_META.map((meta) => {
         const cat = CATEGORIES.find((c) => c.slug === meta.slug);
         if (!cat) return null;

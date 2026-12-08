@@ -74,9 +74,13 @@
                       <input type="text" id="pdp-q-name" placeholder="Full Name" required>
                     </div>
                     <div class="form-field">
-                      <label for="pdp-q-phone">Phone / WhatsApp</label>
-                      <input type="tel" id="pdp-q-phone" placeholder="+91 00000 00000" required>
+                      <label for="pdp-q-email">Email</label>
+                      <input type="email" id="pdp-q-email" placeholder="you@company.com" required>
                     </div>
+                  </div>
+                  <div class="form-field">
+                    <label for="pdp-q-phone">Phone / WhatsApp</label>
+                    <input type="tel" id="pdp-q-phone" placeholder="+91 00000 00000" required>
                   </div>
                   <div class="form-field">
                     <label for="pdp-q-notes">Quantity &amp; Delivery Location</label>
@@ -97,6 +101,21 @@
               </div>
             </div>
 
+          </div>
+
+          <!-- Suggested Products in Same Division -->
+          <div id="pdp-related-section" class="pdp-suggested-section">
+            <div class="pdp-suggested-head">
+              <div>
+                <span class="section-eyebrow"><i class="fas fa-layer-group"></i> Same Service Division</span>
+                <h2 class="section-heading" style="font-size:1.65rem;" id="pdp-related-heading">Suggested Products</h2>
+              </div>
+              <a href="category.html" id="pdp-related-all-link" class="dir-cat-cta" style="width:auto;gap:10px;">
+                <span>View Full Division</span>
+                <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+            <div class="product-catalog-grid" id="pdp-related-grid"></div>
           </div>
         </div>
       </section>

@@ -1,7 +1,8 @@
 import {
   COMPANY,
   getProductByParams,
-  buildCategoryUrl
+  buildCategoryUrl,
+  buildProductUrl
 } from "./slv-catalog.js";
 import { escapeHtml, initSharedShell, addSavedQuoteItem } from "./shared-shell.js";
 
@@ -72,11 +73,51 @@ if (pdpForm) {
   pdpForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const buyer = document.getElementById("pdp-q-name")?.value.trim() || "Buyer";
+    const buyerEmail = document.getElementById("pdp-q-email")?.value.trim() || "";
     addSavedQuoteItem(product.name);
     if (pdpStatus) {
       pdpStatus.hidden = false;
-      pdpStatus.textContent = `Quotation request for "${product.name}" registered for ${buyer}. Call ${COMPANY.phone} for immediate dispatch terms.`;
+      pdpStatus.textContent = `Quotation request for "${product.name}" registered for ${buyer}${buyerEmail ? ` (${buyerEmail})` : ""}. Call ${COMPANY.phone} for immediate dispatch terms.`;
     }
     pdpForm.reset();
   });
+}
+
+// Suggested Products in Same Division
+const relatedSection = document.getElementById("pdp-related-section");
+const relatedGrid = document.getElementById("pdp-related-grid");
+const relatedAllLink = document.getElementById("pdp-related-all-link");
+const relatedHeading = document.getElementById("pdp-related-heading");
+
+if (relatedAllLink) relatedAllLink.href = catUrl;
+if (relatedHeading) relatedHeading.textContent = `Suggested Products in ${category.title}`;
+
+if (relatedGrid) {
+  const siblings = category.models.filter((m) => m.id !== product.id).slice(0, 4);
+  if (!siblings.length && relatedSection) {
+    relatedSection.style.display = "none";
+  } else {
+    relatedGrid.innerHTML = siblings
+      .map((m) => {
+        const u = buildProductUrl(category.slug, m.id);
+        return `
+          <article class="product-card">
+            <a href="${u}" target="_blank" rel="noopener noreferrer" class="product-thumb-box" title="Open ${escapeHtml(m.name)}">
+              <img src="${escapeHtml(m.mainImage)}" alt="${escapeHtml(m.name)}" loading="lazy">
+            </a>
+            <div class="product-card-body">
+              <span class="product-card-cat">${escapeHtml(category.title)}</span>
+              <h3 class="product-card-title"><a href="${u}" target="_blank" rel="noopener noreferrer">${escapeHtml(m.name)}</a></h3>
+              <div class="product-card-footer">
+                <a href="${u}" target="_blank" rel="noopener noreferrer" class="btn-view-product">
+                  <span>View &amp; Request Quote</span>
+                  <i class="fas fa-arrow-up-right-from-square"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
 }
