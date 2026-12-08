@@ -22,12 +22,11 @@ function wrapOffset(offset, halfWidth) {
   return next;
 }
 
-function DivisionMarqueeRow({ cat, meta, isModalOpen, onSelectProduct }) {
+function DivisionMarqueeRow({ cat, meta, isModalOpenRef, onSelectProduct }) {
   const viewportRef = useRef(null);
   const trackRef = useRef(null);
   const offsetRef = useRef(0);
   const isHoveredRef = useRef(false);
-  const isVisibleRef = useRef(true);
   const dragStateRef = useRef({ active: false, startX: 0, startOffset: 0, moved: false });
   const manualPauseUntilRef = useRef(0);
 
@@ -35,62 +34,40 @@ function DivisionMarqueeRow({ cat, meta, isModalOpen, onSelectProduct }) {
   const items = models.length > 0 ? [...models, ...models] : [];
 
   useEffect(() => {
-    const viewport = viewportRef.current;
-    if (!viewport) return undefined;
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        isVisibleRef.current = entries[0]?.isIntersecting ?? true;
-      },
-      { rootMargin: "220px 0px" }
-    );
-    io.observe(viewport);
-    return () => io.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let rafId = 0;
     let lastTime = performance.now();
-
-    const applyTransform = () => {
-      const track = trackRef.current;
-      if (!track) return;
-      const halfWidth = track.scrollWidth / 2;
-      offsetRef.current = wrapOffset(offsetRef.current, halfWidth);
-      track.style.transform = `translate3d(${-offsetRef.current}px, 0, 0)`;
-    };
 
     const tick = (now) => {
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
       const paused =
-        prefersReduced ||
-        isModalOpen ||
+        isModalOpenRef.current ||
         isHoveredRef.current ||
         dragStateRef.current.active ||
-        !isVisibleRef.current ||
         now < manualPauseUntilRef.current;
 
-      if (!paused && trackRef.current) {
-        const speedPxPerSec = 42;
-        offsetRef.current += speedPxPerSec * dt;
-        applyTransform();
+      const track = trackRef.current;
+      if (!paused && track) {
+        const halfWidth = track.scrollWidth / 2;
+        if (halfWidth > 0) {
+          const speedPxPerSec = 68;
+          offsetRef.current = wrapOffset(offsetRef.current + speedPxPerSec * dt, halfWidth);
+          track.style.transform = `translate3d(${-offsetRef.current}px, 0, 0)`;
+        }
       }
       rafId = window.requestAnimationFrame(tick);
     };
 
     rafId = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(rafId);
-  }, [isModalOpen]);
+  }, [isModalOpenRef]);
 
   const shiftByDelta = (deltaPx) => {
     const track = trackRef.current;
     if (!track) return;
     const halfWidth = track.scrollWidth / 2;
+    if (halfWidth <= 0) return;
     offsetRef.current = wrapOffset(offsetRef.current + deltaPx, halfWidth);
     track.style.transform = `translate3d(${-offsetRef.current}px, 0, 0)`;
     manualPauseUntilRef.current = performance.now() + 900;
@@ -129,8 +106,10 @@ function DivisionMarqueeRow({ cat, meta, isModalOpen, onSelectProduct }) {
     }
     if (st.moved && trackRef.current) {
       const halfWidth = trackRef.current.scrollWidth / 2;
-      offsetRef.current = wrapOffset(st.startOffset - dx, halfWidth);
-      trackRef.current.style.transform = `translate3d(${-offsetRef.current}px, 0, 0)`;
+      if (halfWidth > 0) {
+        offsetRef.current = wrapOffset(st.startOffset - dx, halfWidth);
+        trackRef.current.style.transform = `translate3d(${-offsetRef.current}px, 0, 0)`;
+      }
     }
   };
 
@@ -165,13 +144,6 @@ function DivisionMarqueeRow({ cat, meta, isModalOpen, onSelectProduct }) {
       <div
         ref={viewportRef}
         className="svl-marquee-viewport"
-        onMouseEnter={() => {
-          isHoveredRef.current = true;
-        }}
-        onMouseLeave={() => {
-          isHoveredRef.current = false;
-          dragStateRef.current.active = false;
-        }}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerEnd}
@@ -183,6 +155,12 @@ function DivisionMarqueeRow({ cat, meta, isModalOpen, onSelectProduct }) {
               type="button"
               key={`${cat.slug}-${model.id}-${idx}`}
               className="svl-marquee-item"
+              onMouseEnter={() => {
+                isHoveredRef.current = true;
+              }}
+              onMouseLeave={() => {
+                isHoveredRef.current = false;
+              }}
               onClick={() => handleCardClick(model)}
             >
               <div className="svl-marquee-img-box">
@@ -264,7 +242,34 @@ function ProductQuickModal({ selection, onClose }) {
         </div>
 
         <div className="svl-quick-modal-body">
-          {/* Left Column: Quote Form */}
+          {/* Left Column: Product Images & Name */}
+          <div className="svl-quick-product-col">
+            <div className="svl-quick-modal-media">
+              <img src={activeImg} alt={selection.model.name} />
+            </div>
+
+            {images.length > 1 && (
+              <div className="svl-quick-modal-thumbs">
+                {images.map((src, i) => (
+                  <button
+                    type="button"
+                    key={src + i}
+                    className={`svl-quick-thumb-btn ${activeImg === src ? "is-active" : ""}`}
+                    onClick={() => setActiveImg(src)}
+                    aria-label={`View image ${i + 1}`}
+                  >
+                    <img src={src} alt={`${selection.model.name} ${i + 1}`} />
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <h3 id="svl-quick-modal-title" className="svl-quick-modal-title">
+              {selection.model.name}
+            </h3>
+          </div>
+
+          {/* Right Column: Quote Form */}
           <form className="svl-quick-quote-form" onSubmit={handleSubmit}>
             <div className="svl-quick-field">
               <label htmlFor="svl-q-name">Name</label>
@@ -325,33 +330,6 @@ function ProductQuickModal({ selection, onClose }) {
               </div>
             )}
           </form>
-
-          {/* Right Column: Product Images & Name */}
-          <div className="svl-quick-product-col">
-            <div className="svl-quick-modal-media">
-              <img src={activeImg} alt={selection.model.name} />
-            </div>
-
-            {images.length > 1 && (
-              <div className="svl-quick-modal-thumbs">
-                {images.map((src, i) => (
-                  <button
-                    type="button"
-                    key={src + i}
-                    className={`svl-quick-thumb-btn ${activeImg === src ? "is-active" : ""}`}
-                    onClick={() => setActiveImg(src)}
-                    aria-label={`View image ${i + 1}`}
-                  >
-                    <img src={src} alt={`${selection.model.name} ${i + 1}`} />
-                  </button>
-                ))}
-              </div>
-            )}
-
-            <h3 id="svl-quick-modal-title" className="svl-quick-modal-title">
-              {selection.model.name}
-            </h3>
-          </div>
         </div>
       </div>
     </div>
@@ -360,6 +338,11 @@ function ProductQuickModal({ selection, onClose }) {
 
 export function EditorialStackSection() {
   const [selected, setSelected] = useState(null);
+  const isModalOpenRef = useRef(false);
+
+  useEffect(() => {
+    isModalOpenRef.current = selected !== null;
+  }, [selected]);
 
   return (
     <div className="svl-marquee-stack">
@@ -377,7 +360,7 @@ export function EditorialStackSection() {
             key={meta.slug}
             cat={cat}
             meta={meta}
-            isModalOpen={selected !== null}
+            isModalOpenRef={isModalOpenRef}
             onSelectProduct={setSelected}
           />
         );
