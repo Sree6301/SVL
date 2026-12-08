@@ -161,12 +161,11 @@ export function initSharedShell({ activeNav = "home", onQuoteJump = null } = {})
               <h4>Company</h4>
               <ul>
                 <li><a href="index.html">Home</a></li>
-                <li><a href="profile.html">About Us &amp; Factsheet</a></li>
-                <li><a href="products-and-services.html">All 10 Divisions</a></li>
-                <li><a href="photos.html">Equipment Photo Gallery</a></li>
-                <li><a href="testimonial.html">Customer Reviews (${COMPANY.ratingSummary.score}/5)</a></li>
-                <li><a href="corporate-video.html">Corporate Videos</a></li>
-                <li><a href="sitemap.html">Complete Sitemap</a></li>
+                <li><a href="profile.html">About Us</a></li>
+                <li><a href="products-and-services.html">Products &amp; Services</a></li>
+                <li><a href="${buildCategoryUrl("power-tools")}">Accessories &amp; Attachments</a></li>
+                <li><a href="${buildCategoryUrl("components-parts")}">Components &amp; Spare Parts</a></li>
+                <li><a href="${quoteTargetHref}">Request a Quote</a></li>
               </ul>
             </div>
 
