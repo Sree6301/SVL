@@ -100,30 +100,18 @@ function renderProducts() {
       const mCatSlug = m._catSlug || activeCat.slug;
       const mCatTitle = m._catTitle || activeCat.title;
       const prodUrl = buildProductUrl(mCatSlug, m.id);
-      const topSpecs = (m.specs || []).slice(0, 3);
       return `
         <article class="product-card">
-          <a href="${prodUrl}" target="_blank" rel="noopener noreferrer" class="product-thumb-box" title="Open details for ${escapeHtml(m.name)} in new tab">
-            <img src="${escapeHtml(m.mainImage)}" alt="${escapeHtml(m.name)}">
+          <a href="${prodUrl}" target="_blank" rel="noopener noreferrer" class="product-thumb-box" title="Open ${escapeHtml(m.name)} in new tab">
+            <img src="${escapeHtml(m.mainImage)}" alt="${escapeHtml(m.name)}" loading="lazy">
             ${m.videoCode ? `<span class="product-video-badge"><i class="fas fa-play"></i> Demo Video</span>` : ""}
           </a>
           <div class="product-card-body">
             <span class="product-card-cat">${escapeHtml(mCatTitle)}</span>
             <h2 class="product-card-title"><a href="${prodUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(m.name)}</a></h2>
-            <div class="product-card-price">${escapeHtml(m.price)}${m.unit && !m.price.includes("/") && m.numericPrice ? ` <span style="font-size:11.5px;color:var(--text-muted);">/ ${escapeHtml(m.unit)}</span>` : ""}</div>
-            ${
-              topSpecs.length
-                ? `<div class="product-mini-specs">${topSpecs
-                    .map(
-                      (s) =>
-                        `<div class="product-mini-spec-row"><span>${escapeHtml(s.label)}</span><span>${escapeHtml(s.value)}</span></div>`
-                    )
-                    .join("")}</div>`
-                : ""
-            }
             <div class="product-card-footer">
               <a href="${prodUrl}" target="_blank" rel="noopener noreferrer" class="btn-view-product">
-                <span>View Specifications</span>
+                <span>View &amp; Request Quote</span>
                 <i class="fas fa-arrow-up-right-from-square"></i>
               </a>
             </div>

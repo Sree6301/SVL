@@ -581,19 +581,55 @@
 /* ==========================================================================
    DEDICATED PRODUCT DETAIL PAGE (product.html)
    ========================================================================== */
+.pdp-clean-section {
+  padding-top: clamp(22px, 3vw, 34px);
+  padding-bottom: clamp(44px, 6vw, 72px);
+}
+
 .pdp-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   gap: clamp(24px, 4vw, 48px);
-  align-items: start;
+  align-items: center;
 }
 
 .pdp-gallery-panel {
-  position: sticky;
-  top: calc(var(--nav-height) + 18px);
+  position: static;
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+.pdp-summary-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.pdp-title-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.pdp-clean-title {
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1.02;
+}
+
+.pdp-quote-heading {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.pdp-quote-sub {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
 }
 
 .pdp-main-frame {
