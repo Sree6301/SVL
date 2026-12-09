@@ -83,7 +83,7 @@ if (pdpForm) {
   });
 }
 
-// Suggested Products in Same Division
+// Suggested Products in Same Category
 const relatedSection = document.getElementById("pdp-related-section");
 const relatedGrid = document.getElementById("pdp-related-grid");
 const relatedAllLink = document.getElementById("pdp-related-all-link");

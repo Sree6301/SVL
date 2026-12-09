@@ -6,7 +6,7 @@
   <title>Equipment Photo Gallery — SVL Machines</title>
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/favicon.png">
-  <meta name="description" content="Visual machinery &amp; industrial equipment gallery with 1:1 studio previews across all 10 divisions.">
+  <meta name="description" content="Visual machinery &amp; industrial equipment gallery with 1:1 studio previews across all 10 product categories.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,7 +30,7 @@
             <span>Equipment Photo Gallery</span>
           </nav>
           <h1 class="page-title-xl">Machinery &amp; Equipment Photo Gallery (823+ Models)</h1>
-          <p class="page-lead">Clean 1:1 studio product previews across all 10 industrial divisions. Click any photo card to open its full specifications &amp; quote page in a new tab.</p>
+          <p class="page-lead">Clean 1:1 studio product previews across all 10 product categories. Click any photo card to open its full specifications &amp; quote page in a new tab.</p>
         </div>
       </section>
 
@@ -41,7 +41,7 @@
               <i class="fas fa-search"></i>
               <input type="search" id="photos-search" placeholder="Search gallery by machine name or standard...">
             </div>
-            <select id="photos-cat-filter" class="toolbar-select" aria-label="Filter gallery by division"></select>
+            <select id="photos-cat-filter" class="toolbar-select" aria-label="Filter gallery by product category"></select>
           </div>
           <div class="product-catalog-grid" id="photos-grid"></div>
         </div>
@@ -63,7 +63,7 @@
     const gridEl = document.getElementById("photos-grid");
 
     catFilter.innerHTML =
-      `<option value="all">All 10 Divisions (${flat.length} Photos)</option>` +
+      `<option value="all">All 10 Product Categories (${flat.length} Photos)</option>` +
       CATEGORIES.map((c) => `<option value="${escapeHtml(c.slug)}" ${c.slug === "agricultural" ? "selected" : ""}>${escapeHtml(c.code)}. ${escapeHtml(c.title)} (${c.models.length})</option>`).join("");
 
     function renderPhotos() {

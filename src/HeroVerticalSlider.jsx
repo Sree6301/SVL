@@ -384,7 +384,7 @@ export function HeroVerticalSlider() {
               type="button"
               id="hero-slider-down"
               onClick={() => goStep(1)}
-              aria-label="Next service division slide"
+              aria-label="Next product category slide"
               className="flex h-10 w-10 items-center justify-center rounded-full border transition hover:scale-105 active:scale-95 cursor-pointer"
               style={{
                 borderColor: hudBtnBorder,
@@ -398,7 +398,7 @@ export function HeroVerticalSlider() {
               type="button"
               id="hero-slider-up"
               onClick={() => goStep(-1)}
-              aria-label="Previous service division slide"
+              aria-label="Previous product category slide"
               className="flex h-10 w-10 items-center justify-center rounded-full border transition hover:scale-105 active:scale-95 cursor-pointer"
               style={{
                 borderColor: hudBtnBorder,

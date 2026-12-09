@@ -6,7 +6,7 @@
   <title>Complete Sitemap — SVL Machines</title>
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/favicon.png">
-  <meta name="description" content="Complete storefront sitemap linking all 10 product divisions with top 10 models inline and full service drawer modal.">
+  <meta name="description" content="Complete storefront sitemap linking all 10 product categories with top 10 models inline and full service drawer modal.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,9 +29,9 @@
             <span>&raquo;</span>
             <span>Sitemap</span>
           </nav>
-          <h1 class="page-title-xl">Complete Storefront Sitemap (10 Divisions &amp; 823 Equipment Models)</h1>
+          <h1 class="page-title-xl">Complete Storefront Sitemap (10 Product Categories &amp; 823 Equipment Models)</h1>
           <p class="page-lead">
-            Showing the top 10 featured products per service division cleanly inline. Click <strong>Show More</strong> on any division to inspect all products for that service in an aligned in-tab window, or click any product to open its full specification page in a new tab.
+            Showing the top 10 featured products per product category cleanly inline. Click <strong>Show More</strong> on any category to inspect all products for that service in an aligned in-tab window, or click any product to open its full specification page in a new tab.
           </p>
         </div>
       </section>
@@ -51,7 +51,7 @@
     <div class="sitemap-modal-window">
       <div class="sitemap-modal-header">
         <div>
-          <span class="dir-cat-code" id="sitemap-modal-badge">Division 01 / 10</span>
+          <span class="dir-cat-code" id="sitemap-modal-badge">Product Category 01 / 10</span>
           <h2 id="sitemap-modal-title" style="font-family:var(--font-display);font-size:clamp(1.35rem,2.4vw,1.9rem);color:var(--white);margin-top:6px;line-height:1.15;">Service Title</h2>
         </div>
         <button type="button" class="sitemap-modal-close" id="sitemap-modal-close" aria-label="Close service products window" title="Close">
@@ -62,7 +62,7 @@
       <div class="sitemap-modal-subbar">
         <div class="toolbar-search" style="max-width:440px;">
           <i class="fas fa-search"></i>
-          <input type="search" id="sitemap-modal-filter" placeholder="Search equipment inside this service division...">
+          <input type="search" id="sitemap-modal-filter" placeholder="Search equipment inside this product category...">
         </div>
         <div style="display:flex;align-items:center;gap:12px;">
           <span id="sitemap-modal-count" style="font-family:var(--font-mono);font-size:12px;color:var(--cyan);">0 Products</span>
@@ -93,7 +93,7 @@
         <ul>
           <li><a href="index.html"><span>Home (Scroll Banner Showcase)</span><span>index.html</span></a></li>
           <li><a href="profile.html"><span>About Us &amp; Statutory Profile</span><span>profile.html</span></a></li>
-          <li><a href="products-and-services.html"><span>All 10 Divisions Directory</span><span>products-and-services.html</span></a></li>
+          <li><a href="products-and-services.html"><span>All 10 Product Categories Directory</span><span>products-and-services.html</span></a></li>
           <li><a href="photos.html"><span>Machinery Photo Gallery</span><span>photos.html</span></a></li>
           <li><a href="testimonial.html"><span>Customer Reviews (3.8/5)</span><span>testimonial.html</span></a></li>
           <li><a href="corporate-video.html"><span>Corporate &amp; Demo Videos</span><span>corporate-video.html</span></a></li>
@@ -180,7 +180,7 @@
       activeModalCat = getCategoryBySlug(slug);
       lastTriggerBtn = triggerEl || document.activeElement;
 
-      badgeEl.textContent = `Division ${activeModalCat.code} / ${String(CATEGORIES.length).padStart(2, "0")} • ${activeModalCat.models.length} Products`;
+      badgeEl.textContent = `Product Category ${activeModalCat.code} / ${String(CATEGORIES.length).padStart(2, "0")} • ${activeModalCat.models.length} Products`;
       titleEl.textContent = activeModalCat.title;
       catLinkEl.href = buildCategoryUrl(activeModalCat.slug);
       filterInput.value = "";

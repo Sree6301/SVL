@@ -187,7 +187,7 @@ function inferSpecsAndDescription(div, prodName) {
     { label: "Pricing & Supply Mode", value: "Price on Request (EXW / FOB / CIF / Road)" }
   ];
 
-  const description = `${prodName} supplied under SVL Machines' ${div.title} division (${div.tagline}). Engineered for continuous commercial deployment in ${application.toLowerCase()}, each unit undergoes pre-shipment quality verification and capacity configuration matching buyer voltage, throughput, and port requirements. Request a tailored quotation for exact technical sheets, capacity variants, and current factory dispatch pricing.`;
+  const description = `${prodName} supplied under SVL Machines' ${div.title} category (${div.tagline}). Engineered for continuous commercial deployment in ${application.toLowerCase()}, each unit undergoes pre-shipment quality verification and capacity configuration matching buyer voltage, throughput, and port requirements. Request a tailored quotation for exact technical sheets, capacity variants, and current factory dispatch pricing.`;
 
   return {
     unit: div.defaultUnit,
@@ -252,7 +252,7 @@ const COMPANY = {
   proprietor: "Kashinath Dhulappa Patil",
   employees: "Up to 10 People",
   turnover: "₹40 Lakh – ₹1.5 Crore",
-  natureOfBusiness: "Wholesale Trader, Exporter & Service Provider across 10 Industrial Machinery Divisions",
+  natureOfBusiness: "Wholesale Trader, Exporter & Service Provider across 10 Industrial Machinery Product Categories",
   phone: "07942550642",
   mobile: "+91 8618548652",
   email: "svlmachines2226@gmail.com",
@@ -261,7 +261,7 @@ const COMPANY = {
   bankers: ["Bank of Baroda", "Canara Bank"],
   paymentModes: ["Bank Transfer", "Online", "Cheque", "DD", "Cash"],
   shipmentModes: ["By Road (PAN-India)", "Ro-Ro & Containerized Ocean/Air Export (IEC AXDPP3892P)"],
-  trustBadges: ["TrustSEAL Verified", "Payment Protected", "10 Industrial Divisions • 823+ Models"],
+  trustBadges: ["TrustSEAL Verified", "Payment Protected", "10 Product Categories • 823+ Models"],
   ratingSummary: {
     score: "3.8",
     outOf: "5",
@@ -276,9 +276,9 @@ const COMPANY = {
     satisfaction: { response: 83, quality: 100, delivery: 100 }
   },
   vendorStatement:
-    "In order to offer our clients a dependable gamut of machinery across 10 specialized divisions, SVL Machines maintains authentic alliances with verified domestic and export equipment manufacturers selected on metallurgy, track record, strict inspection, and competitive pricing.",
+    "In order to offer our clients a dependable gamut of machinery across 10 specialized product categories, SVL Machines maintains authentic alliances with verified domestic and export equipment manufacturers selected on metallurgy, track record, strict inspection, and competitive pricing.",
   aboutNarrative:
-    "Established since 2010, SVL Machines supplies certified machinery across 10 industrial divisions—Agricultural & Farm Equipment, Construction & Mining, Industrial Manufacturing, Food & Packaging, Printing, Medical & Cleaning, Recycling & Waste Recovery, Commercial Vehicles, Power Tools, and OEM Components & Spare Parts."
+    "Established since 2010, SVL Machines supplies certified machinery across 10 product categories—Agricultural & Farm Equipment, Construction & Mining, Industrial Manufacturing, Food & Packaging, Printing, Medical & Cleaning, Recycling & Waste Recovery, Commercial Vehicles, Power Tools, and OEM Components & Spare Parts."
 };
 
 // Keep real parsed reviews intact if slv-catalog.js previously had REVIEWS

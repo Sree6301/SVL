@@ -55,7 +55,7 @@ const filterInput = document.getElementById("cat-filter-input");
 const gridEl = document.getElementById("cat-products-grid");
 
 if (breadcrumbTitle) breadcrumbTitle.textContent = activeCat.title;
-if (pageCode) pageCode.textContent = `Division ${activeCat.code} / ${String(CATEGORIES.length).padStart(2, "0")} • ${activeCat.models.length} Products`;
+if (pageCode) pageCode.textContent = `Product Category ${activeCat.code} / ${String(CATEGORIES.length).padStart(2, "0")} • ${activeCat.models.length} Products`;
 if (pageTagline) pageTagline.textContent = activeCat.tagline;
 if (pageTitle) pageTitle.textContent = activeCat.title;
 if (pageIntro) pageIntro.textContent = activeCat.introText || activeCat.metaDescription;
