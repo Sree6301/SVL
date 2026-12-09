@@ -576,7 +576,7 @@ ul {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 720px);
+  grid-template-columns: minmax(0, 820px);
   align-items: center;
 }
 
@@ -630,12 +630,26 @@ ul {
   color: #F04438;
 }
 
+.hero-subtitle {
+  font-size: clamp(1.06rem, 1.45vw, 1.32rem);
+  font-weight: 700;
+  color: #F8FAFC;
+  line-height: 1.35;
+  margin-bottom: 14px;
+  text-wrap: balance;
+}
+
 .hero-lead {
-  font-size: clamp(0.98rem, 1.2vw, 1.1rem);
+  font-size: clamp(0.96rem, 1.12vw, 1.05rem);
+  line-height: 1.6;
   color: var(--text-secondary);
-  max-width: 54ch;
+  max-width: 68ch;
   text-wrap: pretty;
-  margin-bottom: 26px;
+  margin-bottom: 12px;
+}
+
+.hero-lead-secondary {
+  margin-bottom: 24px;
 }
 
 .hero-cta-row {

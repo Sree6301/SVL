@@ -169,7 +169,7 @@
 
 .svl-marquee-section-head {
   text-align: center;
-  margin-bottom: 4px;
+  margin-bottom: 8px;
 }
 
 .svl-marquee-section-head h2 {
@@ -179,6 +179,22 @@
   line-height: 1.12;
   color: #FFFFFF;
   text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+}
+
+.svl-marquee-section-sub {
+  margin-top: 8px;
+  font-size: clamp(1rem, 1.4vw, 1.18rem);
+  font-weight: 700;
+  color: var(--cyan);
+}
+
+.svl-marquee-section-tags {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
 }
 
 .svl-marquee-band {
@@ -1608,6 +1624,12 @@
   text-wrap: pretty;
 }
 
+.global-reach-map-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
 .global-reach-map {
   background: rgba(7, 23, 43, 0.58);
   border: 1px solid rgba(255, 255, 255, 0.11);
@@ -1616,6 +1638,23 @@
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.global-reach-caption {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--cyan);
+}
+
+.quote-subheading {
+  margin-top: 8px;
+  font-size: clamp(1.02rem, 1.35vw, 1.2rem);
+  font-weight: 700;
+  color: var(--cyan);
+  line-height: 1.35;
 }
 
 .global-reach-map img {

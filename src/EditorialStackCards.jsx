@@ -348,7 +348,11 @@ export function EditorialStackSection() {
     <div className="svl-marquee-stack">
       <div className="container">
         <div className="svl-marquee-section-head">
-          <h2>Industrial Machinery Showcase</h2>
+          <h2>Machinery &amp; Equipment for Every Industry</h2>
+          <p className="svl-marquee-section-sub">Explore Our Extensive Product Range</p>
+          <p className="svl-marquee-section-tags">
+            Agricultural &nbsp;|&nbsp; Construction &nbsp;|&nbsp; Industrial &nbsp;|&nbsp; Commercial &nbsp;|&nbsp; Electrical &nbsp;|&nbsp; Medical &amp; More
+          </p>
         </div>
       </div>
 

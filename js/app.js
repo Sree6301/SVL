@@ -51,7 +51,7 @@ const quoteStatusMsg = document.getElementById("quote-status-msg");
 
 if (quoteCategorySelect) {
   quoteCategorySelect.innerHTML =
-    `<option value="" disabled selected>Select Service Category (01 – 10)</option>` +
+    `<option value="" disabled selected>Product Category</option>` +
     CATEGORIES.map(
       (c) => `<option value="${escapeHtml(c.slug)}">${escapeHtml(c.code)}. ${escapeHtml(c.title)}</option>`
     ).join("");
