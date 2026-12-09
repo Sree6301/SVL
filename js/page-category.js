@@ -50,7 +50,6 @@ const pageTagline = document.getElementById("cat-page-tagline");
 const pageTitle = document.getElementById("cat-page-title");
 const pageIntro = document.getElementById("cat-page-intro");
 const switchSelect = document.getElementById("cat-switch-select");
-const sortSelect = document.getElementById("cat-sort-select");
 const filterInput = document.getElementById("cat-filter-input");
 const gridEl = document.getElementById("cat-products-grid");
 
@@ -72,7 +71,6 @@ if (switchSelect) {
 function renderProducts() {
   if (!gridEl) return;
   const q = (filterInput?.value || "").trim().toLowerCase();
-  const sortMode = sortSelect?.value || "default";
 
   let list = [...activeCat.models];
   if (q) {
@@ -80,14 +78,6 @@ function renderProducts() {
       const specTxt = (m.specs || []).map((s) => `${s.label} ${s.value}`).join(" ");
       return `${m.name} ${m.description} ${specTxt}`.toLowerCase().includes(q);
     });
-  }
-
-  if (sortMode === "price-asc") {
-    list.sort((a, b) => (a.numericPrice ?? Number.MAX_SAFE_INTEGER) - (b.numericPrice ?? Number.MAX_SAFE_INTEGER));
-  } else if (sortMode === "price-desc") {
-    list.sort((a, b) => (b.numericPrice ?? -1) - (a.numericPrice ?? -1));
-  } else if (sortMode === "name-asc") {
-    list.sort((a, b) => a.name.localeCompare(b.name));
   }
 
   if (!list.length) {
@@ -124,4 +114,3 @@ function renderProducts() {
 
 renderProducts();
 if (filterInput) filterInput.addEventListener("input", renderProducts);
-if (sortSelect) sortSelect.addEventListener("change", renderProducts);
