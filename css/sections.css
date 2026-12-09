@@ -1624,12 +1624,6 @@
   text-wrap: pretty;
 }
 
-.global-reach-map-col {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
 .global-reach-map {
   background: rgba(7, 23, 43, 0.58);
   border: 1px solid rgba(255, 255, 255, 0.11);
@@ -1641,9 +1635,11 @@
 }
 
 .global-reach-caption {
-  text-align: center;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.04em;
   color: var(--cyan);

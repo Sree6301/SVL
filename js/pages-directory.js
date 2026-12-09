@@ -18,12 +18,12 @@ function renderDirectory(query = "") {
 
   if (countLabel) {
     const totalListings = filtered.reduce((acc, c) => acc + c.models.length, 0);
-    countLabel.textContent = `${filtered.length} Divisions • ${totalListings} Listings`;
+    countLabel.textContent = `${filtered.length} Product Categories • ${totalListings} Products`;
   }
 
   if (!gridEl) return;
   if (!filtered.length) {
-    gridEl.innerHTML = `<div class="catalog-empty-state"><p>No product divisions matched "${escapeHtml(query)}".</p><button type="button" class="catalog-reset-btn" id="dir-reset-btn">Clear Filter</button></div>`;
+    gridEl.innerHTML = `<div class="catalog-empty-state"><p>No product categories matched "${escapeHtml(query)}".</p><button type="button" class="catalog-reset-btn" id="dir-reset-btn">Clear Filter</button></div>`;
     const resetBtn = document.getElementById("dir-reset-btn");
     if (resetBtn && filterInput) {
       resetBtn.addEventListener("click", () => {
@@ -40,8 +40,8 @@ function renderDirectory(query = "") {
       return `
         <article class="dir-cat-card">
           <div class="dir-cat-header">
-            <span class="dir-cat-code">DIVISION ${escapeHtml(cat.code)}</span>
-            <span class="dir-cat-count">${cat.models.length} Model${cat.models.length > 1 ? "s" : ""}</span>
+            <span class="dir-cat-code">PRODUCT CATEGORY ${escapeHtml(cat.code)}</span>
+            <span class="dir-cat-count">${cat.models.length} Product${cat.models.length > 1 ? "s" : ""}</span>
           </div>
           <div class="dir-cat-heading">
             <h2 class="dir-cat-title"><a href="${buildCategoryUrl(cat.slug)}">${escapeHtml(cat.title)}</a></h2>
@@ -62,7 +62,7 @@ function renderDirectory(query = "") {
             ${topModels
               .map(
                 (m) => {
-                  const metaText = m.numericPrice ? m.price : "Spec Sheet";
+                  const metaText = m.numericPrice ? m.price : "View Product";
                   return `
               <a href="${buildProductUrl(cat.slug, m.id)}" target="_blank" rel="noopener noreferrer" class="dir-cat-item-link">
                 <span class="dir-cat-item-name">${escapeHtml(m.name)}</span>
@@ -75,7 +75,7 @@ function renderDirectory(query = "") {
           </div>
           <div class="dir-cat-footer">
             <a href="${buildCategoryUrl(cat.slug)}" class="dir-cat-cta">
-              <span>Explore All ${cat.models.length} Models</span>
+              <span>Explore ${cat.models.length} Products in Category</span>
               <i class="fas fa-arrow-right"></i>
             </a>
           </div>

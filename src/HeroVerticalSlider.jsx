@@ -231,7 +231,7 @@ export function HeroVerticalSlider() {
               className="font-mono text-[11px] font-bold tracking-[0.14em] uppercase"
               style={{ color: fgMuted }}
             >
-              DIVISION {activeSlide.code} / {String(total).padStart(2, "0")}
+              CATEGORY {activeSlide.code} / {String(total).padStart(2, "0")}
             </span>
           </div>
         </div>
@@ -257,7 +257,7 @@ export function HeroVerticalSlider() {
                   key={slide.cat.slug}
                   type="button"
                   onClick={() => setActiveIdx(idx)}
-                  aria-label={`Select division ${slide.code}: ${slide.title}`}
+                  aria-label={`Select category ${slide.code}: ${slide.title}`}
                   aria-current={offset === 0 ? "true" : undefined}
                   initial={false}
                   animate={{
