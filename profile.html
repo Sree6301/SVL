@@ -6,7 +6,7 @@
   <title>About Us &amp; Company Profile — SVL Machinery and Equipment Trading India Pvt Ltd</title>
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/favicon.png">
-  <meta name="description" content="Company profile, 10 machinery divisions, OEM sourcing standards, and global supply infrastructure at SVL Machinery and Equipment Trading India Pvt Ltd.">
+  <meta name="description" content="Company profile, supplier network, machinery sourcing and trading solutions at SVL Machinery and Equipment Trading India Pvt Ltd.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,13 +37,13 @@
           <div class="about-masthead-grid">
             <div>
               <span class="about-eyebrow">GLOBAL MACHINERY &amp; ENGINEERING SUPPLY &bull; BANGALORE</span>
-              <h1 class="about-serif-title">SVL Machines</h1>
+              <h1 class="about-serif-title"><span class="about-svl-yellow">SVL</span> Machines</h1>
             </div>
             <div class="about-masthead-right">
               <p class="about-lead-narrative" id="prof-narrative"></p>
               <div class="about-cta-row">
                 <a href="products-and-services.html" class="about-btn-primary">
-                  <span>Explore 10 Divisions</span>
+                  <span>Explore Product Categories</span>
                   <i class="fas fa-arrow-right"></i>
                 </a>
                 <a href="index.html#quote" class="about-btn-secondary">
@@ -52,34 +52,19 @@
               </div>
             </div>
           </div>
-
-          <div class="about-stats-bar">
-            <div class="about-stat-cell">
-              <span class="about-stat-num">10 Divisions</span>
-              <span class="about-stat-label">Industrial Coverage</span>
-            </div>
-            <div class="about-stat-cell">
-              <span class="about-stat-num">823+ Models</span>
-              <span class="about-stat-label">Cataloged Equipment</span>
-            </div>
-            <div class="about-stat-cell">
-              <span class="about-stat-num">PAN-India &amp; Export</span>
-              <span class="about-stat-label">Global Supply Reach</span>
-            </div>
-          </div>
         </div>
       </section>
 
-      <!-- Equal-Height Architectural Split: Left Corporate Profile + Right Transparent Interactive Division Slider -->
+      <!-- Equal-Height Architectural Split: Left Corporate Profile + Right Transparent Interactive Slider -->
       <section class="about-showcase-section">
         <div class="container">
           <div class="about-dossier-grid">
             <div class="about-dossier-col">
               <div>
-                <div class="about-section-kicker">01 // COMPANY OVERVIEW</div>
-                <h2 class="about-sub-serif">Basic Business Information</h2>
+                <div class="about-section-kicker">COMPANY OVERVIEW</div>
+                <h2 class="about-sub-serif">Your Trusted Partner for Machinery &amp; Equipment Solutions</h2>
                 <p class="about-ledger-intro">
-                  Single-point machinery sourcing, quality inspection, and multi-region supply across 10 specialized engineering divisions.
+                  SVL Machinery &amp; Equipment Trading India Pvt Ltd is engaged in the sourcing, procurement, buying and selling of a comprehensive range of machinery, equipment, commercial vehicles, power tools and spare parts. We connect businesses with reliable suppliers and suitable products, serving diverse industries across India and international markets.
                 </p>
 
                 <dl class="about-ledger" id="prof-basic-ledger"></dl>
@@ -96,13 +81,13 @@
         <div class="container">
           <div class="about-pillars-grid">
             <article class="about-pillar">
-              <span class="about-pillar-code">01 // VENDOR &amp; QA NETWORK</span>
-              <h3 class="about-pillar-title">OEM Sourcing &amp; Inspection</h3>
+              <span class="about-pillar-code">SUPPLIER NETWORK &amp; SOURCING</span>
+              <h3 class="about-pillar-title">Trusted Suppliers. Reliable Machinery. Global Sourcing.</h3>
               <p class="about-pillar-copy" id="prof-vendor-statement"></p>
             </article>
 
             <article class="about-pillar">
-              <span class="about-pillar-code">02 // DIRECT DESK</span>
+              <span class="about-pillar-code">DIRECT DESK</span>
               <h3 class="about-pillar-title">Corporate Office &amp; Contact</h3>
               <dl class="about-mini-ledger" id="prof-contact-ledger"></dl>
             </article>
@@ -122,8 +107,9 @@
     initSharedShell({ activeNav: "profile" });
 
     document.getElementById("prof-narrative").textContent =
-      "SVL Machinery and Equipment Trading India Pvt Ltd supplies certified heavy machinery, industrial processing systems, commercial fleets, and OEM spare parts across 10 engineering divisions.";
-    document.getElementById("prof-vendor-statement").textContent = COMPANY.vendorStatement;
+      "SVL Machinery and Equipment Trading India Pvt Ltd supplies quality heavy machinery, industrial processing systems, commercial vehicles, power tools, and OEM spare parts across domestic and global markets.";
+    document.getElementById("prof-vendor-statement").textContent =
+      "SVL Machinery & Equipment Trading India Pvt Ltd focuses on identifying reliable suppliers and sourcing quality machinery, equipment, commercial vehicles, power tools and spare parts across multiple industries. Through supplier coordination, product evaluation and technical specification verification, we aim to provide suitable products at competitive prices for domestic and international customers.";
 
     const renderLedger = (rows) =>
       rows
@@ -140,12 +126,12 @@
       ["Legal Entity", "SVL Machinery and Equipment Trading India Pvt Ltd"],
       ["Managing Director", "Reddamma S"],
       ["Nature of Business", "Wholesale Supplier, Global Trade & Industrial Machinery Sourcing"],
-      ["Equipment Scope", "10 Specialized Divisions • 823+ Industrial Models"],
+      ["Equipment Scope", "Product Categories • Extensive Machinery & Equipment Range"],
       ["Registered Office", "# 3rd Floor, No.49 A, Sri Sai Garden Layout, T C Palya Main Road, Ramurthy Nagar, Bangalore-560016."]
     ];
 
     const contactRows = [
-      ["Landline", COMPANY.phone],
+      ["Phone Number", COMPANY.phone],
       ["Direct Mobile", COMPANY.mobile],
       ["Official Email", COMPANY.email],
       ["Dispatch Coverage", "PAN-India & Global Freight Networks"]

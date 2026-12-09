@@ -1302,6 +1302,10 @@
   color: #F8FAFC;
 }
 
+.about-svl-yellow {
+  color: var(--gold);
+}
+
 .about-masthead-right {
   display: flex;
   flex-direction: column;

@@ -235,9 +235,9 @@
 .svl-marquee-title {
   font-size: clamp(1.2rem, 2vw, 1.55rem);
   font-weight: 800;
-  color: #FFFFFF;
+  color: var(--gold);
   letter-spacing: -0.015em;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
 }
 
 .svl-marquee-badge {
@@ -2152,7 +2152,8 @@
 .footer-bottom {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  text-align: center;
   flex-wrap: wrap;
   gap: 12px;
   padding-top: 22px;

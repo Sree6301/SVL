@@ -170,12 +170,12 @@ export function initSharedShell({ activeNav = "home", onQuoteJump = null } = {})
             </div>
 
             <div class="footer-col">
-              <h4>Divisions 01 – 05</h4>
+              <h4>Product Categories</h4>
               <ul>${quickCats}</ul>
             </div>
 
             <div class="footer-col">
-              <h4>Divisions 06 – 10</h4>
+              <h4>Machinery &amp; Parts</h4>
               <ul>${moreCats}</ul>
             </div>
           </div>
