@@ -1,5 +1,6 @@
-import { CATEGORIES, buildCategoryUrl, buildProductUrl } from "./slv-catalog.js";
+import { buildCategoryUrl, buildProductUrl } from "./slv-catalog.js";
 import { escapeHtml, initSharedShell } from "./shared-shell.js";
+import { getLiveCategories, subscribeStoreChanges } from "./svl-store.js";
 
 initSharedShell({ activeNav: "products" });
 
@@ -9,7 +10,7 @@ const countLabel = document.getElementById("dir-count-label");
 
 function renderDirectory(query = "") {
   const q = query.trim().toLowerCase();
-  const filtered = CATEGORIES.filter((cat) => {
+  const filtered = getLiveCategories().filter((cat) => {
     if (!q) return true;
     const matchCat = `${cat.title} ${cat.tagline} ${cat.introText}`.toLowerCase().includes(q);
     const matchModels = cat.models.some((m) => m.name.toLowerCase().includes(q));
@@ -86,6 +87,7 @@ function renderDirectory(query = "") {
 }
 
 renderDirectory();
+subscribeStoreChanges(() => renderDirectory(filterInput?.value || ""));
 if (filterInput) {
   filterInput.addEventListener("input", (e) => renderDirectory(e.target.value));
 }

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
-import { CATEGORIES } from "../js/slv-catalog.js";
+import { buildProductUrl } from "../js/slv-catalog.js";
 import { addSavedQuoteItem } from "../js/shared-shell.js";
+import { getLiveCategories, submitQuoteRequest, subscribeStoreChanges } from "../js/svl-store.js";
 
 const DIVISION_META = [
   { slug: "agricultural", title: "Agricultural & Farm Equipment", icon: "fas fa-tractor" },
@@ -129,14 +130,14 @@ function DivisionMarqueeRow({ cat, meta, isModalOpenRef, onSelectProduct }) {
   };
 
   return (
-    <section className="svl-marquee-band" aria-label={meta.title}>
+    <section className="svl-marquee-band" aria-label={cat.title}>
       <div className="container">
         <div className="svl-marquee-head">
           <div className="svl-marquee-title-wrap">
             <span className="svl-marquee-icon" aria-hidden="true">
               <i className={meta.icon} />
             </span>
-            <h2 className="svl-marquee-title">{meta.title}</h2>
+            <h2 className="svl-marquee-title">{cat.title}</h2>
           </div>
         </div>
       </div>
@@ -209,6 +210,20 @@ function ProductQuickModal({ selection, onClose }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     addSavedQuoteItem(selection.model.name);
+    submitQuoteRequest({
+      source: "Homepage Product Quick Modal",
+      customerName: buyerName.trim() || "Buyer",
+      email: buyerEmail.trim(),
+      phone: buyerPhone.trim(),
+      productId: selection.model.id,
+      productName: selection.model.name,
+      productCategory: selection.cat.title,
+      productCategorySlug: selection.cat.slug,
+      productImage: activeImg || selection.model.mainImage || selection.cat.fallbackHeroImage,
+      productPrice: selection.model.price || "Price on Request",
+      productUrl: buildProductUrl(selection.cat.slug, selection.model.id),
+      description: buyerDesc.trim()
+    });
     setSubmittedMsg(
       `Quote sent for "${selection.model.name}" (${buyerEmail.trim()}). We will contact ${buyerName.trim() || "you"} shortly.`
     );
@@ -337,8 +352,11 @@ function ProductQuickModal({ selection, onClose }) {
 }
 
 export function EditorialStackSection() {
+  const [liveCats, setLiveCats] = useState(() => getLiveCategories());
   const [selected, setSelected] = useState(null);
   const isModalOpenRef = useRef(false);
+
+  useEffect(() => subscribeStoreChanges(() => setLiveCats(getLiveCategories())), []);
 
   useEffect(() => {
     isModalOpenRef.current = selected !== null;
@@ -357,7 +375,7 @@ export function EditorialStackSection() {
       </div>
 
       {DIVISION_META.map((meta) => {
-        const cat = CATEGORIES.find((c) => c.slug === meta.slug);
+        const cat = liveCats.find((c) => c.slug === meta.slug);
         if (!cat) return null;
         return (
           <DivisionMarqueeRow

@@ -1,15 +1,15 @@
 import {
   COMPANY,
-  getProductByParams,
   buildCategoryUrl,
   buildProductUrl
 } from "./slv-catalog.js";
 import { escapeHtml, initSharedShell, addSavedQuoteItem } from "./shared-shell.js";
+import { getLiveProductByParams, submitQuoteRequest } from "./svl-store.js";
 
 initSharedShell({ activeNav: "products" });
 
 const params = new URLSearchParams(window.location.search);
-const { category, product } = getProductByParams(params.get("cat"), params.get("id"));
+const { category, product } = getLiveProductByParams(params.get("cat"), params.get("id"));
 
 document.title = `${product.name} — ${COMPANY.legalName}`;
 
@@ -74,7 +74,25 @@ if (pdpForm) {
     e.preventDefault();
     const buyer = document.getElementById("pdp-q-name")?.value.trim() || "Buyer";
     const buyerEmail = document.getElementById("pdp-q-email")?.value.trim() || "";
+    const buyerPhone = document.getElementById("pdp-q-phone")?.value.trim() || "";
+    const buyerNotes = document.getElementById("pdp-q-notes")?.value.trim() || "";
+
     addSavedQuoteItem(product.name);
+    submitQuoteRequest({
+      source: "Product Specification Page",
+      customerName: buyer,
+      email: buyerEmail,
+      phone: buyerPhone,
+      productId: product.id,
+      productName: product.name,
+      productCategory: category.title,
+      productCategorySlug: category.slug,
+      productImage: images[0] || product.mainImage || category.fallbackHeroImage,
+      productPrice: product.price || "Price on Request",
+      productUrl: buildProductUrl(category.slug, product.id),
+      description: buyerNotes
+    });
+
     if (pdpStatus) {
       pdpStatus.hidden = false;
       pdpStatus.textContent = `Quotation request for "${product.name}" registered for ${buyer}${buyerEmail ? ` (${buyerEmail})` : ""}. Call ${COMPANY.phone} for immediate dispatch terms.`;

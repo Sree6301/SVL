@@ -59,8 +59,12 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  if (reqPath === '/' || reqPath === '') {
+  if ((req.headers.host || '').toLowerCase().startsWith('adminsree.') && (reqPath === '/' || reqPath === '')) {
+    reqPath = '/admin.html';
+  } else if (reqPath === '/' || reqPath === '') {
     reqPath = '/index.html';
+  } else if (reqPath === '/admin') {
+    reqPath = '/admin.html';
   } else if (CATEGORY_ROUTE_ALIASES.has(reqPath)) {
     reqPath = '/category.html';
   } else if (reqPath === '/enquiry.html') {

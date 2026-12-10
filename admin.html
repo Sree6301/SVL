@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>SVL Admin Console — adminsree.svlmachines.vercel.app</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Roboto+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+  <!-- ========================================================================
+       ADMIN LOGIN GATE (EPHEMERAL TAB SESSION ONLY — NEVER PERSISTED)
+       ======================================================================== -->
+  <section class="admin-auth-screen" id="admin-auth-screen" aria-label="Admin Portal Login">
+    <div class="admin-auth-shell">
+      <div class="admin-auth-brand">
+        <img src="SVL Logo.png" alt="SVL Machines">
+        <span class="admin-domain-badge">
+          <i class="fas fa-shield-halved" aria-hidden="true"></i>
+          <span>adminsree.svlmachines.vercel.app</span>
+        </span>
+      </div>
+
+      <div class="admin-auth-card">
+        <div class="admin-auth-head">
+          <span class="admin-kicker">SVL ADMIN CONSOLE &bull; SESSION PROTECTED</span>
+          <h1>Sign In to Manage Storefront</h1>
+          <p>
+            Tab-isolated admin access. Credentials are never stored; closing this tab or signing out immediately ends your session.
+          </p>
+        </div>
+
+        <form id="admin-login-form" class="admin-auth-form" autocomplete="off" novalidate>
+          <div class="admin-field">
+            <label for="admin-login-id">Admin Login ID (Email)</label>
+            <div class="admin-input-wrap">
+              <i class="fas fa-envelope" aria-hidden="true"></i>
+              <input
+                type="email"
+                id="admin-login-id"
+                name="svl_admin_id_nocache"
+                placeholder="Enter admin email ID"
+                autocomplete="off"
+                spellcheck="false"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="admin-field">
+            <label for="admin-login-password">Password</label>
+            <div class="admin-input-wrap">
+              <i class="fas fa-lock" aria-hidden="true"></i>
+              <input
+                type="password"
+                id="admin-login-password"
+                name="svl_admin_pw_nocache"
+                placeholder="Enter admin password"
+                autocomplete="new-password"
+                required
+              >
+              <button
+                type="button"
+                class="admin-pw-toggle"
+                id="admin-pw-toggle"
+                aria-label="Show password"
+              >
+                <i class="fas fa-eye" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="admin-auth-error" id="admin-auth-error" hidden role="alert"></div>
+
+          <button type="submit" class="admin-btn-primary admin-btn-full" id="admin-login-submit">
+            <i class="fas fa-right-to-bracket" aria-hidden="true"></i>
+            <span>Unlock Admin Portal</span>
+          </button>
+        </form>
+
+        <div class="admin-auth-foot">
+          <a href="index.html" class="admin-back-link">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+            <span>Return to SVL Storefront</span>
+          </a>
+          <span class="admin-ephemeral-tag">
+            <i class="fas fa-clock" aria-hidden="true"></i>
+            <span>Auto-logout on tab close</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       ADMIN DASHBOARD SHELL (HIDDEN UNTIL LOGGED IN FOR THIS TAB)
+       ======================================================================== -->
+  <div class="admin-app" id="admin-workspace" hidden>
+    <aside class="admin-sidebar" id="admin-sidebar" aria-label="Admin Navigation">
+      <div class="admin-sidebar-top">
+        <div class="admin-sidebar-brand">
+          <img src="SVL Logo.png" alt="SVL Machines">
+          <div>
+            <strong>SVL Admin Portal</strong>
+            <span>adminsree.svlmachines.vercel.app</span>
+          </div>
+        </div>
+
+        <nav class="admin-nav" aria-label="Admin Sections">
+          <button type="button" class="admin-nav-btn is-active" data-admin-tab="catalog">
+            <span class="admin-nav-label">
+              <i class="fas fa-boxes-stacked" aria-hidden="true"></i>
+              <span>Categories &amp; Products</span>
+            </span>
+            <span class="admin-nav-badge" id="nav-badge-products">823</span>
+          </button>
+
+          <button type="button" class="admin-nav-btn" data-admin-tab="profiles">
+            <span class="admin-nav-label">
+              <i class="fas fa-id-card-clip" aria-hidden="true"></i>
+              <span>Profile Cards</span>
+            </span>
+            <span class="admin-nav-badge">3</span>
+          </button>
+
+          <button type="button" class="admin-nav-btn" data-admin-tab="requests">
+            <span class="admin-nav-label">
+              <i class="fas fa-inbox" aria-hidden="true"></i>
+              <span>Quote Requests</span>
+            </span>
+            <span class="admin-nav-badge is-gold" id="nav-badge-requests">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="admin-sidebar-bottom">
+        <div class="admin-storage-card">
+          <div class="admin-storage-head">
+            <span>Browser Sync Storage</span>
+            <span id="admin-storage-used" class="tabular-nums">0 KB</span>
+          </div>
+          <p class="admin-storage-hint">
+            Instant live sync with Storefront tabs on this browser. Export/Import JSON to mirror across domains or backups.
+          </p>
+          <div class="admin-sync-row">
+            <button type="button" class="admin-btn-ghost admin-btn-sm" id="admin-export-json">
+              <i class="fas fa-download" aria-hidden="true"></i>
+              <span>Export</span>
+            </button>
+            <label class="admin-btn-ghost admin-btn-sm admin-file-btn">
+              <i class="fas fa-upload" aria-hidden="true"></i>
+              <span>Import</span>
+              <input type="file" id="admin-import-json" accept="application/json" hidden>
+            </label>
+          </div>
+        </div>
+
+        <div class="admin-sidebar-actions">
+          <a href="index.html" target="_blank" rel="noopener noreferrer" class="admin-btn-ghost admin-btn-full">
+            <i class="fas fa-up-right-from-square" aria-hidden="true"></i>
+            <span>View Live Homepage</span>
+          </a>
+          <button type="button" class="admin-btn-danger admin-btn-full" id="admin-logout-btn">
+            <i class="fas fa-right-from-bracket" aria-hidden="true"></i>
+            <span>Logout</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div class="admin-topbar-left">
+          <button type="button" class="admin-mobile-menu-btn" id="admin-mobile-menu-btn" aria-label="Toggle Menu">
+            <i class="fas fa-bars" aria-hidden="true"></i>
+          </button>
+          <div>
+            <span class="admin-kicker" id="admin-topbar-kicker">SECTION 01 &bull; CATALOG MANAGEMENT</span>
+            <h2 id="admin-topbar-title">Categories &amp; Products Manager</h2>
+          </div>
+        </div>
+
+        <div class="admin-topbar-right">
+          <div class="admin-session-pill">
+            <span class="admin-live-dot" aria-hidden="true"></span>
+            <span id="admin-session-email">svlmachines@gmail.com</span>
+          </div>
+          <button type="button" class="admin-btn-ghost admin-btn-sm admin-topbar-logout" id="admin-topbar-logout-btn">
+            <i class="fas fa-lock" aria-hidden="true"></i>
+            <span>Logout</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="admin-toast" id="admin-toast" hidden role="status" aria-live="polite"></div>
+
+      <!-- ====================================================================
+           SECTION 1: 10 PERMANENT CATEGORIES & PRODUCT CRUD MANAGER
+           ==================================================================== -->
+      <section class="admin-section is-active" id="sec-catalog" aria-labelledby="admin-topbar-title">
+        <div class="admin-stats-strip">
+          <article class="admin-stat-card">
+            <span class="admin-stat-label">Permanent Categories</span>
+            <strong class="admin-stat-value tabular-nums">10</strong>
+            <span class="admin-stat-sub">Fixed services (rename only)</span>
+          </article>
+          <article class="admin-stat-card">
+            <span class="admin-stat-label">Active Catalog Products</span>
+            <strong class="admin-stat-value tabular-nums" id="stat-total-products">823</strong>
+            <span class="admin-stat-sub" id="stat-custom-added">0 custom added</span>
+          </article>
+          <article class="admin-stat-card">
+            <span class="admin-stat-label">Edited Items</span>
+            <strong class="admin-stat-value tabular-nums" id="stat-edited-count">0</strong>
+            <span class="admin-stat-sub" id="stat-renamed-cats">0 categories renamed</span>
+          </article>
+          <article class="admin-stat-card">
+            <span class="admin-stat-label">Removed Products</span>
+            <strong class="admin-stat-value tabular-nums" id="stat-deleted-count">0</strong>
+            <span class="admin-stat-sub">
+              <button type="button" class="admin-inline-link-btn" id="admin-reset-catalog-btn">Reset to factory catalog</button>
+            </span>
+          </article>
+        </div>
+
+        <div class="admin-catalog-layout">
+          <!-- Left Rail: 10 Permanent Categories -->
+          <div class="admin-cat-rail" aria-label="10 Permanent Product Categories">
+            <div class="admin-panel-head">
+              <h3>10 Product Categories</h3>
+              <span class="admin-lock-badge" title="Permanent categories cannot be deleted">
+                <i class="fas fa-lock" aria-hidden="true"></i> Permanent
+              </span>
+            </div>
+            <div class="admin-cat-list" id="admin-cat-list"></div>
+          </div>
+
+          <!-- Right Area: Category Rename + Add Product + Product Grid/Multi-Select -->
+          <div class="admin-cat-stage">
+            <!-- Category Rename Card -->
+            <form class="admin-card admin-cat-edit-card" id="admin-cat-rename-form">
+              <div class="admin-card-head">
+                <div>
+                  <span class="admin-kicker" id="active-cat-code">PRODUCT CATEGORY 01</span>
+                  <h3>Edit Category Name &amp; Tagline</h3>
+                </div>
+                <span class="admin-permanent-note">Permanent Category Slot</span>
+              </div>
+
+              <div class="admin-form-grid-2">
+                <div class="admin-field">
+                  <label for="cat-edit-title">Category Name</label>
+                  <input type="text" id="cat-edit-title" required>
+                </div>
+                <div class="admin-field">
+                  <label for="cat-edit-tagline">Category Subtitle / Tagline</label>
+                  <input type="text" id="cat-edit-tagline">
+                </div>
+              </div>
+
+              <div class="admin-card-actions-end">
+                <button type="submit" class="admin-btn-primary">
+                  <i class="fas fa-floppy-disk" aria-hidden="true"></i>
+                  <span>Save Category Name</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Add New Product Form Card -->
+            <form class="admin-card admin-add-product-card" id="admin-add-product-form">
+              <div class="admin-card-head">
+                <div>
+                  <span class="admin-kicker">ADD TO SELECTED CATEGORY</span>
+                  <h3>Add Product &amp; Images</h3>
+                </div>
+                <span class="admin-target-cat-pill" id="add-prod-target-cat">Agricultural &amp; Farm Equipment</span>
+              </div>
+
+              <div class="admin-form-grid-2">
+                <div class="admin-field">
+                  <label for="new-prod-name">Product Name</label>
+                  <input type="text" id="new-prod-name" placeholder="e.g., Heavy Duty Hydraulic Rock Breaker" required>
+                </div>
+                <div class="admin-field">
+                  <label for="new-prod-price">Price Label (Optional)</label>
+                  <input type="text" id="new-prod-price" placeholder="Price on Request">
+                </div>
+              </div>
+
+              <div class="admin-field">
+                <label for="new-prod-desc">Short Description (Optional)</label>
+                <textarea id="new-prod-desc" rows="2" placeholder="Optional machine specifications or capacity details..."></textarea>
+              </div>
+
+              <div class="admin-field">
+                <label for="new-prod-images">Product Images (Primary + Gallery)</label>
+                <div class="admin-upload-row">
+                  <label class="admin-upload-dropzone" for="new-prod-images">
+                    <i class="fas fa-cloud-arrow-up" aria-hidden="true"></i>
+                    <span>Choose or drop product images (PNG, JPG, WEBP)</span>
+                    <input type="file" id="new-prod-images" accept="image/*" multiple hidden>
+                  </label>
+                  <div class="admin-preview-strip" id="new-prod-previews"></div>
+                </div>
+              </div>
+
+              <div class="admin-card-actions-end">
+                <button type="submit" class="admin-btn-primary">
+                  <i class="fas fa-plus" aria-hidden="true"></i>
+                  <span>Add Product</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Product List & Multi-Select Delete Toolbar -->
+            <div class="admin-card admin-products-panel">
+              <div class="admin-products-toolbar">
+                <div class="admin-search-box">
+                  <i class="fas fa-search" aria-hidden="true"></i>
+                  <input type="search" id="admin-prod-search" placeholder="Search products inside this category...">
+                </div>
+
+                <div class="admin-bulk-controls">
+                  <button type="button" class="admin-btn-ghost admin-btn-sm" id="admin-select-all-btn">
+                    <i class="fas fa-check-double" aria-hidden="true"></i>
+                    <span>Select All Visible</span>
+                  </button>
+                  <button type="button" class="admin-btn-ghost admin-btn-sm" id="admin-clear-sel-btn" hidden>
+                    <span>Clear (<span id="admin-sel-count-inline">0</span>)</span>
+                  </button>
+                  <button type="button" class="admin-btn-danger admin-btn-sm" id="admin-bulk-delete-btn" disabled>
+                    <i class="fas fa-trash-can" aria-hidden="true"></i>
+                    <span>Delete Selected (<span id="admin-sel-count">0</span>)</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="admin-products-meta">
+                <span id="admin-prod-count-label">Showing 0 products</span>
+                <span>Tip: Check multiple products to delete at once, or click Replace Image / Edit on any card.</span>
+              </div>
+
+              <div class="admin-product-grid" id="admin-product-grid"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 2: 3 PERMANENT HOMEPAGE PROFILE CARDS EDITOR
+           ==================================================================== -->
+      <section class="admin-section" id="sec-profiles" hidden>
+        <div class="admin-section-intro-bar">
+          <div>
+            <span class="admin-kicker">HOMEPAGE EXECUTIVE LEADERSHIP (#LEADERSHIP)</span>
+            <h3>Edit the 3 Permanent Profile Cards</h3>
+            <p>
+              All 3 homepage cards are permanent. Upload or replace photos, clear an image to keep an empty card frame, and edit the role pill, name, designation, description, and tags.
+            </p>
+          </div>
+          <button type="button" class="admin-btn-ghost" id="admin-reset-profiles-btn">
+            <i class="fas fa-rotate-left" aria-hidden="true"></i>
+            <span>Reset All 3 Cards to Default</span>
+          </button>
+        </div>
+
+        <div class="admin-profiles-grid" id="admin-profiles-grid"></div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 3: CUSTOMER QUOTE REQUESTS PORTAL
+           ==================================================================== -->
+      <section class="admin-section" id="sec-requests" hidden>
+        <div class="admin-stats-strip" id="requests-stats-strip"></div>
+
+        <div class="admin-card admin-requests-toolbar-card">
+          <div class="admin-requests-filters">
+            <div class="admin-search-box">
+              <i class="fas fa-search" aria-hidden="true"></i>
+              <input type="search" id="req-search-input" placeholder="Search customer, email, phone, product, company, or notes...">
+            </div>
+
+            <select id="req-filter-status" class="admin-select" aria-label="Filter by request status">
+              <option value="all">All Statuses</option>
+              <option value="New">New</option>
+              <option value="In Review">In Review</option>
+              <option value="Quoted">Quoted</option>
+              <option value="Closed">Closed</option>
+            </select>
+
+            <select id="req-filter-category" class="admin-select" aria-label="Filter by product category">
+              <option value="all">All Categories</option>
+            </select>
+
+            <select id="req-filter-source" class="admin-select" aria-label="Filter by request source">
+              <option value="all">All Sources</option>
+              <option value="Product Specification Page">Product Page Quote</option>
+              <option value="Homepage Product Quick Modal">Homepage Quick Modal</option>
+              <option value="Homepage Quote Form">Homepage Quote Form</option>
+            </select>
+
+            <!-- Custom Sort Dropdown: clicking same option toggles Asc <-> Desc -->
+            <div class="admin-sort-dropdown" id="req-sort-dropdown">
+              <button
+                type="button"
+                class="admin-sort-trigger"
+                id="req-sort-trigger"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+              >
+                <i class="fas fa-arrow-up-wide-short" id="req-sort-icon" aria-hidden="true"></i>
+                <span id="req-sort-label">Sort: Date Requested (Desc)</span>
+                <i class="fas fa-chevron-down" aria-hidden="true"></i>
+              </button>
+
+              <div class="admin-sort-menu" id="req-sort-menu" role="listbox" hidden>
+                <div class="admin-sort-menu-hint">Click active option again to toggle Asc / Desc</div>
+                <button type="button" class="admin-sort-option is-active" data-sort-field="date">
+                  <span>Date Requested</span>
+                  <span class="admin-sort-dir-badge" data-dir-badge="date">↓ Desc</span>
+                </button>
+                <button type="button" class="admin-sort-option" data-sort-field="customerName">
+                  <span>Customer Name</span>
+                  <span class="admin-sort-dir-badge" data-dir-badge="customerName">Asc / Desc</span>
+                </button>
+                <button type="button" class="admin-sort-option" data-sort-field="productName">
+                  <span>Product Name</span>
+                  <span class="admin-sort-dir-badge" data-dir-badge="productName">Asc / Desc</span>
+                </button>
+                <button type="button" class="admin-sort-option" data-sort-field="productCategory">
+                  <span>Product Category</span>
+                  <span class="admin-sort-dir-badge" data-dir-badge="productCategory">Asc / Desc</span>
+                </button>
+                <button type="button" class="admin-sort-option" data-sort-field="status">
+                  <span>Status</span>
+                  <span class="admin-sort-dir-badge" data-dir-badge="status">Asc / Desc</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-requests-list-head">
+            <span id="req-visible-count">0 Requests</span>
+            <span id="req-sort-summary" class="tabular-nums">Sorted by Date Requested (Descending)</span>
+          </div>
+
+          <div class="admin-requests-list" id="admin-requests-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: EDIT PRODUCT (NAME, PRICE, DESCRIPTION, REPLACE/MANAGE IMAGES)
+       ======================================================================== -->
+  <div class="admin-modal-backdrop" id="admin-edit-product-modal" hidden role="dialog" aria-modal="true" aria-labelledby="edit-prod-modal-title">
+    <div class="admin-modal-card">
+      <div class="admin-modal-header">
+        <div>
+          <span class="admin-kicker" id="edit-prod-modal-kicker">EDIT PRODUCT</span>
+          <h3 id="edit-prod-modal-title">Update Product Details &amp; Images</h3>
+        </div>
+        <button type="button" class="admin-modal-close" id="edit-prod-modal-close" aria-label="Close product editor">
+          <i class="fas fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <form id="admin-edit-product-form" class="admin-modal-body">
+        <div class="admin-form-grid-2">
+          <div class="admin-field">
+            <label for="edit-prod-name">Product Name</label>
+            <input type="text" id="edit-prod-name" required>
+          </div>
+          <div class="admin-field">
+            <label for="edit-prod-price">Price Label</label>
+            <input type="text" id="edit-prod-price" placeholder="Price on Request">
+          </div>
+        </div>
+
+        <div class="admin-field">
+          <label for="edit-prod-desc">Product Description</label>
+          <textarea id="edit-prod-desc" rows="3"></textarea>
+        </div>
+
+        <div class="admin-field">
+          <label>Gallery &amp; Primary Product Image</label>
+          <div class="admin-edit-gallery-actions">
+            <label class="admin-btn-ghost admin-btn-sm admin-file-btn">
+              <i class="fas fa-image" aria-hidden="true"></i>
+              <span>Replace Primary Image</span>
+              <input type="file" id="edit-prod-replace-primary" accept="image/*" hidden>
+            </label>
+            <label class="admin-btn-ghost admin-btn-sm admin-file-btn">
+              <i class="fas fa-plus" aria-hidden="true"></i>
+              <span>Add Gallery Images</span>
+              <input type="file" id="edit-prod-add-gallery" accept="image/*" multiple hidden>
+            </label>
+          </div>
+          <div class="admin-edit-gallery-grid" id="edit-prod-gallery-grid"></div>
+        </div>
+
+        <div class="admin-modal-footer">
+          <button type="button" class="admin-btn-ghost" id="edit-prod-cancel-btn">Cancel</button>
+          <button type="submit" class="admin-btn-primary">
+            <i class="fas fa-floppy-disk" aria-hidden="true"></i>
+            <span>Save Product Changes</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: CUSTOMER FULL DETAILS & QUOTE MESSAGES THREAD
+       ======================================================================== -->
+  <div class="admin-modal-backdrop" id="admin-request-detail-modal" hidden role="dialog" aria-modal="true" aria-labelledby="req-detail-title">
+    <div class="admin-modal-card admin-modal-card-lg">
+      <div class="admin-modal-header">
+        <div>
+          <span class="admin-kicker" id="req-detail-kicker">REQ-000000</span>
+          <h3 id="req-detail-title">Customer Quote Profile &amp; Messages</h3>
+        </div>
+        <button type="button" class="admin-modal-close" id="req-detail-close" aria-label="Close customer details">
+          <i class="fas fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="admin-modal-body" id="req-detail-body"></div>
+    </div>
+  </div>
+
+  <!-- Hidden Quick File Picker for One-Click Replace Image on Product Card -->
+  <input type="file" id="quick-replace-image-input" accept="image/*" hidden>
+
+  <script type="module" src="js/admin-portal.js"></script>
+</body>
+</html>

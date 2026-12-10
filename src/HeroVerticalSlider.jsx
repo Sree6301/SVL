@@ -1,6 +1,7 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { CATEGORIES, buildCategoryUrl, buildProductUrl } from "../js/slv-catalog.js";
+import { buildCategoryUrl, buildProductUrl } from "../js/slv-catalog.js";
+import { getLiveCategories, subscribeStoreChanges } from "../js/svl-store.js";
 
 const SLIDE_WORDS = [
   "HARVEST",
@@ -14,15 +15,6 @@ const SLIDE_WORDS = [
   "TORQUE",
   "DRIVE"
 ];
-
-const HERO_SLIDES = CATEGORIES.map((cat, idx) => ({
-  word: SLIDE_WORDS[idx % SLIDE_WORDS.length],
-  accent: "#20B8F0",
-  cat,
-  models: cat.models || [],
-  code: cat.code,
-  title: cat.title
-}));
 
 function getCircularOffset(index, activeIndex, total) {
   let diff = (index - activeIndex) % total;
@@ -79,8 +71,24 @@ function KineticSplitTitle({ text, slideKey, textColor }) {
 }
 
 export function HeroVerticalSlider() {
+  const [liveCats, setLiveCats] = useState(() => getLiveCategories());
+  const HERO_SLIDES = useMemo(
+    () =>
+      liveCats.map((cat, idx) => ({
+        word: SLIDE_WORDS[idx % SLIDE_WORDS.length],
+        accent: "#20B8F0",
+        cat,
+        models: cat.models || [],
+        code: cat.code,
+        title: cat.title
+      })),
+    [liveCats]
+  );
+
+  useEffect(() => subscribeStoreChanges(() => setLiveCats(getLiveCategories())), []);
+
   const [activeIdx, setActiveIdx] = useState(0);
-  const [prodIndices, setProdIndices] = useState(() => HERO_SLIDES.map(() => 0));
+  const [prodIndices, setProdIndices] = useState(() => SLIDE_WORDS.map(() => 0));
   const [autoTick, setAutoTick] = useState(0);
 
   const stageRef = useRef(null);

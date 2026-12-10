@@ -1,9 +1,10 @@
-import {
-  CATEGORIES,
-  buildCategoryUrl,
-  buildProductUrl
-} from "./slv-catalog.js";
 import { escapeHtml, initSharedShell } from "./shared-shell.js";
+import {
+  getLiveCategories,
+  getLiveLeadershipProfiles,
+  submitQuoteRequest,
+  subscribeStoreChanges
+} from "./svl-store.js";
 
 const gsap = window.gsap;
 const ScrollTrigger = window.ScrollTrigger;
@@ -44,24 +45,94 @@ initSharedShell({
   onQuoteJump: () => scrollToTarget("#quote", -72)
 });
 
-// Populate 10-category quote select
+// Populate 10-category quote select + live services headings + 3 leadership cards
 const quoteCategorySelect = document.getElementById("quote-category");
 const quoteForm = document.getElementById("svl-quote-form");
 const quoteStatusMsg = document.getElementById("quote-status-msg");
+const leadershipGridEl = document.getElementById("leadership-grid");
 
-if (quoteCategorySelect) {
-  quoteCategorySelect.innerHTML =
-    `<option value="" disabled selected>Product Category</option>` +
-    CATEGORIES.map(
-      (c) => `<option value="${escapeHtml(c.slug)}">${escapeHtml(c.code)}. ${escapeHtml(c.title)}</option>`
-    ).join("");
+function renderHomeLiveSections() {
+  const liveCats = getLiveCategories();
+
+  // Sync homepage 10 category overview titles
+  document.querySelectorAll("#services-overview .svl-service-box").forEach((box) => {
+    const href = box.getAttribute("href") || "";
+    const slugMatch = href.match(/cat=([^&]+)/);
+    if (!slugMatch) return;
+    const cat = liveCats.find((c) => c.slug === decodeURIComponent(slugMatch[1]));
+    const h3 = box.querySelector("h3");
+    if (cat && h3) h3.textContent = cat.title;
+  });
+
+  // Sync quote category dropdown
+  if (quoteCategorySelect) {
+    const prevVal = quoteCategorySelect.value;
+    quoteCategorySelect.innerHTML =
+      `<option value="" disabled ${prevVal ? "" : "selected"}>Product Category</option>` +
+      liveCats
+        .map(
+          (c) => `<option value="${escapeHtml(c.slug)}">${escapeHtml(c.code)}. ${escapeHtml(c.title)}</option>`
+        )
+        .join("");
+    if (prevVal) quoteCategorySelect.value = prevVal;
+  }
+
+  // Sync 3 permanent leadership profile cards
+  if (leadershipGridEl) {
+    const profiles = getLiveLeadershipProfiles();
+    leadershipGridEl.innerHTML = profiles
+      .map((card) => {
+        const hasImg = Boolean(card.image);
+        return `
+          <article class="team-card ${card.isDirector ? "is-director" : ""}">
+            <div class="team-photo-wrap ${hasImg ? "" : "is-empty"}">
+              ${
+                hasImg
+                  ? `<img src="${escapeHtml(card.image)}" alt="${escapeHtml(card.name)}" loading="lazy">`
+                  : ""
+              }
+              <span class="team-role-pill"><i class="${escapeHtml(card.pillIcon || "fas fa-award")}"></i> ${escapeHtml(card.pill)}</span>
+            </div>
+            <div class="team-body">
+              <h3 class="team-name">${escapeHtml(card.name)}</h3>
+              ${card.designation ? `<div class="team-title">${escapeHtml(card.designation)}</div>` : ""}
+              ${card.description ? `<p class="team-desc">${escapeHtml(card.description)}</p>` : ""}
+              <div class="team-credentials">
+                ${(card.tags || []).map((tag) => `<span>${escapeHtml(tag)}</span>`).join("")}
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
 }
+
+renderHomeLiveSections();
+subscribeStoreChanges(renderHomeLiveSections);
 
 if (quoteForm) {
   quoteForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const name = document.getElementById("quote-name")?.value.trim() || "Partner";
+    const email = document.getElementById("quote-email")?.value.trim() || "";
+    const phone = document.getElementById("quote-phone")?.value.trim() || "";
+    const catSlug = quoteCategorySelect?.value || "";
     const catText = quoteCategorySelect?.options[quoteCategorySelect.selectedIndex]?.text || "Machinery Equipment";
+    const modelRef = document.getElementById("quote-model")?.value.trim() || "";
+    const notes = document.getElementById("quote-notes")?.value.trim() || "";
+
+    submitQuoteRequest({
+      source: "Homepage Quote Form",
+      customerName: name,
+      email,
+      phone,
+      productCategorySlug: catSlug,
+      productCategory: catText.replace(/^\d+\.\s*/, ""),
+      productName: modelRef || `${catText.replace(/^\d+\.\s*/, "")} Inquiry`,
+      description: notes
+    });
+
     if (quoteStatusMsg) {
       quoteStatusMsg.hidden = false;
       quoteStatusMsg.textContent = `Quote request submitted for ${name} (${catText}). Call 8618548652 / 07942550642 for immediate priority response.`;

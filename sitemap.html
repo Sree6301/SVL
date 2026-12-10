@@ -80,8 +80,9 @@
   </div>
 
   <script type="module">
-    import { CATEGORIES, getCategoryBySlug, buildCategoryUrl, buildProductUrl } from "./js/slv-catalog.js";
+    import { buildCategoryUrl, buildProductUrl } from "./js/slv-catalog.js";
     import { escapeHtml, initSharedShell } from "./js/shared-shell.js";
+    import { getLiveCategories, getLiveCategoryBySlug, subscribeStoreChanges } from "./js/svl-store.js";
 
     initSharedShell({ activeNav: "sitemap" });
 
@@ -102,33 +103,39 @@
       </div>
     `;
 
-    const catCards = CATEGORIES.map((c) => {
-      const topTen = c.models.slice(0, VISIBLE_LIMIT);
-      const remainingCount = Math.max(0, c.models.length - VISIBLE_LIMIT);
-      return `
-        <div class="sitemap-card" data-sitemap-cat="${escapeHtml(c.slug)}">
-          <h3><a href="${buildCategoryUrl(c.slug)}">${escapeHtml(c.code)}. ${escapeHtml(c.title)} (${c.models.length})</a></h3>
-          <ul>
-            ${topTen
-              .map(
-                (m, idx) =>
-                  `<li><a href="${buildProductUrl(c.slug, m.id)}" target="_blank" rel="noopener noreferrer"><span>${String(idx + 1).padStart(2, "0")}. ${escapeHtml(m.name)}</span><span style="color:var(--gold);white-space:nowrap;">${escapeHtml(m.price)}</span></a></li>`
-              )
-              .join("")}
-          </ul>
-          ${
-            remainingCount > 0
-              ? `<button type="button" class="btn-sitemap-more" data-show-more="${escapeHtml(c.slug)}">
-                  <i class="fas fa-grid-2"></i>
-                  <span>Show More (+${remainingCount} Products)</span>
-                </button>`
-              : ""
-          }
-        </div>
-      `;
-    }).join("");
+    function renderSitemapGrid() {
+      const CATEGORIES = getLiveCategories();
+      const catCards = CATEGORIES.map((c) => {
+        const topTen = c.models.slice(0, VISIBLE_LIMIT);
+        const remainingCount = Math.max(0, c.models.length - VISIBLE_LIMIT);
+        return `
+          <div class="sitemap-card" data-sitemap-cat="${escapeHtml(c.slug)}">
+            <h3><a href="${buildCategoryUrl(c.slug)}">${escapeHtml(c.code)}. ${escapeHtml(c.title)} (${c.models.length})</a></h3>
+            <ul>
+              ${topTen
+                .map(
+                  (m, idx) =>
+                    `<li><a href="${buildProductUrl(c.slug, m.id)}" target="_blank" rel="noopener noreferrer"><span>${String(idx + 1).padStart(2, "0")}. ${escapeHtml(m.name)}</span><span style="color:var(--gold);white-space:nowrap;">${escapeHtml(m.price)}</span></a></li>`
+                )
+                .join("")}
+            </ul>
+            ${
+              remainingCount > 0
+                ? `<button type="button" class="btn-sitemap-more" data-show-more="${escapeHtml(c.slug)}">
+                    <i class="fas fa-grid-2"></i>
+                    <span>Show More (+${remainingCount} Products)</span>
+                  </button>`
+                : ""
+            }
+          </div>
+        `;
+      }).join("");
 
-    document.getElementById("sitemap-grid").innerHTML = coreCard + catCards;
+      document.getElementById("sitemap-grid").innerHTML = coreCard + catCards;
+      document.querySelectorAll(".btn-sitemap-more").forEach((btn) => {
+        btn.addEventListener("click", () => openServiceModal(btn.dataset.showMore, btn));
+      });
+    }
 
     // In-Tab Service Products Overlay Window Controller
     const modalEl = document.getElementById("sitemap-service-modal");
@@ -177,7 +184,8 @@
     }
 
     function openServiceModal(slug, triggerEl) {
-      activeModalCat = getCategoryBySlug(slug);
+      const CATEGORIES = getLiveCategories();
+      activeModalCat = getLiveCategoryBySlug(slug);
       lastTriggerBtn = triggerEl || document.activeElement;
 
       badgeEl.textContent = `Product Category ${activeModalCat.code} / ${String(CATEGORIES.length).padStart(2, "0")} • ${activeModalCat.models.length} Products`;
@@ -200,9 +208,8 @@
       }
     }
 
-    document.querySelectorAll(".btn-sitemap-more").forEach((btn) => {
-      btn.addEventListener("click", () => openServiceModal(btn.dataset.showMore, btn));
-    });
+    renderSitemapGrid();
+    subscribeStoreChanges(renderSitemapGrid);
 
     closeBtn.addEventListener("click", closeServiceModal);
     modalEl.addEventListener("click", (e) => {

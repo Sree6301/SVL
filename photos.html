@@ -52,21 +52,27 @@
   </div>
 
   <script type="module">
-    import { CATEGORIES, getAllProductsFlat, buildProductUrl } from "./js/slv-catalog.js";
+    import { buildProductUrl } from "./js/slv-catalog.js";
     import { escapeHtml, initSharedShell } from "./js/shared-shell.js";
+    import { getLiveCategories, getLiveProductsFlat, subscribeStoreChanges } from "./js/svl-store.js";
 
     initSharedShell({ activeNav: "photos" });
 
-    const flat = getAllProductsFlat();
     const catFilter = document.getElementById("photos-cat-filter");
     const searchInput = document.getElementById("photos-search");
     const gridEl = document.getElementById("photos-grid");
 
-    catFilter.innerHTML =
-      `<option value="all">All 10 Product Categories (${flat.length} Photos)</option>` +
-      CATEGORIES.map((c) => `<option value="${escapeHtml(c.slug)}" ${c.slug === "agricultural" ? "selected" : ""}>${escapeHtml(c.code)}. ${escapeHtml(c.title)} (${c.models.length})</option>`).join("");
+    function populateCatFilter() {
+      const flat = getLiveProductsFlat();
+      const prev = catFilter.value || "agricultural";
+      catFilter.innerHTML =
+        `<option value="all">All 10 Product Categories (${flat.length} Photos)</option>` +
+        getLiveCategories().map((c) => `<option value="${escapeHtml(c.slug)}" ${c.slug === prev ? "selected" : ""}>${escapeHtml(c.code)}. ${escapeHtml(c.title)} (${c.models.length})</option>`).join("");
+    }
+    populateCatFilter();
 
     function renderPhotos() {
+      const flat = getLiveProductsFlat();
       const catSlug = catFilter.value;
       const q = (searchInput.value || "").trim().toLowerCase();
       const filtered = flat.filter(({ category, product }) => {
@@ -97,6 +103,10 @@
     }
 
     renderPhotos();
+    subscribeStoreChanges(() => {
+      populateCatFilter();
+      renderPhotos();
+    });
     catFilter.addEventListener("change", renderPhotos);
     searchInput.addEventListener("input", renderPhotos);
   </script>

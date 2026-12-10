@@ -1844,6 +1844,13 @@
   color: var(--gold);
 }
 
+.team-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-top: 2px;
+}
+
 .team-credentials {
   display: flex;
   flex-wrap: wrap;

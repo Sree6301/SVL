@@ -1,9 +1,9 @@
 import {
   COMPANY,
-  CATEGORIES,
   buildCategoryUrl,
   buildProductUrl
 } from "./slv-catalog.js";
+import { getLiveCategories, subscribeStoreChanges } from "./svl-store.js";
 
 export function escapeHtml(str) {
   return String(str ?? "")
@@ -129,14 +129,36 @@ export function initSharedShell({ activeNav = "home", onQuoteJump = null } = {})
     `;
   }
 
-  if (footerSlot) {
-    const quickCats = CATEGORIES.slice(0, 5)
+  function renderFooterCategories() {
+    if (!footerSlot) return;
+    const liveCats = getLiveCategories();
+    const quickCats = liveCats.slice(0, 5)
       .map(
         (cat) =>
           `<li><a href="${buildCategoryUrl(cat.slug)}">${escapeHtml(cat.code)}. ${escapeHtml(cat.title)}</a></li>`
       )
       .join("");
-    const moreCats = CATEGORIES.slice(5, 10)
+    const moreCats = liveCats.slice(5, 10)
+      .map(
+        (cat) =>
+          `<li><a href="${buildCategoryUrl(cat.slug)}">${escapeHtml(cat.code)}. ${escapeHtml(cat.title)}</a></li>`
+      )
+      .join("");
+    const col1 = footerSlot.querySelector("[data-footer-cat-col='1']");
+    const col2 = footerSlot.querySelector("[data-footer-cat-col='2']");
+    if (col1) col1.innerHTML = quickCats;
+    if (col2) col2.innerHTML = moreCats;
+  }
+
+  if (footerSlot) {
+    const liveCats = getLiveCategories();
+    const quickCats = liveCats.slice(0, 5)
+      .map(
+        (cat) =>
+          `<li><a href="${buildCategoryUrl(cat.slug)}">${escapeHtml(cat.code)}. ${escapeHtml(cat.title)}</a></li>`
+      )
+      .join("");
+    const moreCats = liveCats.slice(5, 10)
       .map(
         (cat) =>
           `<li><a href="${buildCategoryUrl(cat.slug)}">${escapeHtml(cat.code)}. ${escapeHtml(cat.title)}</a></li>`
@@ -171,12 +193,12 @@ export function initSharedShell({ activeNav = "home", onQuoteJump = null } = {})
 
             <div class="footer-col">
               <h4>Product Categories</h4>
-              <ul>${quickCats}</ul>
+              <ul data-footer-cat-col="1">${quickCats}</ul>
             </div>
 
             <div class="footer-col">
               <h4>Machinery &amp; Parts</h4>
-              <ul>${moreCats}</ul>
+              <ul data-footer-cat-col="2">${moreCats}</ul>
             </div>
           </div>
 
@@ -186,6 +208,7 @@ export function initSharedShell({ activeNav = "home", onQuoteJump = null } = {})
         </div>
       </footer>
     `;
+    subscribeStoreChanges(renderFooterCategories);
   }
 
   // Inject shared Search Modal once
@@ -269,7 +292,7 @@ export function initSharedShell({ activeNav = "home", onQuoteJump = null } = {})
     if (!searchResults) return;
     const q = (query || "").trim().toLowerCase();
     const hits = [];
-    for (const cat of CATEGORIES) {
+    for (const cat of getLiveCategories()) {
       for (const m of cat.models) {
         const hay = `${m.name} ${cat.title} ${m.price} ${m.description} ${(m.specs || []).map((s) => `${s.label} ${s.value}`).join(" ")}`.toLowerCase();
         if (!q || hay.includes(q)) {

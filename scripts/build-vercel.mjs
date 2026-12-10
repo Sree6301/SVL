@@ -13,7 +13,8 @@ const HTML_PAGES = [
   "photos.html",
   "corporate-video.html",
   "testimonial.html",
-  "sitemap.html"
+  "sitemap.html",
+  "admin.html"
 ];
 
 const STATIC_ROOT_FILES = [
@@ -55,9 +56,12 @@ const requiredVideos = [
 // Sanity verify critical compiled assets in dist
 const requiredInDist = [
   "index.html",
+  "admin.html",
   "css/tailwind-hero.bundle.css",
   "js/home-app.bundle.js",
   "js/slv-catalog.js",
+  "js/svl-store.js",
+  "js/admin-portal.js",
   ...requiredVideos
 ];
 

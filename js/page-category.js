@@ -1,10 +1,13 @@
 import {
-  CATEGORIES,
-  getCategoryBySlug,
   buildCategoryUrl,
   buildProductUrl
 } from "./slv-catalog.js";
 import { escapeHtml, initSharedShell } from "./shared-shell.js";
+import {
+  getLiveCategories,
+  getLiveCategoryBySlug,
+  subscribeStoreChanges
+} from "./svl-store.js";
 
 const params = new URLSearchParams(window.location.search);
 let slug = params.get("cat");
@@ -18,21 +21,37 @@ if (!slug) {
 const slugsList = (slug || "").split(",").map((s) => s.trim()).filter(Boolean);
 const isCombined = slugsList.length > 1;
 const customTitle = params.get("title");
-const baseCats = isCombined ? slugsList.map((s) => getCategoryBySlug(s)) : [getCategoryBySlug(slug)];
+function resolveActiveCat() {
+  const liveCats = getLiveCategories();
+  const baseCats = isCombined
+    ? slugsList.map((s) => getLiveCategoryBySlug(s))
+    : [getLiveCategoryBySlug(slug)];
 
-const activeCat = isCombined
-  ? {
-      ...baseCats[0],
-      title: customTitle || baseCats.map((c) => c.title).join(" & "),
-      tagline: baseCats.map((c) => c.shortName).join(" • "),
-      introText: baseCats.map((c) => c.introText).join(" "),
-      models: baseCats.flatMap((c) => c.models.map((m) => ({ ...m, _catSlug: c.slug, _catTitle: c.title })))
-    }
-  : {
-      ...baseCats[0],
-      title: customTitle || baseCats[0].title,
-      models: baseCats[0].models.map((m) => ({ ...m, _catSlug: baseCats[0].slug, _catTitle: baseCats[0].title }))
-    };
+  return {
+    liveCats,
+    activeCat: isCombined
+      ? {
+          ...baseCats[0],
+          title: customTitle || baseCats.map((c) => c.title).join(" & "),
+          tagline: baseCats.map((c) => c.shortName).join(" • "),
+          introText: baseCats.map((c) => c.introText).join(" "),
+          models: baseCats.flatMap((c) =>
+            c.models.map((m) => ({ ...m, _catSlug: c.slug, _catTitle: c.title }))
+          )
+        }
+      : {
+          ...baseCats[0],
+          title: customTitle || baseCats[0].title,
+          models: baseCats[0].models.map((m) => ({
+            ...m,
+            _catSlug: baseCats[0].slug,
+            _catTitle: baseCats[0].title
+          }))
+        }
+  };
+}
+
+let { liveCats: CATEGORIES, activeCat } = resolveActiveCat();
 
 const activeNavKey =
   activeCat.slug === "power-tools"
@@ -53,16 +72,25 @@ const switchSelect = document.getElementById("cat-switch-select");
 const filterInput = document.getElementById("cat-filter-input");
 const gridEl = document.getElementById("cat-products-grid");
 
-if (breadcrumbTitle) breadcrumbTitle.textContent = activeCat.title;
-if (pageCode) pageCode.textContent = `Product Category ${activeCat.code} / ${String(CATEGORIES.length).padStart(2, "0")} • ${activeCat.models.length} Products`;
-if (pageTagline) pageTagline.textContent = activeCat.tagline;
-if (pageTitle) pageTitle.textContent = activeCat.title;
-if (pageIntro) pageIntro.textContent = activeCat.introText || activeCat.metaDescription;
+function syncCategoryHeaderAndSelect() {
+  const resolved = resolveActiveCat();
+  CATEGORIES = resolved.liveCats;
+  activeCat = resolved.activeCat;
+  document.title = `${activeCat.title} (${activeCat.models.length} Products) — SVL Machines`;
+  if (breadcrumbTitle) breadcrumbTitle.textContent = activeCat.title;
+  if (pageCode) pageCode.textContent = `Product Category ${activeCat.code} / ${String(CATEGORIES.length).padStart(2, "0")} • ${activeCat.models.length} Products`;
+  if (pageTagline) pageTagline.textContent = activeCat.tagline;
+  if (pageTitle) pageTitle.textContent = activeCat.title;
+  if (pageIntro) pageIntro.textContent = activeCat.introText || activeCat.metaDescription;
+  if (switchSelect) {
+    switchSelect.innerHTML = CATEGORIES.map(
+      (c) => `<option value="${escapeHtml(c.slug)}" ${c.slug === activeCat.slug ? "selected" : ""}>${escapeHtml(c.code)}. ${escapeHtml(c.title)} (${c.models.length})</option>`
+    ).join("");
+  }
+}
 
+syncCategoryHeaderAndSelect();
 if (switchSelect) {
-  switchSelect.innerHTML = CATEGORIES.map(
-    (c) => `<option value="${escapeHtml(c.slug)}" ${c.slug === activeCat.slug ? "selected" : ""}>${escapeHtml(c.code)}. ${escapeHtml(c.title)} (${c.models.length})</option>`
-  ).join("");
   switchSelect.addEventListener("change", () => {
     window.location.href = buildCategoryUrl(switchSelect.value);
   });
@@ -113,4 +141,8 @@ function renderProducts() {
 }
 
 renderProducts();
+subscribeStoreChanges(() => {
+  syncCategoryHeaderAndSelect();
+  renderProducts();
+});
 if (filterInput) filterInput.addEventListener("input", renderProducts);
